@@ -1,0 +1,464 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Freight Quote Form – Tailwind SaaS Style</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-900">
+  <main class="min-h-screen flex items-start justify-center py-12 px-4">
+    <section class="w-full max-w-5xl bg-white shadow-sm border border-slate-200 rounded-lg">
+      <!-- Tabs -->
+      <div class="border-b border-slate-200">
+        <nav class="flex text-sm font-medium">
+          <button class="tab-btn flex-1 py-3 text-center hover:bg-slate-50 data-[active=true]:bg-sky-50 data-[active=true]:text-sky-700 data-[active=true]:border-b-2 data-[active=true]:border-sky-500" data-tab="ltl" data-active="true">
+            LTL
+          </button>
+          <button class="tab-btn flex-1 py-3 text-center hover:bg-slate-50 data-[active=true]:bg-sky-50 data-[active=true]:text-sky-700 data-[active=true]:border-b-2 data-[active=true]:border-sky-500" data-tab="ftl">
+            FTL
+          </button>
+          <button class="tab-btn flex-1 py-3 text-center hover:bg-slate-50 data-[active=true]:bg-sky-50 data-[active=true]:text-sky-700 data-[active=true]:border-b-2 data-[active=true]:border-sky-500" data-tab="flatbed">
+            FLATBED
+          </button>
+          <button class="tab-btn flex-1 py-3 text-center hover:bg-slate-50 data-[active=true]:bg-sky-50 data-[active=true]:text-sky-700 data-[active=true]:border-b-2 data-[active=true]:border-sky-500" data-tab="container">
+            CONTAINER
+          </button>
+          <button class="tab-btn flex-1 py-3 text-center hover:bg-slate-50 data-[active=true]:bg-sky-50 data-[active=true]:text-sky-700 data-[active=true]:border-b-2 data-[active=true]:border-sky-500" data-tab="parcel">
+            PARCEL
+          </button>
+        </nav>
+      </div>
+
+      <!-- Panels wrapper -->
+      <div class="p-6 md:p-8 space-y-8">
+        <!-- LTL PANEL -->
+        <div class="tab-panel" data-panel="ltl">
+          <header class="space-y-1 mb-6">
+            <h1 class="text-2xl md:text-3xl font-semibold text-slate-900">
+              Get LTL (Less than Truckload) Quotes
+            </h1>
+            <p class="text-sm text-slate-600">
+              Fill out the details below to receive your instant quote.
+            </p>
+          </header>
+
+          <div class="space-y-6">
+            <!-- Pickup date -->
+            <div class="space-y-1">
+              <label class="text-xs font-semibold tracking-wide text-slate-500">
+                * CHOOSE A PICKUP DATE
+              </label>
+              <input type="date" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 bg-white" />
+            </div>
+
+            <!-- Main grid -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div class="space-y-1">
+                <label class="text-xs font-semibold tracking-wide text-slate-500 flex items-center justify-between">
+                  <span>* DESCRIPTION OF GOODS</span>
+                  <span class="ml-2 inline-flex items-center justify-center w-4 h-4 border border-slate-300 rounded-full text-[10px] text-slate-500">i</span>
+                </label>
+                <input type="text" placeholder="Description of Goods" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500" />
+              </div>
+
+              <div class="space-y-1">
+                <label class="text-xs font-semibold tracking-wide text-slate-500">
+                  * NUMBER OF ITEMS
+                </label>
+                <input type="number" min="1" placeholder="#" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500" />
+              </div>
+
+              <div class="space-y-1">
+                <label class="text-xs font-semibold tracking-wide text-slate-500">
+                  * DIMENSIONS
+                </label>
+                <div class="flex gap-2">
+                  <input type="number" placeholder="L" class="w-1/3 border border-slate-300 rounded-md px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500" />
+                  <input type="number" placeholder="W" class="w-1/3 border border-slate-300 rounded-md px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500" />
+                  <input type="number" placeholder="H" class="w-1/3 border border-slate-300 rounded-md px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500" />
+                  <span class="self-center text-xs font-semibold text-slate-500 ml-1">IN</span>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <label class="text-xs font-semibold tracking-wide text-slate-500">
+                  * WEIGHT PER ITEM
+                </label>
+                <div class="flex">
+                  <input type="number" placeholder="0" class="flex-1 border border-r-0 border-slate-300 rounded-l-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500" />
+                  <span class="inline-flex items-center px-3 border border-l-0 border-slate-300 rounded-r-md text-xs font-semibold text-slate-500 bg-slate-50">LB</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Class + flags -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="space-y-1">
+                <label class="text-xs font-semibold tracking-wide text-slate-500">
+                  CLASS (USA)
+                </label>
+                <select class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500">
+                  <option>None</option>
+                  <option>50</option>
+                  <option>55</option>
+                  <option>60</option>
+                  <option>65</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-4 md:col-span-2">
+                <label class="inline-flex items-center gap-2 text-sm text-slate-700">
+                  <input type="checkbox" class="w-4 h-4 border-slate-300 rounded-sm text-sky-600 focus:ring-sky-500" />
+                  <span>Hazmat?</span>
+                </label>
+                <label class="inline-flex items-center gap-2 text-sm text-slate-700">
+                  <input type="checkbox" class="w-4 h-4 border-slate-300 rounded-sm text-sky-600 focus:ring-sky-500" />
+                  <span>Non-Stackable?</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Add another item -->
+            <button type="button" class="w-full border-2 border-dashed border-slate-300 rounded-md py-3 text-sm text-slate-600 hover:border-slate-400 hover:bg-slate-50">
+              + Click to Add Another Item
+            </button>
+
+            <!-- Special instructions -->
+            <div class="space-y-1">
+              <label class="text-xs font-semibold tracking-wide text-slate-500">
+                SPECIAL INSTRUCTIONS
+              </label>
+              <textarea rows="4" placeholder="Describe any additional details (packaging, services, notes)…" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm resize-y focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"></textarea>
+            </div>
+
+            <!-- Footer -->
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pt-4 border-t border-slate-200">
+              <div class="text-sm font-medium text-slate-700">
+                TOTAL QUOTE WEIGHT
+                <span class="text-sky-600 font-semibold ml-1">0 LB</span>
+              </div>
+              <button class="inline-flex items-center justify-center px-6 py-3 rounded-md bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold shadow-sm">
+                GET QUOTES
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- FTL PANEL -->
+        <div class="tab-panel hidden" data-panel="ftl">
+          <header class="space-y-1 mb-6">
+            <h1 class="text-2xl md:text-3xl font-semibold text-slate-900">
+              Get FTL (Full Truckload) Quotes
+            </h1>
+            <p class="text-sm text-slate-600">
+              Fill out the details below to receive your instant quote.
+            </p>
+          </header>
+
+          <div class="space-y-6">
+            <div class="space-y-1">
+              <label class="text-xs font-semibold tracking-wide text-slate-500">
+                * CHOOSE A PICKUP DATE
+              </label>
+              <input type="date" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 bg-white" />
+            </div>
+
+            <div class="border border-dashed border-slate-300 rounded-md p-8 flex flex-col items-center text-center gap-3 bg-slate-50">
+              <div class="w-12 h-12 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-500 text-xl">
+                🚚
+              </div>
+              <div>
+                <h2 class="text-lg font-semibold text-slate-800">Full Truckload Quote</h2>
+                <p class="text-sm text-slate-600 mt-1 max-w-xl">
+                  For FTL quotes, please provide your shipment details below or contact our dedicated FTL team directly.
+                </p>
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <label class="text-xs font-semibold tracking-wide text-slate-500">
+                SPECIAL INSTRUCTIONS
+              </label>
+              <textarea rows="5" placeholder="Describe your full truckload requirements…" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm resize-y focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"></textarea>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pt-4 border-t border-slate-200">
+              <div class="text-sm font-medium text-slate-700">
+                TOTAL QUOTE WEIGHT
+                <span class="text-sky-600 font-semibold ml-1">0 LB</span>
+              </div>
+              <button class="inline-flex items-center justify-center px-6 py-3 rounded-md bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold shadow-sm">
+                GET QUOTES
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- FLATBED PANEL -->
+        <div class="tab-panel hidden" data-panel="flatbed">
+          <header class="space-y-1 mb-6">
+            <h1 class="text-2xl md:text-3xl font-semibold text-slate-900">
+              Get Flatbed / Open Deck Quotes
+            </h1>
+            <p class="text-sm text-slate-600">
+              Fill out the details below to receive your instant quote.
+            </p>
+          </header>
+
+          <div class="space-y-6">
+            <div class="space-y-1">
+              <label class="text-xs font-semibold tracking-wide text-slate-500">
+                * CHOOSE A PICKUP DATE
+              </label>
+              <input type="date" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 bg-white" />
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div class="space-y-1">
+                <label class="text-xs font-semibold tracking-wide text-slate-500">
+                  * DESCRIPTION OF GOODS
+                </label>
+                <input type="text" placeholder="Description of Goods" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500" />
+              </div>
+
+              <div class="space-y-1">
+                <label class="text-xs font-semibold tracking-wide text-slate-500">
+                  * DIMENSIONS
+                </label>
+                <div class="flex gap-2">
+                  <input type="number" placeholder="L" class="w-1/3 border border-slate-300 rounded-md px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500" />
+                  <input type="number" placeholder="W" class="w-1/3 border border-slate-300 rounded-md px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500" />
+                  <input type="number" placeholder="H" class="w-1/3 border border-slate-300 rounded-md px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500" />
+                  <span class="self-center text-xs font-semibold text-slate-500 ml-1">IN</span>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <label class="text-xs font-semibold tracking-wide text-slate-500">
+                  * TOTAL WEIGHT
+                </label>
+                <div class="flex">
+                  <input type="number" placeholder="0" class="flex-1 border border-r-0 border-slate-300 rounded-l-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500" />
+                  <span class="inline-flex items-center px-3 border border-l-0 border-slate-300 rounded-r-md text-xs font-semibold text-slate-500 bg-slate-50">LB</span>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <label class="text-xs font-semibold tracking-wide text-slate-500">
+                  * TRUCK TYPE
+                </label>
+                <select class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500">
+                  <option>Flatbed</option>
+                  <option>Step Deck</option>
+                  <option>Double Drop</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <label class="text-xs font-semibold tracking-wide text-slate-500">
+                SPECIAL INSTRUCTIONS
+              </label>
+              <textarea rows="4" placeholder="Please enter additional information about dimensions, packaging, special services…" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm resize-y focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"></textarea>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pt-4 border-t border-slate-200">
+              <div class="text-sm font-medium text-slate-700">
+                TOTAL QUOTE WEIGHT
+                <span class="text-sky-600 font-semibold ml-1">0 LB</span>
+              </div>
+              <button class="inline-flex items-center justify-center px-6 py-3 rounded-md bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold shadow-sm">
+                GET QUOTES
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTAINER PANEL -->
+        <div class="tab-panel hidden" data-panel="container">
+          <header class="space-y-1 mb-6">
+            <h1 class="text-2xl md:text-3xl font-semibold text-slate-900">
+              Get Container Quotes
+            </h1>
+            <p class="text-sm text-slate-600">
+              Fill out the details below to receive your instant quote.
+            </p>
+          </header>
+
+          <div class="space-y-6">
+            <div class="space-y-1">
+              <label class="text-xs font-semibold tracking-wide text-slate-500">
+                * CHOOSE A PICKUP DATE
+              </label>
+              <input type="date" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 bg-white" />
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+              <div class="space-y-1">
+                <label class="text-xs font-semibold tracking-wide text-slate-500">
+                  * DESCRIPTION OF GOODS
+                </label>
+                <input type="text" placeholder="Description of Goods" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500" />
+              </div>
+
+              <div class="space-y-1">
+                <label class="text-xs font-semibold tracking-wide text-slate-500">
+                  * TYPE
+                </label>
+                <select class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500">
+                  <option>Empty</option>
+                  <option>Loaded</option>
+                </select>
+              </div>
+
+              <div class="space-y-1">
+                <label class="text-xs font-semibold tracking-wide text-slate-500">
+                  * # AND LENGTH OF CONTAINERS
+                </label>
+                <div class="flex gap-2">
+                  <input type="number" placeholder="#" class="w-1/3 border border-slate-300 rounded-md px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500" />
+                  <select class="flex-1 border border-slate-300 rounded-md px-2 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500">
+                    <option>40' Standard</option>
+                    <option>20' Standard</option>
+                    <option>45' High Cube</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <label class="text-xs font-semibold tracking-wide text-slate-500">
+                  * WEIGHT PER CONTAINER
+                </label>
+                <div class="flex">
+                  <input type="number" placeholder="0" class="flex-1 border border-r-0 border-slate-300 rounded-l-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500" />
+                  <span class="inline-flex items-center px-3 border border-l-0 border-slate-300 rounded-r-md text-xs font-semibold text-slate-500 bg-slate-50">LB</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="inline-flex items-center gap-2 text-sm text-slate-700">
+                <input type="checkbox" class="w-4 h-4 border-slate-300 rounded-sm text-sky-600 focus:ring-sky-500" />
+                <span>Hazmat?</span>
+              </label>
+            </div>
+
+            <div class="space-y-1">
+              <label class="text-xs font-semibold tracking-wide text-slate-500">
+                SPECIAL INSTRUCTIONS
+              </label>
+              <textarea rows="4" placeholder="Additional shipment details and special instructions…" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm resize-y focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"></textarea>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pt-4 border-t border-slate-200">
+              <div class="text-sm font-medium text-slate-700">
+                TOTAL QUOTE WEIGHT
+                <span class="text-sky-600 font-semibold ml-1">0 LB</span>
+              </div>
+              <button class="inline-flex items-center justify-center px-6 py-3 rounded-md bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold shadow-sm">
+                GET QUOTES
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PARCEL PANEL -->
+        <div class="tab-panel hidden" data-panel="parcel">
+          <header class="space-y-1 mb-6">
+            <h1 class="text-2xl md:text-3xl font-semibold text-slate-900">
+              Get Parcel Quotes
+            </h1>
+            <p class="text-sm text-slate-600">
+              Fill out the details below to receive your instant quote.
+            </p>
+          </header>
+
+          <div class="space-y-6">
+            <div class="space-y-1">
+              <label class="text-xs font-semibold tracking-wide text-slate-500">
+                * CHOOSE A PICKUP DATE
+              </label>
+              <input type="date" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 bg-white" />
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="space-y-1 md:col-span-2">
+                <label class="text-xs font-semibold tracking-wide text-slate-500">
+                  * DESCRIPTION OF GOODS
+                </label>
+                <input type="text" placeholder="Description of Goods" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500" />
+              </div>
+
+              <div class="space-y-1">
+                <label class="text-xs font-semibold tracking-wide text-slate-500">
+                  * NUMBER OF PARCELS
+                </label>
+                <input type="number" min="1" placeholder="0" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="space-y-1">
+                <label class="text-xs font-semibold tracking-wide text-slate-500">
+                  * TOTAL WEIGHT
+                </label>
+                <div class="flex">
+                  <input type="number" placeholder="0" class="flex-1 border border-r-0 border-slate-300 rounded-l-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500" />
+                  <span class="inline-flex items-center px-3 border border-l-0 border-slate-300 rounded-r-md text-xs font-semibold text-slate-500 bg-slate-50">LB</span>
+                </div>
+              </div>
+
+              <div class="space-y-1">
+                <label class="text-xs font-semibold tracking-wide text-slate-500">
+                  SERVICE LEVEL
+                </label>
+                <select class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500">
+                  <option>Standard</option>
+                  <option>Express</option>
+                  <option>Overnight</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="space-y-1">
+              <label class="text-xs font-semibold tracking-wide text-slate-500">
+                SPECIAL INSTRUCTIONS
+              </label>
+              <textarea rows="4" placeholder="Additional shipment details and special instructions…" class="w-full border border-slate-300 rounded-md px-3 py-2 text-sm resize-y focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500"></textarea>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pt-4 border-t border-slate-200">
+              <div class="text-sm font-medium text-slate-700">
+                TOTAL QUOTE WEIGHT
+                <span class="text-sky-600 font-semibold ml-1">0 LB</span>
+              </div>
+              <button class="inline-flex items-center justify-center px-6 py-3 rounded-md bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold shadow-sm">
+                GET QUOTES
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.tab-panel');
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+
+        tabButtons.forEach(b => b.dataset.active = 'false');
+        btn.dataset.active = 'true';
+
+        panels.forEach(panel => {
+          panel.classList.toggle('hidden', panel.dataset.panel !== target);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
