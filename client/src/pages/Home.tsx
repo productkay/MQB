@@ -52,6 +52,43 @@ const staggerContainer = {
   }
 };
 
+const OBSTACLES_DATA = [
+  {
+    id: "mexico",
+    title: "Complex Projects to Mexico",
+    subtitle: "Seamless Logistics between Canada & Mexico 🇨🇦🇲🇽",
+    description: "We specialize in efficient cross-border transportation solutions tailored to your business needs. Whether it's full truckload, LTL, or specialized freight, our team ensures smooth delivery, reliable timelines, and hassle-free customs handling.",
+    image: mexicoTruckImage,
+    hasButton: true
+  },
+  {
+    id: "containers",
+    title: "Containers",
+    subtitle: "Need a Container in Canada? We've got you covered!",
+    description: "Whether you're looking to rent or buy containers, we offer high-quality containers tailored to your needs, perfect for storage, shipping, or custom projects.",
+    image: containerStackImage,
+    list: ["Fast delivery", "Competitive pricing", "Reliable service guaranteed"]
+  },
+  {
+    id: "project-cargo",
+    title: "Project Cargo",
+    description: "Every client has unique needs; we customize our services to meet your specific logistics requirements. Specialized transport for oversized, heavy-lift, or complex shipments—planned with precision and delivered with confidence across global routes.",
+    image: projectCargoImage
+  },
+  {
+    id: "general-cargo",
+    title: "General Cargo",
+    description: "We handle your general cargo with efficiency and care. Whether it’s packaged goods, machinery, or consumer products. Our streamlined processes ensure timely delivery and secure handling across global routes.",
+    image: generalCargoImage
+  },
+  {
+    id: "warehousing",
+    title: "Transportation & Warehousing",
+    description: "We leverage a robust network of partners worldwide to facilitate smooth and cost-effective transportation and warehousing solutions. Integrated solutions for secure storage and efficient cargo movement—delivering speed, reliability, and global reach from dock to destination.",
+    image: warehousingImage
+  }
+];
+
 export default function Home() {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -61,6 +98,8 @@ export default function Home() {
 
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
   const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+
+  const [activeObstacleIndex, setActiveObstacleIndex] = useState(0);
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground font-sans selection:bg-accent selection:text-white overflow-x-hidden">
@@ -142,7 +181,7 @@ export default function Home() {
               </div>
             </motion.section>
 
-            {/* Obstacles to Outcomes - New Layout */}
+            {/* Obstacles to Outcomes - Sticky Scroll Layout (Desktop) */}
             <section className="py-32 bg-background relative">
               <div className="container px-4 mx-auto">
                 {/* Section Header */}
@@ -159,235 +198,100 @@ export default function Home() {
                    </h2>
                 </motion.div>
 
-                {/* The Grid (Desktop) */}
-                <motion.div 
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, margin: "-100px" }}
-                  variants={staggerContainer}
-                  className="hidden md:grid grid-cols-1 md:grid-cols-2 gap-8"
-                >
-                   
-                   {/* 1. Complex Projects to Mexico - Full Width */}
-                   <motion.div variants={fadeInUp} className="md:col-span-2 group relative rounded-3xl overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500">
-                      <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[500px]">
-                         <div className="relative h-full min-h-[300px] overflow-hidden">
-                            <motion.img 
-                              whileHover={{ scale: 1.05 }}
-                              transition={{ duration: 0.7 }}
-                              src={mexicoTruckImage} 
-                              alt="Mexico Logistics" 
-                              className="absolute inset-0 w-full h-full object-cover" 
-                            />
-                            <div className="absolute inset-0 bg-black/20" />
-                         </div>
-                         <div className="p-10 md:p-16 flex flex-col justify-center">
-                            <h3 className="text-3xl md:text-5xl font-black text-white uppercase mb-4">Complex Projects to Mexico</h3>
-                            <p className="text-xl text-accent font-bold mb-6 uppercase tracking-widest">Seamless Logistics between Canada & Mexico 🇨🇦🇲🇽</p>
-                            <p className="text-lg text-gray-300 leading-relaxed mb-8">
-                               We specialize in efficient cross-border transportation solutions tailored to your business needs. Whether it's full truckload, LTL, or specialized freight, our team ensures smooth delivery, reliable timelines, and hassle-free customs handling.
-                            </p>
-                            <Link href="/contact">
-                               <Button variant="outline" className="w-fit rounded-full border-white/20 text-white hover:bg-white hover:text-black font-bold uppercase">
-                                  Get a Quote
-                               </Button>
-                            </Link>
-                         </div>
-                      </div>
-                   </motion.div>
+                {/* Desktop Sticky Scroll Layout */}
+                <div className="hidden md:flex gap-20 relative">
+                   {/* Left Column: Sticky Image */}
+                   <div className="w-1/2 h-screen sticky top-24 flex items-center justify-center rounded-3xl overflow-hidden shadow-2xl border border-white/10 bg-[#283E4C]">
+                      <AnimatePresence mode="wait">
+                        <motion.img 
+                          key={activeObstacleIndex}
+                          src={OBSTACLES_DATA[activeObstacleIndex].image}
+                          alt={OBSTACLES_DATA[activeObstacleIndex].title}
+                          initial={{ opacity: 0, scale: 1.05 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: 0.7, ease: "easeInOut" }}
+                          className="absolute inset-0 w-full h-full object-cover"
+                        />
+                      </AnimatePresence>
+                      <div className="absolute inset-0 bg-black/20 z-10" />
+                   </div>
 
-                   {/* 2. Containers */}
-                   <motion.div variants={fadeInUp} className="group relative rounded-3xl overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
-                      <div className="relative h-[300px] overflow-hidden">
-                         <motion.img 
-                           whileHover={{ scale: 1.05 }}
-                           transition={{ duration: 0.7 }}
-                           src={containerStackImage} 
-                           alt="Containers" 
-                           className="absolute inset-0 w-full h-full object-cover" 
-                         />
-                      </div>
-                      <div className="p-10 flex-grow flex flex-col">
-                         <h3 className="text-3xl font-black text-white uppercase mb-4">Containers</h3>
-                         <p className="text-accent font-bold mb-4 uppercase text-sm tracking-wider">Need a Container in Canada? We've got you covered!</p>
-                         <p className="text-gray-400 leading-relaxed mb-6">
-                            Whether you're looking to rent or buy containers, we offer high-quality containers tailored to your needs, perfect for storage, shipping, or custom projects.
-                         </p>
-                         <div className="mt-auto pt-6 border-t border-white/10">
-                            <ul className="space-y-2">
-                               <li className="flex items-center text-white/80"><CheckCircle2 className="w-4 h-4 mr-2 text-accent" /> Fast delivery</li>
-                               <li className="flex items-center text-white/80"><CheckCircle2 className="w-4 h-4 mr-2 text-accent" /> Competitive pricing</li>
-                               <li className="flex items-center text-white/80"><CheckCircle2 className="w-4 h-4 mr-2 text-accent" /> Reliable service guaranteed</li>
-                            </ul>
-                         </div>
-                      </div>
-                   </motion.div>
+                   {/* Right Column: Scrollable Text Content */}
+                   <div className="w-1/2 py-20">
+                      {OBSTACLES_DATA.map((item, index) => (
+                        <motion.div 
+                          key={item.id}
+                          initial={{ opacity: 0.2 }}
+                          whileInView={{ opacity: 1 }}
+                          viewport={{ amount: 0.5, margin: "-10% 0px -10% 0px" }}
+                          onViewportEnter={() => setActiveObstacleIndex(index)}
+                          className="min-h-[80vh] flex flex-col justify-center pl-10"
+                        >
+                           <h3 className="text-5xl font-black text-white uppercase mb-6">{item.title}</h3>
+                           {item.subtitle && (
+                             <p className="text-xl text-accent font-bold mb-6 uppercase tracking-widest">{item.subtitle}</p>
+                           )}
+                           <p className="text-lg text-gray-300 leading-relaxed mb-8 text-xl">
+                              {item.description}
+                           </p>
+                           
+                           {item.list && (
+                              <ul className="space-y-4 mb-8">
+                                {item.list.map((listItem, i) => (
+                                  <li key={i} className="flex items-center text-white/90 text-lg">
+                                    <CheckCircle2 className="w-6 h-6 mr-3 text-accent" /> {listItem}
+                                  </li>
+                                ))}
+                              </ul>
+                           )}
 
-                   {/* 3. Project Cargo */}
-                   <motion.div variants={fadeInUp} className="group relative rounded-3xl overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
-                      <div className="relative h-[300px] overflow-hidden">
-                         <motion.img 
-                           whileHover={{ scale: 1.05 }}
-                           transition={{ duration: 0.7 }}
-                           src={projectCargoImage} 
-                           alt="Project Cargo" 
-                           className="absolute inset-0 w-full h-full object-cover" 
-                         />
-                      </div>
-                      <div className="p-10 flex-grow">
-                         <h3 className="text-3xl font-black text-white uppercase mb-4">Project Cargo</h3>
-                         <p className="text-gray-400 leading-relaxed mb-6">
-                            Every client has unique needs; we customize our services to meet your specific logistics requirements. Specialized transport for oversized, heavy-lift, or complex shipments—planned with precision and delivered with confidence across global routes.
-                         </p>
-                      </div>
-                   </motion.div>
-
-                   {/* 4. General Cargo */}
-                   <motion.div variants={fadeInUp} className="group relative rounded-3xl overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
-                      <div className="relative h-[300px] overflow-hidden">
-                         <motion.img 
-                           whileHover={{ scale: 1.05 }}
-                           transition={{ duration: 0.7 }}
-                           src={generalCargoImage} 
-                           alt="General Cargo" 
-                           className="absolute inset-0 w-full h-full object-cover" 
-                         />
-                      </div>
-                      <div className="p-10 flex-grow">
-                         <h3 className="text-3xl font-black text-white uppercase mb-4">General Cargo</h3>
-                         <p className="text-gray-400 leading-relaxed mb-6">
-                            We handle your general cargo with efficiency and care. Whether it’s packaged goods, machinery, or consumer products. Our streamlined processes ensure timely delivery and secure handling across global routes.
-                         </p>
-                      </div>
-                   </motion.div>
-
-                   {/* 5. Transportation & Warehousing */}
-                   <motion.div variants={fadeInUp} className="group relative rounded-3xl overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
-                      <div className="relative h-[300px] overflow-hidden">
-                         <motion.img 
-                           whileHover={{ scale: 1.05 }}
-                           transition={{ duration: 0.7 }}
-                           src={warehousingImage} 
-                           alt="Warehousing" 
-                           className="absolute inset-0 w-full h-full object-cover" 
-                         />
-                      </div>
-                      <div className="p-10 flex-grow">
-                         <h3 className="text-3xl font-black text-white uppercase mb-4 text-wrap break-words hyphens-auto">Transportation & Warehousing</h3>
-                         <p className="text-gray-400 leading-relaxed mb-6">
-                            We leverage a robust network of partners worldwide to facilitate smooth and cost-effective transportation and warehousing solutions. Integrated solutions for secure storage and efficient cargo movement—delivering speed, reliability, and global reach from dock to destination.
-                         </p>
-                      </div>
-                   </motion.div>
-
-                </motion.div>
+                           {item.hasButton && (
+                              <Link href="/contact">
+                                 <Button variant="outline" className="w-fit rounded-full border-white/20 text-white hover:bg-white hover:text-black font-bold uppercase text-lg px-8 py-6 h-auto">
+                                    Get a Quote
+                                 </Button>
+                              </Link>
+                           )}
+                        </motion.div>
+                      ))}
+                   </div>
+                </div>
                 
                 {/* Carousel (Mobile) */}
                 <div className="md:hidden">
                   <Carousel className="w-full max-w-sm mx-auto">
                     <CarouselContent>
-                      {/* 1. Complex Projects to Mexico */}
-                      <CarouselItem>
-                        <div className="group relative rounded-2xl overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 h-full">
-                          <div className="relative h-[250px] overflow-hidden">
-                              <img 
-                                src={mexicoTruckImage} 
-                                alt="Mexico Logistics" 
-                                className="absolute inset-0 w-full h-full object-cover" 
-                              />
-                              <div className="absolute inset-0 bg-black/20" />
+                      {OBSTACLES_DATA.map((item) => (
+                        <CarouselItem key={item.id}>
+                          <div className="group relative rounded-2xl overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full min-h-[500px]">
+                              <div className="relative h-[250px] overflow-hidden">
+                                <img 
+                                  src={item.image} 
+                                  alt={item.title} 
+                                  className="absolute inset-0 w-full h-full object-cover" 
+                                />
+                                <div className="absolute inset-0 bg-black/20" />
+                              </div>
+                              <div className="p-8 flex-grow flex flex-col justify-center">
+                                <h3 className="text-2xl font-black text-white uppercase mb-4">{item.title}</h3>
+                                {item.subtitle && (
+                                  <p className="text-sm text-accent font-bold mb-4 uppercase tracking-widest">{item.subtitle}</p>
+                                )}
+                                <p className="text-gray-300 leading-relaxed mb-6 text-sm">
+                                  {item.description}
+                                </p>
+                                {item.hasButton && (
+                                  <Link href="/contact">
+                                    <Button variant="outline" className="w-fit rounded-full border-white/20 text-white hover:bg-white hover:text-black font-bold uppercase text-xs">
+                                        Get a Quote
+                                    </Button>
+                                  </Link>
+                                )}
+                              </div>
                           </div>
-                          <div className="p-8 flex flex-col justify-center">
-                              <h3 className="text-2xl font-black text-white uppercase mb-4">Complex Projects to Mexico</h3>
-                              <p className="text-lg text-accent font-bold mb-4 uppercase tracking-widest">Seamless Logistics between Canada & Mexico 🇨🇦🇲🇽</p>
-                              <p className="text-gray-300 leading-relaxed mb-6 text-sm">
-                                We specialize in efficient cross-border transportation solutions tailored to your business needs.
-                              </p>
-                              <Link href="/contact">
-                                <Button variant="outline" className="w-fit rounded-full border-white/20 text-white hover:bg-white hover:text-black font-bold uppercase text-xs">
-                                    Get a Quote
-                                </Button>
-                              </Link>
-                          </div>
-                        </div>
-                      </CarouselItem>
-                      
-                      {/* 2. Containers */}
-                      <CarouselItem>
-                        <div className="group relative rounded-2xl overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
-                            <div className="relative h-[250px] overflow-hidden">
-                              <img 
-                                src={containerStackImage} 
-                                alt="Containers" 
-                                className="absolute inset-0 w-full h-full object-cover" 
-                              />
-                            </div>
-                            <div className="p-8 flex-grow flex flex-col">
-                              <h3 className="text-2xl font-black text-white uppercase mb-4">Containers</h3>
-                              <p className="text-accent font-bold mb-4 uppercase text-xs tracking-wider">Need a Container in Canada? We've got you covered!</p>
-                              <p className="text-gray-400 leading-relaxed mb-6 text-sm">
-                                  Whether you're looking to rent or buy containers, we offer high-quality containers tailored to your needs.
-                              </p>
-                            </div>
-                        </div>
-                      </CarouselItem>
-                      
-                      {/* 3. Project Cargo */}
-                      <CarouselItem>
-                        <div className="group relative rounded-2xl overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
-                            <div className="relative h-[250px] overflow-hidden">
-                              <img 
-                                src={projectCargoImage} 
-                                alt="Project Cargo" 
-                                className="absolute inset-0 w-full h-full object-cover" 
-                              />
-                            </div>
-                            <div className="p-8 flex-grow">
-                              <h3 className="text-2xl font-black text-white uppercase mb-4">Project Cargo</h3>
-                              <p className="text-gray-400 leading-relaxed mb-6 text-sm">
-                                  Specialized transport for oversized, heavy-lift, or complex shipments—planned with precision.
-                              </p>
-                            </div>
-                        </div>
-                      </CarouselItem>
-                      
-                      {/* 4. General Cargo */}
-                      <CarouselItem>
-                        <div className="group relative rounded-2xl overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
-                            <div className="relative h-[250px] overflow-hidden">
-                              <img 
-                                src={generalCargoImage} 
-                                alt="General Cargo" 
-                                className="absolute inset-0 w-full h-full object-cover" 
-                              />
-                            </div>
-                            <div className="p-8 flex-grow">
-                              <h3 className="text-2xl font-black text-white uppercase mb-4">General Cargo</h3>
-                              <p className="text-gray-400 leading-relaxed mb-6 text-sm">
-                                  We handle your general cargo with efficiency and care. Whether it’s packaged goods, machinery, or consumer products.
-                              </p>
-                            </div>
-                        </div>
-                      </CarouselItem>
-                      
-                      {/* 5. Transportation & Warehousing */}
-                      <CarouselItem>
-                        <div className="group relative rounded-2xl overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
-                            <div className="relative h-[250px] overflow-hidden">
-                              <img 
-                                src={warehousingImage} 
-                                alt="Warehousing" 
-                                className="absolute inset-0 w-full h-full object-cover" 
-                              />
-                            </div>
-                            <div className="p-8 flex-grow">
-                              <h3 className="text-2xl font-black text-white uppercase mb-4">Transportation & Warehousing</h3>
-                              <p className="text-gray-400 leading-relaxed mb-6 text-sm">
-                                  Integrated solutions for secure storage and efficient cargo movement—delivering speed, reliability, and global reach.
-                              </p>
-                            </div>
-                        </div>
-                      </CarouselItem>
+                        </CarouselItem>
+                      ))}
                     </CarouselContent>
                     <div className="flex justify-center gap-4 mt-4">
                       <CarouselPrevious className="static translate-y-0 translate-x-0" />
