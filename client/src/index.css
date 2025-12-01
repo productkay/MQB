@@ -47,7 +47,7 @@
   --font-sans: 'Inter', sans-serif;
   --font-heading: 'Montserrat', sans-serif;
   
-  --radius: 0.25rem;
+  --radius: 2rem;
 }
 
 /* DARK MODE DEFAULT - Agency Style */
@@ -85,7 +85,7 @@
   --input: 217 19% 20%;
   --ring: 215 50% 55%;
 
-  --radius: 0.25rem;
+  --radius: 2rem;
 }
 
 /* Keep existing dark mode values just in case, but they are redundant now if root is dark */
