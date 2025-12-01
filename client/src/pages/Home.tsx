@@ -2,21 +2,11 @@ import { Navbar, Footer } from "@/components/layout";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2 } from "lucide-react";
 import { Link } from "wouter";
-import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
-import { useRef, useState, useEffect } from "react";
-import { 
-  Carousel, 
-  CarouselContent, 
-  CarouselItem, 
-  CarouselNext, 
-  CarouselPrevious 
-} from "@/components/ui/carousel";
-import { HeroSearch } from "@/components/HeroSearch";
+import { motion } from "framer-motion";
 
 import shipImage from "@assets/generated_images/cargo_ship_at_sea.png";
 import truckImage from "@assets/generated_images/autonomous_truck_on_highway.png";
 import planeImage from "@assets/generated_images/air_cargo_plane_in_flight.png";
-import heroVideo from "@assets/generated_videos/aerial_container_port_timelapse.mp4";
 
 // New Images for the Obstacles Section
 import mexicoTruckImage from "@assets/image-1366x1366_1764617830171.jpg";
@@ -83,17 +73,6 @@ const SERVICES_DATA = [
 ];
 
 export default function Home() {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"]
-  });
-
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-
-  const [activeImage, setActiveImage] = useState(mexicoTruckImage);
-
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground font-sans selection:bg-accent selection:text-white overflow-x-hidden">
       <Navbar />

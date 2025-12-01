@@ -35,29 +35,27 @@ export function Navbar() {
     >
       <div className="container mx-auto px-4 h-20 md:h-24 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/">
-          <a className="flex items-center gap-3 group">
+        <Link href="/" className="flex items-center gap-3 group">
             <img 
               src={logoImage} 
               alt="MQB WORLD" 
               className="h-10 md:h-12 w-auto object-contain" 
             />
-          </a>
         </Link>
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex items-center gap-8">
           {navItems.map((item) => (
-            <Link key={item.path} href={item.path}>
-              <a 
-                className={`text-sm font-medium tracking-wide uppercase transition-all hover:text-accent ${
-                  location === item.path 
-                    ? "text-accent font-bold" 
-                    : "text-white/80"
-                }`}
-              >
+            <Link 
+              key={item.path} 
+              href={item.path}
+              className={`text-sm font-medium tracking-wide uppercase transition-all hover:text-accent ${
+                location === item.path 
+                  ? "text-accent font-bold" 
+                  : "text-white/80"
+              }`}
+            >
                 {item.label}
-              </a>
             </Link>
           ))}
           <Link href="/contact">
@@ -78,15 +76,15 @@ export function Navbar() {
             <SheetContent className="bg-black/95 border-white/10 text-white">
               <div className="flex flex-col gap-8 mt-10">
                 {navItems.map((item) => (
-                  <Link key={item.path} href={item.path}>
-                    <a 
-                      onClick={() => setIsOpen(false)}
-                      className={`text-2xl font-heading font-bold transition-colors hover:text-accent ${
-                        location === item.path ? "text-accent" : "text-white"
-                      }`}
-                    >
+                  <Link 
+                    key={item.path} 
+                    href={item.path}
+                    onClick={() => setIsOpen(false)}
+                    className={`text-2xl font-heading font-bold transition-colors hover:text-accent ${
+                      location === item.path ? "text-accent" : "text-white"
+                    }`}
+                  >
                       {item.label}
-                    </a>
                   </Link>
                 ))}
                 <Button className="w-full bg-accent hover:bg-accent/90 text-white rounded-full h-12 text-lg font-bold">
@@ -109,8 +107,7 @@ export function Footer() {
           
           {/* Column 1: Brand */}
           <div className="space-y-6">
-            <Link href="/">
-              <a className="block">
+            <Link href="/" className="block">
                 <div className="flex items-center gap-3">
                   <img 
                     src={logoImage} 
@@ -118,7 +115,6 @@ export function Footer() {
                     className="h-10 w-auto object-contain opacity-90" 
                   />
                 </div>
-              </a>
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
               Providing top-tier logistics and supply chain solutions across North America. Reliable, efficient, and customer-focused.
@@ -129,10 +125,10 @@ export function Footer() {
           <div>
             <h3 className="font-heading font-bold text-lg mb-6 text-white tracking-wider">QUICK LINKS</h3>
             <ul className="space-y-4">
-              <li><Link href="/"><a className="text-gray-400 hover:text-accent hover:pl-2 transition-all">Home</a></Link></li>
-              <li><Link href="/about-us"><a className="text-gray-400 hover:text-accent hover:pl-2 transition-all">About Us</a></Link></li>
-              <li><Link href="/what-we-do"><a className="text-gray-400 hover:text-accent hover:pl-2 transition-all">Services</a></Link></li>
-              <li><Link href="/contact"><a className="text-gray-400 hover:text-accent hover:pl-2 transition-all">Contact</a></Link></li>
+              <li><Link href="/" className="text-gray-400 hover:text-accent hover:pl-2 transition-all">Home</Link></li>
+              <li><Link href="/about-us" className="text-gray-400 hover:text-accent hover:pl-2 transition-all">About Us</Link></li>
+              <li><Link href="/what-we-do" className="text-gray-400 hover:text-accent hover:pl-2 transition-all">Services</Link></li>
+              <li><Link href="/contact" className="text-gray-400 hover:text-accent hover:pl-2 transition-all">Contact</Link></li>
             </ul>
           </div>
 
