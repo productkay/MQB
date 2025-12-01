@@ -50,72 +50,65 @@
   --radius: 0.25rem;
 }
 
-/* LIGHT MODE - Professional, Clean, Trustworthy */
+/* DARK MODE DEFAULT - Agency Style */
 :root {
-  /* Navy Blue Base */
-  --background: 0 0% 100%;
-  --foreground: 222 47% 11%; /* Dark Navy Text */
-
-  --card: 0 0% 100%;
-  --card-foreground: 222 47% 11%;
-
-  --popover: 0 0% 100%;
-  --popover-foreground: 222 47% 11%;
-
-  /* Brand Primary - Deep Corporate Blue */
-  --primary: 222 47% 20%;
-  --primary-foreground: 210 40% 98%;
-
-  /* Brand Secondary - Light Grey/Silver */
-  --secondary: 210 40% 96.1%;
-  --secondary-foreground: 222 47% 11.2%;
-
-  /* Brand Accent - Safety Red (used sparingly) */
-  --accent: 350 80% 55%;
-  --accent-foreground: 0 0% 100%;
-
-  --muted: 210 40% 96.1%;
-  --muted-foreground: 215 16% 47%;
-
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 210 40% 98%;
-
-  --border: 214 32% 91%;
-  --input: 214 32% 91%;
-  --ring: 222 47% 20%;
-
-  --radius: 0.25rem;
-}
-
-.dark {
-  /* Dark Mode - Industrial Night */
-  --background: 222 47% 11%;
+  /* Dark Grey Background #1a1a1a */
+  --background: 220 13% 10%; 
   --foreground: 210 40% 98%;
 
-  --card: 222 47% 14%;
+  /* Darker Card Background #222222 */
+  --card: 220 13% 14%;
   --card-foreground: 210 40% 98%;
 
-  --popover: 222 47% 14%;
+  --popover: 220 13% 14%;
   --popover-foreground: 210 40% 98%;
 
-  --primary: 210 40% 98%;
+  /* Deep Blue Accent/Primary */
+  --primary: 215 50% 55%; /* Lighter blue for dark mode readability */
   --primary-foreground: 222 47% 11.2%;
 
-  --secondary: 217 32% 17%;
+  /* Secondary Dark Grey */
+  --secondary: 217 19% 20%;
   --secondary-foreground: 210 40% 98%;
 
-  --accent: 350 80% 55%; /* Keep red pop */
+  /* Keep Red Accent for CTAs */
+  --accent: 350 80% 55%;
   --accent-foreground: 210 40% 98%;
 
-  --muted: 217 32% 17%;
+  --muted: 217 19% 20%;
   --muted-foreground: 215 20% 65%;
 
   --destructive: 0 62.8% 30.6%;
   --destructive-foreground: 210 40% 98%;
 
-  --border: 217 32% 17%;
-  --input: 217 32% 17%;
-  --ring: 212.7 26.8% 83.9%;
+  --border: 217 19% 20%;
+  --input: 217 19% 20%;
+  --ring: 215 50% 55%;
+
+  --radius: 0.25rem;
+}
+
+/* Keep existing dark mode values just in case, but they are redundant now if root is dark */
+.dark {
+  --background: 220 13% 10%;
+  --foreground: 210 40% 98%;
+  --card: 220 13% 14%;
+  --card-foreground: 210 40% 98%;
+  --popover: 220 13% 14%;
+  --popover-foreground: 210 40% 98%;
+  --primary: 215 50% 55%;
+  --primary-foreground: 222 47% 11.2%;
+  --secondary: 217 19% 20%;
+  --secondary-foreground: 210 40% 98%;
+  --accent: 350 80% 55%;
+  --accent-foreground: 210 40% 98%;
+  --muted: 217 19% 20%;
+  --muted-foreground: 215 20% 65%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 217 19% 20%;
+  --input: 217 19% 20%;
+  --ring: 215 50% 55%;
 }
 
 @layer base {

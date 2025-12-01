@@ -7,7 +7,7 @@ import heroVideo from "@assets/generated_videos/highway_traffic_at_night_time_la
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-background text-foreground">
       <Navbar />
       
       <main className="flex-grow">
@@ -19,12 +19,12 @@ export default function Home() {
               muted 
               loop 
               playsInline
-              className="w-full h-full object-cover opacity-60"
+              className="w-full h-full object-cover opacity-50"
             >
               <source src={heroVideo} type="video/mp4" />
             </video>
             {/* Dark Grey Overlay */}
-            <div className="absolute inset-0 bg-black/50" />
+            <div className="absolute inset-0 bg-black/60" />
           </div>
           
           <div className="container relative z-10 px-4 text-white mt-20">
@@ -32,17 +32,17 @@ export default function Home() {
               <h1 className="text-5xl md:text-8xl font-heading font-extrabold leading-tight mb-6 tracking-tight">
                 Moving Your <br/>Business <span className="text-accent">Forward.</span>
               </h1>
-              <p className="text-xl md:text-2xl text-gray-200 mb-10 leading-relaxed max-w-2xl font-light">
+              <p className="text-xl md:text-2xl text-gray-300 mb-10 leading-relaxed max-w-2xl font-light">
                 Premier logistics solutions connecting North America to the world. Reliable, efficient, and built for scale.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link href="/contact">
-                  <Button size="lg" className="bg-accent hover:bg-accent/90 text-white text-lg px-10 h-14 rounded-sm font-bold uppercase tracking-wide">
+                  <Button size="lg" className="bg-accent hover:bg-accent/90 text-white text-lg px-10 h-14 rounded-sm font-bold uppercase tracking-wide border-0">
                     Get a Quote
                   </Button>
                 </Link>
                 <Link href="/what-we-do">
-                  <Button size="lg" variant="outline" className="text-white border-white hover:bg-white/10 text-lg px-10 h-14 rounded-sm font-bold uppercase tracking-wide">
+                  <Button size="lg" variant="outline" className="text-white border-white/20 hover:bg-white/10 text-lg px-10 h-14 rounded-sm font-bold uppercase tracking-wide backdrop-blur-sm">
                     Our Services
                   </Button>
                 </Link>
@@ -55,7 +55,7 @@ export default function Home() {
         <section className="py-24 bg-background">
           <div className="container px-4 mx-auto">
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <h2 className="text-3xl md:text-4xl font-heading font-bold text-primary mb-4">
+              <h2 className="text-3xl md:text-4xl font-heading font-bold text-white mb-4">
                 Why Choose Pinnacle?
               </h2>
               <p className="text-muted-foreground text-lg">
@@ -65,34 +65,34 @@ export default function Home() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {/* Feature 1 */}
-              <div className="group p-8 border border-border rounded-lg bg-card hover:shadow-lg hover:border-accent/20 transition-all duration-300">
-                <div className="bg-primary/5 w-14 h-14 rounded-lg flex items-center justify-center mb-6 group-hover:bg-accent/10 transition-colors">
-                  <Globe className="w-7 h-7 text-primary group-hover:text-accent transition-colors" />
+              <div className="group p-8 border border-white/5 rounded-lg bg-card hover:bg-card/80 hover:border-primary/50 transition-all duration-300 shadow-lg shadow-black/20">
+                <div className="bg-primary/10 w-14 h-14 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+                  <Globe className="w-7 h-7 text-primary group-hover:text-white transition-colors" />
                 </div>
-                <h3 className="text-xl font-bold mb-3 text-primary">Global Reach</h3>
-                <p className="text-muted-foreground leading-relaxed">
+                <h3 className="text-xl font-bold mb-3 text-white">Global Reach</h3>
+                <p className="text-gray-400 leading-relaxed group-hover:text-gray-300">
                   Extensive network covering key markets across North America and international shipping lanes.
                 </p>
               </div>
 
               {/* Feature 2 */}
-              <div className="group p-8 border border-border rounded-lg bg-card hover:shadow-lg hover:border-accent/20 transition-all duration-300">
-                <div className="bg-primary/5 w-14 h-14 rounded-lg flex items-center justify-center mb-6 group-hover:bg-accent/10 transition-colors">
-                  <Clock className="w-7 h-7 text-primary group-hover:text-accent transition-colors" />
+              <div className="group p-8 border border-white/5 rounded-lg bg-card hover:bg-card/80 hover:border-primary/50 transition-all duration-300 shadow-lg shadow-black/20">
+                <div className="bg-primary/10 w-14 h-14 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+                  <Clock className="w-7 h-7 text-primary group-hover:text-white transition-colors" />
                 </div>
-                <h3 className="text-xl font-bold mb-3 text-primary">Time-Critical</h3>
-                <p className="text-muted-foreground leading-relaxed">
+                <h3 className="text-xl font-bold mb-3 text-white">Time-Critical</h3>
+                <p className="text-gray-400 leading-relaxed group-hover:text-gray-300">
                   Expedited shipping options for when your cargo absolutely needs to be there on time.
                 </p>
               </div>
 
               {/* Feature 3 */}
-              <div className="group p-8 border border-border rounded-lg bg-card hover:shadow-lg hover:border-accent/20 transition-all duration-300">
-                <div className="bg-primary/5 w-14 h-14 rounded-lg flex items-center justify-center mb-6 group-hover:bg-accent/10 transition-colors">
-                  <Package className="w-7 h-7 text-primary group-hover:text-accent transition-colors" />
+              <div className="group p-8 border border-white/5 rounded-lg bg-card hover:bg-card/80 hover:border-primary/50 transition-all duration-300 shadow-lg shadow-black/20">
+                <div className="bg-primary/10 w-14 h-14 rounded-lg flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+                  <Package className="w-7 h-7 text-primary group-hover:text-white transition-colors" />
                 </div>
-                <h3 className="text-xl font-bold mb-3 text-primary">Secure Handling</h3>
-                <p className="text-muted-foreground leading-relaxed">
+                <h3 className="text-xl font-bold mb-3 text-white">Secure Handling</h3>
+                <p className="text-gray-400 leading-relaxed group-hover:text-gray-300">
                   State-of-the-art warehousing and tracking systems ensure your goods are always safe.
                 </p>
               </div>
@@ -101,17 +101,17 @@ export default function Home() {
         </section>
 
         {/* Image Break / CTA */}
-        <section className="py-24 bg-secondary relative overflow-hidden">
+        <section className="py-24 bg-secondary/30 relative overflow-hidden border-y border-white/5">
           <div className="container px-4 mx-auto flex flex-col md:flex-row items-center gap-12">
             <div className="w-full md:w-1/2">
               <img 
                 src={mapImage} 
                 alt="Global Logistics" 
-                className="rounded-xl shadow-2xl transform md:-rotate-2 hover:rotate-0 transition-transform duration-500"
+                className="rounded-xl shadow-2xl shadow-black/50 transform md:-rotate-2 hover:rotate-0 transition-transform duration-500 opacity-90 hover:opacity-100"
               />
             </div>
             <div className="w-full md:w-1/2 space-y-6">
-              <h2 className="text-3xl md:text-4xl font-heading font-bold text-primary">
+              <h2 className="text-3xl md:text-4xl font-heading font-bold text-white">
                 Integrated Supply Chain Solutions
               </h2>
               <div className="space-y-4">
@@ -122,14 +122,14 @@ export default function Home() {
                   "Cross-border expertise and customs brokerage"
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-3">
-                    <CheckCircle2 className="w-6 h-6 text-accent shrink-0" />
-                    <p className="text-lg text-primary/80">{item}</p>
+                    <CheckCircle2 className="w-6 h-6 text-primary shrink-0" />
+                    <p className="text-lg text-gray-300">{item}</p>
                   </div>
                 ))}
               </div>
               <div className="pt-4">
                 <Link href="/about-us">
-                  <Button variant="link" className="text-accent hover:text-accent/80 p-0 text-lg font-semibold flex items-center gap-2">
+                  <Button variant="link" className="text-primary hover:text-primary/80 p-0 text-lg font-semibold flex items-center gap-2">
                     Learn more about our process <ArrowRight className="w-5 h-5" />
                   </Button>
                 </Link>
@@ -139,24 +139,24 @@ export default function Home() {
         </section>
 
         {/* Stats */}
-        <section className="py-20 bg-primary text-white">
+        <section className="py-20 bg-background border-t border-white/5">
           <div className="container px-4 mx-auto">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-white/10">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-white/5">
               <div>
-                <div className="text-4xl md:text-5xl font-heading font-bold text-accent mb-2">25+</div>
-                <div className="text-white/70">Years Experience</div>
+                <div className="text-4xl md:text-5xl font-heading font-bold text-primary mb-2">25+</div>
+                <div className="text-gray-400">Years Experience</div>
               </div>
               <div>
-                <div className="text-4xl md:text-5xl font-heading font-bold text-accent mb-2">10k+</div>
-                <div className="text-white/70">Shipments Monthly</div>
+                <div className="text-4xl md:text-5xl font-heading font-bold text-primary mb-2">10k+</div>
+                <div className="text-gray-400">Shipments Monthly</div>
               </div>
               <div>
-                <div className="text-4xl md:text-5xl font-heading font-bold text-accent mb-2">50+</div>
-                <div className="text-white/70">Global Partners</div>
+                <div className="text-4xl md:text-5xl font-heading font-bold text-primary mb-2">50+</div>
+                <div className="text-gray-400">Global Partners</div>
               </div>
               <div>
-                <div className="text-4xl md:text-5xl font-heading font-bold text-accent mb-2">24/7</div>
-                <div className="text-white/70">Customer Support</div>
+                <div className="text-4xl md:text-5xl font-heading font-bold text-primary mb-2">24/7</div>
+                <div className="text-gray-400">Customer Support</div>
               </div>
             </div>
           </div>
