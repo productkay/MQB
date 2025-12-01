@@ -161,19 +161,19 @@ export default function Home() {
             </motion.section>
 
             {/* Obstacles to Outcomes - Sticky Scroll Layout */}
-            <section className="py-24 bg-[#163442] relative">
+            <section className="py-24 bg-[#163442] relative min-h-[200vh]">
               <div className="container px-4 md:px-[8%] mx-auto">
                 
                 {/* Desktop Sticky Scroll Layout */}
-                <div className="hidden md:flex gap-12 items-start">
+                <div className="hidden md:flex gap-16 items-start">
                    {/* Left Column: Sticky Image */}
-                   <div className="w-[40%] flex-none sticky top-[15vh]">
-                      <div className="w-full aspect-[4/3] rounded-3xl overflow-hidden relative shadow-2xl">
+                   <div className="w-[46%] flex-none sticky top-[10vh]">
+                      <div className="w-full h-[80vh] max-h-[720px] rounded-[32px] overflow-hidden relative shadow-[0_28px_60px_rgba(0,0,0,0.35)]">
                         <AnimatePresence mode="wait">
                           <motion.div
                             key={activeImage}
-                            initial={{ opacity: 0, scale: 0.95 }}
-                            animate={{ opacity: 1, scale: 1 }}
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
                             transition={{ duration: 0.5, ease: "easeInOut" }}
                             className="absolute inset-0 w-full h-full"
@@ -195,7 +195,7 @@ export default function Home() {
                       <motion.div 
                         onViewportEnter={() => setActiveImage(mexicoTruckImage)}
                         viewport={{ amount: 0.5, margin: "0px 0px -50% 0px" }}
-                        className="mb-12"
+                        className="mb-12 min-h-[50vh] flex flex-col justify-center"
                       >
                          <motion.div
                            initial="hidden"
@@ -214,7 +214,7 @@ export default function Home() {
                              <span className="text-[#a8b3c0]">From Obstacles to Outcomes.</span>
                            </motion.h2>
 
-                           <motion.p variants={fadeInUp} className="text-lg text-white/90 leading-relaxed mb-8 max-w-xl">
+                           <motion.p variants={fadeInUp} className="text-lg text-[#d7e3ee] leading-relaxed mb-8 max-w-xl">
                              We specialize in efficient cross-border transportation solutions tailored to your business needs. Whether it's full truckload, LTL, or specialized freight, our team ensures smooth delivery, reliable timelines, and hassle-free customs handling.
                            </motion.p>
 
@@ -237,17 +237,17 @@ export default function Home() {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ amount: 0.5, margin: "-10% 0px -40% 0px" }}
                             onViewportEnter={() => setActiveImage(item.image)}
-                            className="py-14 border-t border-white/10"
+                            className="py-24 min-h-[70vh] border-t border-white/10 flex flex-col justify-center"
                           >
-                             <h3 className="text-2xl font-bold text-white mb-3">{item.title}</h3>
-                             <p className="text-white/80 leading-relaxed mb-4 max-w-lg">
+                             <h3 className="text-[1.6rem] font-bold text-white mb-4">{item.title}</h3>
+                             <p className="text-[#d7e3ee] leading-relaxed mb-4 max-w-lg text-lg">
                                 {item.description}
                              </p>
                              
                              {item.list && (
                                 <ul className="mt-3 pl-5 list-none space-y-2">
                                   {item.list.map((listItem, i) => (
-                                    <li key={i} className="flex items-center text-white/80 text-base">
+                                    <li key={i} className="flex items-center text-[#d7e3ee] text-lg">
                                       <span className="w-1.5 h-1.5 bg-[#33a3d8] rounded-full mr-3 flex-shrink-0" /> {listItem}
                                     </li>
                                   ))}
@@ -262,7 +262,7 @@ export default function Home() {
                 {/* Mobile Layout (Stack) */}
                 <div className="md:hidden flex flex-col gap-12">
                   {/* Header Section */}
-                  <div className="text-center px-4">
+                  <div className="text-center px-4 py-10">
                      <div className="flex flex-col gap-1 mb-6 items-center">
                        <span className="text-xs font-bold tracking-widest uppercase text-[#33a3d8]">Transportation & Warehousing</span>
                        <span className="text-xs font-bold tracking-widest uppercase text-[#33a3d8]">Complex Projects to Mexico</span>
@@ -272,7 +272,7 @@ export default function Home() {
                        You need it done, <br/> we've done it. <br/>
                        <span className="text-[#a8b3c0]">From Obstacles <br/> to Outcomes.</span>
                      </h2>
-                     <p className="text-base text-white/90 leading-relaxed mb-8">
+                     <p className="text-base text-[#d7e3ee] leading-relaxed mb-8">
                        We specialize in efficient cross-border transportation solutions tailored to your business needs. Whether it's full truckload, LTL, or specialized freight, our team ensures smooth delivery, reliable timelines, and hassle-free customs handling.
                      </p>
                      <Link href="/contact">
@@ -283,28 +283,28 @@ export default function Home() {
                   </div>
 
                   {/* Services List */}
-                  <div className="space-y-16">
+                  <div className="space-y-16 px-4">
                      {/* Default / Mexico */}
                      <div className="space-y-6">
-                        <div className="rounded-2xl overflow-hidden h-[300px] shadow-lg border border-white/10">
+                        <div className="rounded-[24px] overflow-hidden h-[300px] shadow-lg border border-white/10">
                            <img src={mexicoTruckImage} alt="Mexico Logistics" className="w-full h-full object-cover" />
                         </div>
                      </div>
 
                      {SERVICES_DATA.map((item) => (
-                        <div key={item.id} className="space-y-6 px-4">
-                           <div className="rounded-2xl overflow-hidden h-[300px] shadow-lg border border-white/10 sticky top-24 z-10">
+                        <div key={item.id} className="space-y-6">
+                           <div className="rounded-[24px] overflow-hidden h-[300px] shadow-lg border border-white/10 sticky top-24 z-10">
                               <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
                            </div>
-                           <div className="relative z-20 bg-[#163442]/90 backdrop-blur-sm p-4 rounded-xl border border-white/5">
+                           <div className="relative z-20 bg-[#163442]/95 backdrop-blur-sm p-6 rounded-xl border border-white/5 mt-4">
                               <h3 className="text-2xl font-bold text-white mb-3">{item.title}</h3>
-                              <p className="text-white/80 leading-relaxed mb-4">
+                              <p className="text-[#d7e3ee] leading-relaxed mb-4">
                                  {item.description}
                               </p>
                               {item.list && (
                                 <ul className="space-y-2">
                                   {item.list.map((listItem, i) => (
-                                    <li key={i} className="flex items-center text-white/80 text-sm">
+                                    <li key={i} className="flex items-center text-[#d7e3ee] text-sm">
                                       <span className="w-1.5 h-1.5 bg-[#33a3d8] rounded-full mr-3 flex-shrink-0" /> {listItem}
                                     </li>
                                   ))}

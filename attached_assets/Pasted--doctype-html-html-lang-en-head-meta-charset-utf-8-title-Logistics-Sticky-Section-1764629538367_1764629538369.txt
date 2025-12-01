@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Logistics Sticky Section</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0f2530;
+      color: #ffffff;
+    }
+
+    /* ---- SECTION LAYOUT ---- */
+
+    .services-section {
+      position: relative;
+      background: #163442;
+      padding: 80px 8%;
+      min-height: 200vh;
+    }
+
+    .services-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      gap: 40px;
+      align-items: center; /* vertically align image + text like Salient */
+    }
+
+    .services-photo {
+      position: relative;
+      flex: 0 0 46%;
+      min-height: 400px;
+    }
+
+    /* Sticky + tall photo for desktop */
+    #stickyPhoto {
+      border-radius: 32px;
+      overflow: hidden;
+      height: min(80vh, 720px); /* almost full height */
+      position: relative;
+      box-shadow: 0 28px 60px rgba(0,0,0,0.35);
+    }
+
+    #stickyPhoto img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    #stickyPhoto img.active {
+      opacity: 1;
+    }
+
+    .services-right {
+      flex: 1;
+    }
+
+    .services-intro {
+      margin-bottom: 3rem;
+    }
+
+    .eyebrow {
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      color: #33a3d8;
+      margin-bottom: 1rem;
+    }
+
+    .services-intro h2 {
+      font-size: 2.6rem;
+      line-height: 1.1;
+      margin: 0 0 1.5rem;
+    }
+
+    .services-intro h2 span {
+      color: #a8b3c0;
+    }
+
+    .services-intro .lead {
+      max-width: 36rem;
+      margin-bottom: 1.5rem;
+      color: #d7e3ee;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 0.9rem 1.8rem;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #163442;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .service-block {
+      padding: 100px 0;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      min-height: 70vh;
+    }
+
+    .service-block h3 {
+      font-size: 1.6rem;
+      margin: 0 0 1rem;
+    }
+
+    .service-block p {
+      max-width: 32rem;
+      line-height: 1.6;
+      color: #d7e3ee;
+    }
+
+    .service-block ul {
+      margin-top: 0.75rem;
+      padding-left: 1.2rem;
+      color: #d7e3ee;
+    }
+
+    /* ---- Mobile-only images inside each block ---- */
+
+    .mobile-image {
+      display: none;
+    }
+
+    .mobile-image img {
+      width: 100%;
+      display: block;
+      border-radius: 24px;
+    }
+
+    /* ---- RESPONSIVE ---- */
+
+    @media (max-width: 900px) {
+      .services-section {
+        padding: 40px 6%;
+      }
+
+      .services-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .services-photo {
+        flex: 1 1 100%;
+      }
+
+      /* Hide sticky/swapping stack on mobile */
+      #stickyPhoto {
+        display: none;
+      }
+
+      .services-intro h2 {
+        font-size: 2.1rem;
+      }
+
+      .service-block,
+      .services-intro {
+        padding-top: 40px;
+      }
+
+      .mobile-image {
+        display: block;
+        margin-bottom: 24px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== STICKY + SWAPPING SECTION ===== -->
+  <section class="services-section">
+    <div class="services-inner">
+
+      <!-- LEFT: sticky/swapping photo (desktop only) -->
+      <div class="services-photo">
+        <div class="services-photo-inner" id="stickyPhoto">
+          <!-- REPLACE these src values with your own images -->
+
+          <!-- Default / intro -->
+          <img src="https://images.pexels.com/photos/980000/pexels-photo-980000.jpeg?auto=compress&cs=tinysrgb&w=1600"
+               alt="Cross-border logistics"
+               data-key="intro"
+               class="active">
+
+          <!-- Containers -->
+          <img src="https://images.pexels.com/photos/906494/pexels-photo-906494.jpeg?auto=compress&cs=tinysrgb&w=1600"
+               alt="Containers"
+               data-key="containers">
+
+          <!-- Project cargo -->
+          <img src="https://images.pexels.com/photos/6347539/pexels-photo-6347539.jpeg?auto=compress&cs=tinysrgb&w=1600"
+               alt="Project cargo"
+               data-key="project">
+
+          <!-- General cargo -->
+          <img src="https://images.pexels.com/photos/4484078/pexels-photo-4484078.jpeg?auto=compress&cs=tinysrgb&w=1600"
+               alt="General cargo"
+               data-key="general">
+
+          <!-- Warehousing -->
+          <img src="https://images.pexels.com/photos/4484077/pexels-photo-4484077.jpeg?auto=compress&cs=tinysrgb&w=1600"
+               alt="Warehouse"
+               data-key="warehouse">
+        </div>
+      </div>
+
+      <!-- RIGHT: copy + mobile images -->
+      <div class="services-right">
+
+        <!-- Intro block -->
+        <div class="services-intro" data-image-key="intro">
+          <!-- Mobile image for intro -->
+          <div class="mobile-image">
+            <img src="https://images.pexels.com/photos/980000/pexels-photo-980000.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                 alt="Cross-border logistics mobile">
+          </div>
+
+          <p class="eyebrow">
+            TRANSPORTATION &amp; WAREHOUSING<br>
+            COMPLEX PROJECTS TO MEXICO<br>
+            SEAMLESS LOGISTICS BETWEEN CANADA &amp; MEXICO 🇨🇦🇲🇽
+          </p>
+
+          <h2>
+            You need it done, we've done it.<br>
+            <span>From Obstacles to Outcomes.</span>
+          </h2>
+
+          <p class="lead">
+            We specialize in efficient cross-border transportation solutions tailored to your business needs.
+            Whether it's full truckload, LTL, or specialized freight, our team ensures smooth delivery,
+            reliable timelines, and hassle-free customs handling.
+          </p>
+
+          <a href="#quote" class="btn-primary">Get a Quote</a>
+        </div>
+
+        <!-- Containers -->
+        <div class="service-block" data-image-key="containers">
+          <div class="mobile-image">
+            <img src="https://images.pexels.com/photos/906494/pexels-photo-906494.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                 alt="Containers mobile">
+          </div>
+
+          <h3>Containers</h3>
+          <p>
+            Need a Container in Canada? We've got you covered! Whether you're looking to rent or buy containers,
+            we offer high-quality containers tailored to your needs, perfect for storage, shipping, or custom projects.
+          </p>
+          <ul>
+            <li>Fast delivery</li>
+            <li>Competitive pricing</li>
+            <li>Reliable service guaranteed</li>
+          </ul>
+        </div>
+
+        <!-- Project Cargo -->
+        <div class="service-block" data-image-key="project">
+          <div class="mobile-image">
+            <img src="https://images.pexels.com/photos/6347539/pexels-photo-6347539.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                 alt="Project cargo mobile">
+          </div>
+
+          <h3>Project Cargo</h3>
+          <p>
+            Every client has unique needs; we customize our services to meet your specific logistics requirements.
+            Specialized transport for oversized, heavy-lift, or complex shipments—planned with precision and
+            delivered with confidence across global routes.
+          </p>
+        </div>
+
+        <!-- General Cargo -->
+        <div class="service-block" data-image-key="general">
+          <div class="mobile-image">
+            <img src="https://images.pexels.com/photos/4484078/pexels-photo-4484078.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                 alt="General cargo mobile">
+          </div>
+
+          <h3>General Cargo</h3>
+          <p>
+            We handle your general cargo with efficiency and care. Whether it’s packaged goods, machinery,
+            or consumer products. Our streamlined processes ensure timely delivery and secure handling
+            across global routes.
+          </p>
+        </div>
+
+        <!-- Transportation & Warehousing -->
+        <div class="service-block" data-image-key="warehouse">
+          <div class="mobile-image">
+            <img src="https://images.pexels.com/photos/4484077/pexels-photo-4484077.jpeg?auto=compress&cs=tinysrgb&w=1600"
+                 alt="Warehousing mobile">
+          </div>
+
+          <h3>Transportation &amp; Warehousing</h3>
+          <p>
+            We leverage a robust network of partners worldwide to facilitate smooth and cost-effective
+            transportation and warehousing solutions. Integrated solutions for secure storage and efficient
+            cargo movement—delivering speed, reliability, and global reach from dock to destination.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== JS: pin image + swap per section ===== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const section   = document.querySelector('.services-section');
+      const photoCol  = document.querySelector('.services-photo');
+      const photo     = document.getElementById('stickyPhoto');
+      const offset    = 120; // distance from top when pinned
+
+      const photoImages = Array.from(photo.querySelectorAll('img'));
+      const blocks      = document.querySelectorAll('[data-image-key]');
+
+      function isDesktop() {
+        return window.innerWidth > 900;
+      }
+
+      // Pin/position logic for sticky image
+      function pinUpdate() {
+        if (!isDesktop()) {
+          // reset for mobile (image hidden anyway)
+          photo.style.position = 'static';
+          photo.style.top      = '0';
+          photo.style.left     = '0';
+          photo.style.width    = '100%';
+          return;
+        }
+
+        const sectionRect  = section.getBoundingClientRect();
+        const sectionTop   = window.scrollY + sectionRect.top;
+        const sectionHeight= sectionRect.height;
+        const scroll       = window.scrollY;
+
+        const parentRect   = photoCol.getBoundingClientRect();
+        const parentLeft   = parentRect.left + window.scrollX;
+        const parentWidth  = parentRect.width;
+
+        const photoHeight  = photo.offsetHeight || (window.innerHeight * 0.8);
+
+        const start = sectionTop;
+        const end   = sectionTop + sectionHeight - photoHeight - offset;
+
+        if (scroll < start) {
+          photo.style.position = 'relative';
+          photo.style.top      = '0';
+          photo.style.left     = '0';
+          photo.style.width    = '100%';
+        } else if (scroll >= start && scroll <= end) {
+          photo.style.position = 'fixed';
+          photo.style.top      = offset + 'px';
+          photo.style.left     = parentLeft + 'px';
+          photo.style.width    = parentWidth + 'px';
+        } else {
+          photo.style.position = 'absolute';
+          photo.style.top      = (sectionHeight - photoHeight) + 'px';
+          photo.style.left     = '0';
+          photo.style.width    = '100%';
+        }
+      }
+
+      // Swap which image is visible
+      function setActiveImage(key) {
+        if (!isDesktop()) return;
+        photoImages.forEach(img => {
+          img.classList.toggle('active', img.dataset.key === key);
+        });
+      }
+
+      // Observe each text block to know when it's centered / visible
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && isDesktop()) {
+              const key = entry.target.getAttribute('data-image-key');
+              if (key) setActiveImage(key);
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+
+      blocks.forEach(b => observer.observe(b));
+
+      window.addEventListener('scroll', pinUpdate);
+      window.addEventListener('resize', () => {
+        pinUpdate();
+        if (!isDesktop()) {
+          setActiveImage('intro'); // default on mobile (though sticky stack hidden)
+        }
+      });
+
+      pinUpdate();
+    });
+  </script>
+</body>
+</html>
