@@ -72,14 +72,14 @@ export default function Home() {
           ref={ref}
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }} // Custom ease similar to Salient
-          className="relative w-full h-[85vh] min-h-[600px] rounded-[1.5rem] md:rounded-[3rem] overflow-hidden shadow-2xl shadow-accent/5 border border-white/10 mx-auto max-w-[1800px] group mb-6 z-0"
+          transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }} // Custom ease similar to Salient
+          className="relative w-full h-[85vh] min-h-[600px] rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl shadow-accent/5 border border-white/10 mx-auto max-w-[1800px] group mb-6 z-0"
         >
               {/* Background Video with Parallax */}
               <motion.div 
                 initial={{ scale: 1.1 }} 
                 animate={{ scale: 1 }} 
-                transition={{ duration: 1.5, ease: "easeOut" }}
+                transition={{ duration: 2.0, ease: "easeOut" }}
                 style={{ y, opacity }} 
                 className="absolute inset-0 z-0"
               >
@@ -169,7 +169,7 @@ export default function Home() {
                 >
                    
                    {/* 1. Complex Projects to Mexico - Full Width */}
-                   <motion.div variants={fadeInUp} className="md:col-span-2 group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500">
+                   <motion.div variants={fadeInUp} className="md:col-span-2 group relative rounded-3xl overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500">
                       <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[500px]">
                          <div className="relative h-full min-h-[300px] overflow-hidden">
                             <motion.img 
@@ -197,7 +197,7 @@ export default function Home() {
                    </motion.div>
 
                    {/* 2. Containers */}
-                   <motion.div variants={fadeInUp} className="group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
+                   <motion.div variants={fadeInUp} className="group relative rounded-3xl overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
                       <div className="relative h-[300px] overflow-hidden">
                          <motion.img 
                            whileHover={{ scale: 1.05 }}
@@ -224,7 +224,7 @@ export default function Home() {
                    </motion.div>
 
                    {/* 3. Project Cargo */}
-                   <motion.div variants={fadeInUp} className="group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
+                   <motion.div variants={fadeInUp} className="group relative rounded-3xl overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
                       <div className="relative h-[300px] overflow-hidden">
                          <motion.img 
                            whileHover={{ scale: 1.05 }}
@@ -243,7 +243,7 @@ export default function Home() {
                    </motion.div>
 
                    {/* 4. General Cargo */}
-                   <motion.div variants={fadeInUp} className="group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
+                   <motion.div variants={fadeInUp} className="group relative rounded-3xl overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
                       <div className="relative h-[300px] overflow-hidden">
                          <motion.img 
                            whileHover={{ scale: 1.05 }}
@@ -262,7 +262,7 @@ export default function Home() {
                    </motion.div>
 
                    {/* 5. Transportation & Warehousing */}
-                   <motion.div variants={fadeInUp} className="group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
+                   <motion.div variants={fadeInUp} className="group relative rounded-3xl overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
                       <div className="relative h-[300px] overflow-hidden">
                          <motion.img 
                            whileHover={{ scale: 1.05 }}
@@ -288,7 +288,7 @@ export default function Home() {
                     <CarouselContent>
                       {/* 1. Complex Projects to Mexico */}
                       <CarouselItem>
-                        <div className="group relative rounded-[1.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 h-full">
+                        <div className="group relative rounded-2xl overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 h-full">
                           <div className="relative h-[250px] overflow-hidden">
                               <img 
                                 src={mexicoTruckImage} 
@@ -314,7 +314,7 @@ export default function Home() {
                       
                       {/* 2. Containers */}
                       <CarouselItem>
-                        <div className="group relative rounded-[1.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
+                        <div className="group relative rounded-2xl overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
                             <div className="relative h-[250px] overflow-hidden">
                               <img 
                                 src={containerStackImage} 
@@ -334,7 +334,7 @@ export default function Home() {
                       
                       {/* 3. Project Cargo */}
                       <CarouselItem>
-                        <div className="group relative rounded-[1.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
+                        <div className="group relative rounded-2xl overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
                             <div className="relative h-[250px] overflow-hidden">
                               <img 
                                 src={projectCargoImage} 
@@ -353,7 +353,7 @@ export default function Home() {
                       
                       {/* 4. General Cargo */}
                       <CarouselItem>
-                        <div className="group relative rounded-[1.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
+                        <div className="group relative rounded-2xl overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
                             <div className="relative h-[250px] overflow-hidden">
                               <img 
                                 src={generalCargoImage} 
@@ -372,7 +372,7 @@ export default function Home() {
                       
                       {/* 5. Transportation & Warehousing */}
                       <CarouselItem>
-                        <div className="group relative rounded-[1.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
+                        <div className="group relative rounded-2xl overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
                             <div className="relative h-[250px] overflow-hidden">
                               <img 
                                 src={warehousingImage} 
@@ -425,7 +425,7 @@ export default function Home() {
                       hidden: { opacity: 0, x: -30 },
                       visible: { opacity: 1, x: 0, transition: { duration: 1, ease: "easeOut" } }
                     }}
-                    className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-colors duration-500 h-[600px]"
+                    className="group relative rounded-2xl md:rounded-3xl overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-colors duration-500 h-[600px]"
                   >
                      <div className="absolute inset-0 overflow-hidden">
                         <motion.img 
@@ -452,7 +452,7 @@ export default function Home() {
                       hidden: { opacity: 0, y: 30 },
                       visible: { opacity: 1, y: 0, transition: { duration: 1, ease: "easeOut", delay: 0.2 } }
                     }} 
-                    className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-colors duration-500 h-[600px]"
+                    className="group relative rounded-2xl md:rounded-3xl overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-colors duration-500 h-[600px]"
                   >
                      <div className="absolute inset-0 overflow-hidden">
                         <motion.img 
@@ -479,7 +479,7 @@ export default function Home() {
                       hidden: { opacity: 0, x: 30 },
                       visible: { opacity: 1, x: 0, transition: { duration: 1, ease: "easeOut", delay: 0.4 } }
                     }}
-                    className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-colors duration-500 h-[600px]"
+                    className="group relative rounded-2xl md:rounded-3xl overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-colors duration-500 h-[600px]"
                   >
                      <div className="absolute inset-0 overflow-hidden">
                         <motion.img 
@@ -540,7 +540,7 @@ export default function Home() {
                         <motion.div 
                           key={i} 
                           variants={fadeInUp}
-                          className="relative h-[300px] group overflow-hidden border border-white/5 rounded-[1.5rem] md:rounded-[2rem]"
+                          className="relative h-[300px] group overflow-hidden border border-white/5 rounded-2xl md:rounded-3xl"
                         >
                            <motion.img 
                              whileHover={{ scale: 1.1 }}
