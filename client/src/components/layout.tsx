@@ -37,9 +37,11 @@ export function Navbar() {
         {/* Logo */}
         <Link href="/">
           <a className="flex items-center gap-2 group">
-            <span className="font-heading font-black text-2xl md:text-3xl tracking-tighter uppercase">
-               <span className="text-accent">MQB World</span> <span className="text-white">Logistics</span>
-            </span>
+            <img 
+              src={logoImage} 
+              alt="MQB World Logistics" 
+              className="h-12 md:h-16 w-auto object-contain transition-opacity hover:opacity-80" 
+            />
           </a>
         </Link>
 
@@ -109,9 +111,11 @@ export function Footer() {
           <div className="space-y-6">
             <Link href="/">
               <a className="block">
-                <span className="font-heading font-black text-2xl tracking-tighter uppercase">
-                  <span className="text-accent">MQB World</span> <span className="text-white">Logistics</span>
-                </span>
+                <img 
+                  src={logoImage} 
+                  alt="MQB World Logistics" 
+                  className="h-12 w-auto object-contain opacity-80" 
+                />
               </a>
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed max-w-xs">

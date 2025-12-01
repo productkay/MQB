@@ -252,7 +252,7 @@ export default function Home() {
                  </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-0 rounded-[2rem] overflow-hidden border border-white/10">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                  {[
                     { name: "CONSTRUCTION", image: constructionImage },
                     { name: "MODULAR BUILD", image: modularImage },
@@ -261,7 +261,7 @@ export default function Home() {
                     { name: "MANUFACTURING", image: manufacturingImage },
                     { name: "MINING", image: miningImage }
                  ].map((industry, i) => (
-                    <div key={i} className="relative h-[300px] group overflow-hidden border border-white/5">
+                    <div key={i} className="relative h-[300px] group overflow-hidden border border-white/5 rounded-[2rem]">
                        <img 
                          src={industry.image} 
                          alt={industry.name} 

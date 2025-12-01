@@ -52,27 +52,27 @@
 
 /* DARK MODE DEFAULT - Agency Style */
 :root {
-  /* Dark Grey Background #1a1a1a */
-  --background: 220 13% 10%; 
+  /* Dark Blue-Grey Background #283E4C */
+  --background: 203 31% 23%; 
   --foreground: 210 40% 98%;
 
-  /* Darker Card Background #222222 */
-  --card: 220 13% 14%;
+  /* Darker Card Background */
+  --card: 203 31% 20%;
   --card-foreground: 210 40% 98%;
 
-  --popover: 220 13% 14%;
+  --popover: 203 31% 20%;
   --popover-foreground: 210 40% 98%;
 
   /* Deep Blue Accent/Primary */
-  --primary: 215 50% 55%; /* Lighter blue for dark mode readability */
+  --primary: 215 50% 55%;
   --primary-foreground: 222 47% 11.2%;
 
   /* Secondary Dark Grey */
   --secondary: 217 19% 20%;
   --secondary-foreground: 210 40% 98%;
 
-  /* Electric Blue Accent for CTAs */
-  --accent: 210 100% 50%;
+  /* MQB Blue Accent #27ACE2 */
+  --accent: 197 71% 52%;
   --accent-foreground: 210 40% 98%;
 
   --muted: 217 19% 20%;
@@ -83,23 +83,23 @@
 
   --border: 217 19% 20%;
   --input: 217 19% 20%;
-  --ring: 215 50% 55%;
+  --ring: 197 71% 52%;
 
   --radius: 2rem;
 }
 
 .dark {
-  --background: 220 13% 10%;
+  --background: 203 31% 23%;
   --foreground: 210 40% 98%;
-  --card: 220 13% 14%;
+  --card: 203 31% 20%;
   --card-foreground: 210 40% 98%;
-  --popover: 220 13% 14%;
+  --popover: 203 31% 20%;
   --popover-foreground: 210 40% 98%;
   --primary: 215 50% 55%;
   --primary-foreground: 222 47% 11.2%;
   --secondary: 217 19% 20%;
   --secondary-foreground: 210 40% 98%;
-  --accent: 210 100% 50%;
+  --accent: 197 71% 52%;
   --accent-foreground: 210 40% 98%;
   --muted: 217 19% 20%;
   --muted-foreground: 215 20% 65%;
@@ -107,7 +107,7 @@
   --destructive-foreground: 210 40% 98%;
   --border: 217 19% 20%;
   --input: 217 19% 20%;
-  --ring: 215 50% 55%;
+  --ring: 197 71% 52%;
 }
 
 @layer base {
