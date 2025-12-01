@@ -22,6 +22,19 @@ export default function Quote() {
   const [pickupDate, setPickupDate] = useState("");
   const [pickupLocation, setPickupLocation] = useState("");
   const [deliveryLocation, setDeliveryLocation] = useState("");
+  const [pickupType, setPickupType] = useState("Business with Dock or Forklift");
+  const [deliveryType, setDeliveryType] = useState("Business with Dock or Forklift");
+
+  // Location Autocomplete Mock Data
+  const locationSuggestions = [
+    "New York NY, 10001, US",
+    "Newmarket ON, L3X 0A1, CA",
+    "Newark NJ, 07101, US",
+    "New Haven CT, 06501, US",
+    "Newark DE, 19702, US"
+  ];
+  const [showPickupSuggestions, setShowPickupSuggestions] = useState(false);
+  const [showDeliverySuggestions, setShowDeliverySuggestions] = useState(false);
 
   // LTL State
   const [ltlItems, setLtlItems] = useState([
@@ -74,6 +87,52 @@ export default function Quote() {
     return 0;
   };
 
+  // Autocomplete Component
+  const LocationInput = ({ 
+    value, 
+    onChange, 
+    showSuggestions, 
+    setShowSuggestions, 
+    placeholder 
+  }: { 
+    value: string, 
+    onChange: (val: string) => void, 
+    showSuggestions: boolean, 
+    setShowSuggestions: (show: boolean) => void,
+    placeholder: string
+  }) => (
+    <div className="relative">
+      <MapPin className="absolute left-3 top-2.5 w-4 h-4 text-slate-400" />
+      <Input 
+        className="pl-10 border-slate-300 rounded bg-white h-10 focus:ring-sky-500 focus:border-sky-500 text-slate-900" 
+        placeholder={placeholder}
+        value={value}
+        onChange={(e) => {
+          onChange(e.target.value);
+          setShowSuggestions(true);
+        }}
+        onFocus={() => setShowSuggestions(true)}
+        onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
+      />
+      {showSuggestions && value.length > 0 && (
+        <div className="absolute z-50 w-full mt-1 bg-white border border-slate-200 rounded shadow-lg max-h-60 overflow-auto">
+          {locationSuggestions.filter(s => s.toLowerCase().includes(value.toLowerCase()) || value.length < 2).map((suggestion, i) => (
+            <div 
+              key={i} 
+              className="px-4 py-2 hover:bg-sky-50 cursor-pointer text-sm text-slate-700"
+              onMouseDown={() => {
+                onChange(suggestion);
+                setShowSuggestions(false);
+              }}
+            >
+              {suggestion}
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+
   return (
     <div className="min-h-screen flex flex-col bg-slate-100 text-slate-900 font-sans">
       <Navbar />
@@ -81,45 +140,118 @@ export default function Quote() {
       <main className="flex-grow flex items-start justify-center py-32 px-4">
         <section className="w-full max-w-5xl bg-white shadow-sm border border-slate-200 rounded-lg">
           
-          {/* Header / Pickup & Delivery Location Section (Preserved per request) */}
-           <div className="p-6 md:p-8 border-b border-slate-200 bg-slate-50/50 rounded-t-lg">
-              <motion.div 
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4 }}
-                className="mb-6"
-              >
-                 <Button variant="ghost" className="mb-2 pl-0 hover:bg-transparent hover:text-[#283E4C] text-slate-500" onClick={() => window.history.back()}>
-                  <ArrowLeft className="w-4 h-4 mr-2" /> Back to Home
-                </Button>
-                <h1 className="text-2xl font-bold text-slate-800 uppercase tracking-tight">
-                   Request a Quote
-                </h1>
-              </motion.div>
+          {/* Header / Pickup & Delivery Location Section */}
+           <div className="p-6 md:p-8 border-b border-slate-200 bg-sky-700 text-white rounded-t-lg">
+              <div className="mb-8">
+                 <h1 className="text-2xl font-bold text-center mb-8">Get Quotes</h1>
+                 <div className="flex items-center justify-between px-4 md:px-12 relative">
+                    {/* Stepper Mockup */}
+                    <div className="absolute top-1/2 left-0 w-full h-0.5 bg-sky-500/50 -z-0"></div>
+                    <div className="relative z-10 flex flex-col items-center gap-2">
+                      <div className="w-8 h-8 rounded-full bg-white text-sky-700 flex items-center justify-center font-bold text-sm border-2 border-sky-300">1</div>
+                      <span className="text-xs font-semibold text-sky-200">Get Quotes</span>
+                    </div>
+                    <div className="relative z-10 flex flex-col items-center gap-2 opacity-70">
+                      <div className="w-8 h-8 rounded-full bg-sky-800 text-white flex items-center justify-center font-bold text-sm border-2 border-sky-600">2</div>
+                      <span className="text-xs font-semibold">Select Quotes</span>
+                    </div>
+                    <div className="relative z-10 flex flex-col items-center gap-2 opacity-70">
+                      <div className="w-8 h-8 rounded-full bg-sky-800 text-white flex items-center justify-center font-bold text-sm border-2 border-sky-600">3</div>
+                      <span className="text-xs font-semibold">Shipment Details</span>
+                    </div>
+                    <div className="relative z-10 flex flex-col items-center gap-2 opacity-70">
+                      <div className="w-8 h-8 rounded-full bg-sky-800 text-white flex items-center justify-center font-bold text-sm border-2 border-sky-600">4</div>
+                      <span className="text-xs font-semibold">Book Shipment</span>
+                    </div>
+                 </div>
+              </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                 <div className="space-y-1">
-                   <Label className="text-xs font-semibold tracking-wide text-slate-500">PICKUP LOCATION</Label>
-                   <div className="relative">
-                     <MapPin className="absolute left-3 top-2.5 w-4 h-4 text-slate-400" />
-                     <Input 
-                       className="pl-10 border-slate-300 rounded-md bg-white h-10 focus:ring-sky-500 focus:border-sky-500 text-slate-900" 
-                       placeholder="Zip/Postal Code or City"
-                       value={pickupLocation}
-                       onChange={(e) => setPickupLocation(e.target.value)}
-                     />
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+                 {/* Pickup Column */}
+                 <div className="space-y-6">
+                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                     <div className="md:col-span-2 space-y-1">
+                       <Label className="text-[10px] font-bold tracking-wide text-sky-100 uppercase">* PICKUP LOCATION</Label>
+                       <LocationInput 
+                          value={pickupLocation} 
+                          onChange={setPickupLocation}
+                          showSuggestions={showPickupSuggestions}
+                          setShowSuggestions={setShowPickupSuggestions}
+                          placeholder="Zip/Postal Code or City"
+                       />
+                     </div>
+                     <div className="space-y-1 pt-5">
+                        <Label className="text-[10px] font-bold tracking-wide text-sky-100 uppercase flex items-center gap-1">
+                          SPECIAL HANDLING <Info className="w-3 h-3" />
+                        </Label>
+                        <div className="flex items-center gap-2">
+                           <Checkbox id="pickup-appt" className="border-sky-300 data-[state=checked]:bg-sky-500 data-[state=checked]:text-white" />
+                           <label htmlFor="pickup-appt" className="text-xs text-sky-100 cursor-pointer underline">Pickup by Appointment</label>
+                        </div>
+                     </div>
+                   </div>
+                   
+                   <div className="space-y-1">
+                     <Label className="text-[10px] font-bold tracking-wide text-sky-100 uppercase">* LOCATION TYPE</Label>
+                     <Select value={pickupType} onValueChange={setPickupType}>
+                       <SelectTrigger className="bg-sky-800 border-sky-600 text-white h-10 rounded focus:ring-sky-400 focus:border-sky-400">
+                         <SelectValue />
+                       </SelectTrigger>
+                       <SelectContent>
+                         <SelectItem value="Business with Dock or Forklift">Business with Dock or Forklift</SelectItem>
+                         <SelectItem value="Business without Dock or Forklift">Business without Dock or Forklift</SelectItem>
+                         <SelectItem value="Residential">Residential</SelectItem>
+                         <SelectItem value="Construction Site">Construction Site</SelectItem>
+                         <SelectItem value="Trade Show / Convention">Trade Show / Convention</SelectItem>
+                       </SelectContent>
+                     </Select>
                    </div>
                  </div>
-                 <div className="space-y-1">
-                   <Label className="text-xs font-semibold tracking-wide text-slate-500">DELIVERY LOCATION</Label>
-                   <div className="relative">
-                     <MapPin className="absolute left-3 top-2.5 w-4 h-4 text-slate-400" />
-                     <Input 
-                       className="pl-10 border-slate-300 rounded-md bg-white h-10 focus:ring-sky-500 focus:border-sky-500 text-slate-900" 
-                       placeholder="Zip/Postal Code or City"
-                       value={deliveryLocation}
-                       onChange={(e) => setDeliveryLocation(e.target.value)}
-                     />
+
+                 {/* Delivery Column */}
+                 <div className="space-y-6">
+                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                     <div className="md:col-span-2 space-y-1">
+                       <Label className="text-[10px] font-bold tracking-wide text-sky-100 uppercase">* DELIVERY LOCATION</Label>
+                       <LocationInput 
+                          value={deliveryLocation} 
+                          onChange={setDeliveryLocation}
+                          showSuggestions={showDeliverySuggestions}
+                          setShowSuggestions={setShowDeliverySuggestions}
+                          placeholder="Zip/Postal Code or City"
+                       />
+                     </div>
+                     <div className="space-y-1 pt-5">
+                        <Label className="text-[10px] font-bold tracking-wide text-sky-100 uppercase flex items-center gap-1">
+                          SPECIAL HANDLING <Info className="w-3 h-3" />
+                        </Label>
+                        <div className="flex flex-col gap-1">
+                           <div className="flex items-center gap-2">
+                             <Checkbox id="delivery-appt" className="border-sky-300 data-[state=checked]:bg-sky-500 data-[state=checked]:text-white" />
+                             <label htmlFor="delivery-appt" className="text-xs text-sky-100 cursor-pointer underline">Delivery by Appointment</label>
+                           </div>
+                           <div className="flex items-center gap-2">
+                             <Checkbox id="delivery-liftgate" className="border-sky-300 data-[state=checked]:bg-sky-500 data-[state=checked]:text-white" />
+                             <label htmlFor="delivery-liftgate" className="text-xs text-sky-100 cursor-pointer underline">Liftgate Required</label>
+                           </div>
+                        </div>
+                     </div>
+                   </div>
+
+                   <div className="space-y-1">
+                     <Label className="text-[10px] font-bold tracking-wide text-sky-100 uppercase">* LOCATION TYPE</Label>
+                     <Select value={deliveryType} onValueChange={setDeliveryType}>
+                       <SelectTrigger className="bg-sky-800 border-sky-600 text-white h-10 rounded focus:ring-sky-400 focus:border-sky-400">
+                         <SelectValue />
+                       </SelectTrigger>
+                       <SelectContent>
+                         <SelectItem value="Business with Dock or Forklift">Business with Dock or Forklift</SelectItem>
+                         <SelectItem value="Business without Dock or Forklift">Business without Dock or Forklift</SelectItem>
+                         <SelectItem value="Residential">Residential</SelectItem>
+                         <SelectItem value="Construction Site">Construction Site</SelectItem>
+                         <SelectItem value="Trade Show / Convention">Trade Show / Convention</SelectItem>
+                       </SelectContent>
+                     </Select>
                    </div>
                  </div>
               </div>
@@ -195,8 +327,8 @@ export default function Quote() {
                            </button>
                         )}
                         
-                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                          <div className="lg:col-span-3 space-y-1">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                          <div className="lg:col-span-8 space-y-1">
                             <label className="text-xs font-semibold tracking-wide text-slate-500 flex items-center justify-between">
                               <span>* DESCRIPTION OF GOODS</span>
                               <TooltipProvider>
@@ -221,7 +353,7 @@ export default function Quote() {
                             />
                           </div>
 
-                          <div className="lg:col-span-2 space-y-1">
+                          <div className="lg:col-span-4 space-y-1">
                             <label className="text-xs font-semibold tracking-wide text-slate-500">
                               * NUMBER OF ITEMS
                             </label>
@@ -254,7 +386,7 @@ export default function Quote() {
                             </div>
                           </div>
 
-                          <div className="lg:col-span-3 space-y-1">
+                          <div className="lg:col-span-4 space-y-1">
                             <label className="text-xs font-semibold tracking-wide text-slate-500">
                               * DIMENSIONS
                             </label>
@@ -266,7 +398,7 @@ export default function Quote() {
                             </div>
                           </div>
 
-                          <div className="lg:col-span-2 space-y-1">
+                          <div className="lg:col-span-4 space-y-1">
                             <label className="text-xs font-semibold tracking-wide text-slate-500">
                               * WEIGHT PER ITEM
                             </label>
@@ -276,7 +408,7 @@ export default function Quote() {
                             </div>
                           </div>
 
-                          <div className="lg:col-span-2 space-y-1">
+                          <div className="lg:col-span-4 space-y-1">
                             <label className="text-xs font-semibold tracking-wide text-slate-500">
                               CLASS (USA)
                             </label>
@@ -436,46 +568,46 @@ export default function Quote() {
                     />
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    <div className="space-y-1">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div className="lg:col-span-8 space-y-1">
                       <label className="text-xs font-semibold tracking-wide text-slate-500">
                         * DESCRIPTION OF GOODS
                       </label>
-                      <input type="text" placeholder="Description of Goods" value={flatbedData.description} onChange={(e) => setFlatbedData({...flatbedData, description: e.target.value})} className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
+                      <input type="text" placeholder="Description of Goods" value={flatbedData.description} onChange={(e) => setFlatbedData({...flatbedData, description: e.target.value})} className="w-full border border-slate-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
                     </div>
 
-                    <div className="space-y-1">
-                      <label className="text-xs font-semibold tracking-wide text-slate-500">
-                        * DIMENSIONS
-                      </label>
-                      <div className="flex gap-2">
-                        <input type="number" placeholder="L" value={flatbedData.length} onChange={(e) => setFlatbedData({...flatbedData, length: e.target.value})} className="w-1/3 border border-slate-300 rounded-md px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
-                        <input type="number" placeholder="W" value={flatbedData.width} onChange={(e) => setFlatbedData({...flatbedData, width: e.target.value})} className="w-1/3 border border-slate-300 rounded-md px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
-                        <input type="number" placeholder="H" value={flatbedData.height} onChange={(e) => setFlatbedData({...flatbedData, height: e.target.value})} className="w-1/3 border border-slate-300 rounded-md px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
-                        <span className="self-center text-xs font-semibold text-slate-500 ml-1">IN</span>
-                      </div>
-                    </div>
-
-                    <div className="space-y-1">
-                      <label className="text-xs font-semibold tracking-wide text-slate-500">
-                        * TOTAL WEIGHT
-                      </label>
-                      <div className="flex">
-                        <input type="number" placeholder="0" value={flatbedData.weight} onChange={(e) => setFlatbedData({...flatbedData, weight: e.target.value})} className="flex-1 border border-r-0 border-slate-300 rounded-l-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
-                        <span className="inline-flex items-center px-3 border border-l-0 border-slate-300 rounded-r-md text-xs font-semibold text-slate-500 bg-slate-50">LB</span>
-                      </div>
-                    </div>
-
-                    <div className="space-y-1">
+                    <div className="lg:col-span-4 space-y-1">
                       <label className="text-xs font-semibold tracking-wide text-slate-500">
                         * TRUCK TYPE
                       </label>
-                      <select value={flatbedData.truckType} onChange={(e) => setFlatbedData({...flatbedData, truckType: e.target.value})} className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900">
+                      <select value={flatbedData.truckType} onChange={(e) => setFlatbedData({...flatbedData, truckType: e.target.value})} className="w-full border border-slate-300 rounded px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900">
                         <option value="Flatbed">Flatbed</option>
                         <option value="Step Deck">Step Deck</option>
                         <option value="Double Drop">Double Drop</option>
                         <option value="RGN">RGN</option>
                       </select>
+                    </div>
+
+                    <div className="lg:col-span-4 space-y-1">
+                      <label className="text-xs font-semibold tracking-wide text-slate-500">
+                        * DIMENSIONS
+                      </label>
+                      <div className="flex gap-2">
+                        <input type="number" placeholder="L" value={flatbedData.length} onChange={(e) => setFlatbedData({...flatbedData, length: e.target.value})} className="w-1/3 border border-slate-300 rounded px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
+                        <input type="number" placeholder="W" value={flatbedData.width} onChange={(e) => setFlatbedData({...flatbedData, width: e.target.value})} className="w-1/3 border border-slate-300 rounded px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
+                        <input type="number" placeholder="H" value={flatbedData.height} onChange={(e) => setFlatbedData({...flatbedData, height: e.target.value})} className="w-1/3 border border-slate-300 rounded px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
+                        <span className="self-center text-xs font-semibold text-slate-500 ml-1">IN</span>
+                      </div>
+                    </div>
+
+                    <div className="lg:col-span-4 space-y-1">
+                      <label className="text-xs font-semibold tracking-wide text-slate-500">
+                        * TOTAL WEIGHT
+                      </label>
+                      <div className="flex">
+                        <input type="number" placeholder="0" value={flatbedData.weight} onChange={(e) => setFlatbedData({...flatbedData, weight: e.target.value})} className="flex-1 border border-r-0 border-slate-300 rounded-l rounded-r-none px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
+                        <span className="inline-flex items-center px-3 border border-l-0 border-slate-300 rounded-r rounded-l-none text-xs font-semibold text-slate-500 bg-slate-50">LB</span>
+                      </div>
                     </div>
                   </div>
 
@@ -524,31 +656,31 @@ export default function Quote() {
                     />
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                    <div className="space-y-1">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div className="lg:col-span-8 space-y-1">
                       <label className="text-xs font-semibold tracking-wide text-slate-500">
                         * DESCRIPTION OF GOODS
                       </label>
-                      <input type="text" placeholder="Description of Goods" value={containerData.description} onChange={(e) => setContainerData({...containerData, description: e.target.value})} className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
+                      <input type="text" placeholder="Description of Goods" value={containerData.description} onChange={(e) => setContainerData({...containerData, description: e.target.value})} className="w-full border border-slate-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
                     </div>
 
-                    <div className="space-y-1">
+                    <div className="lg:col-span-4 space-y-1">
                       <label className="text-xs font-semibold tracking-wide text-slate-500">
                         * TYPE
                       </label>
-                      <select value={containerData.type} onChange={(e) => setContainerData({...containerData, type: e.target.value})} className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900">
+                      <select value={containerData.type} onChange={(e) => setContainerData({...containerData, type: e.target.value})} className="w-full border border-slate-300 rounded px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900">
                         <option value="Empty">Empty</option>
                         <option value="Full">Full</option>
                       </select>
                     </div>
 
-                    <div className="space-y-1">
+                    <div className="lg:col-span-6 space-y-1">
                       <label className="text-xs font-semibold tracking-wide text-slate-500">
                         * # AND LENGTH OF CONTAINERS
                       </label>
                       <div className="flex gap-2">
-                        <input type="number" placeholder="#" value={containerData.quantity} onChange={(e) => setContainerData({...containerData, quantity: e.target.value})} className="w-1/3 border border-slate-300 rounded-md px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
-                        <select value={containerData.size} onChange={(e) => setContainerData({...containerData, size: e.target.value})} className="flex-1 border border-slate-300 rounded-md px-2 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900">
+                        <input type="number" placeholder="#" value={containerData.quantity} onChange={(e) => setContainerData({...containerData, quantity: e.target.value})} className="w-1/3 border border-slate-300 rounded px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
+                        <select value={containerData.size} onChange={(e) => setContainerData({...containerData, size: e.target.value})} className="flex-1 border border-slate-300 rounded px-2 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900">
                           <option value="40' Standard">40' Standard</option>
                           <option value="20' Standard">20' Standard</option>
                           <option value="45' High Cube">45' High Cube</option>
@@ -556,13 +688,13 @@ export default function Quote() {
                       </div>
                     </div>
 
-                    <div className="space-y-1">
+                    <div className="lg:col-span-6 space-y-1">
                       <label className="text-xs font-semibold tracking-wide text-slate-500">
                         * WEIGHT PER CONTAINER
                       </label>
                       <div className="flex">
-                        <input type="number" placeholder="0" value={containerData.weight} onChange={(e) => setContainerData({...containerData, weight: e.target.value})} className="flex-1 border border-r-0 border-slate-300 rounded-l-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
-                        <span className="inline-flex items-center px-3 border border-l-0 border-slate-300 rounded-r-md text-xs font-semibold text-slate-500 bg-slate-50">LB</span>
+                        <input type="number" placeholder="0" value={containerData.weight} onChange={(e) => setContainerData({...containerData, weight: e.target.value})} className="flex-1 border border-r-0 border-slate-300 rounded-l rounded-r-none px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
+                        <span className="inline-flex items-center px-3 border border-l-0 border-slate-300 rounded-r rounded-l-none text-xs font-semibold text-slate-500 bg-slate-50">LB</span>
                       </div>
                     </div>
                   </div>
@@ -619,38 +751,48 @@ export default function Quote() {
                     />
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="space-y-1 md:col-span-2">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div className="lg:col-span-8 space-y-1">
                       <label className="text-xs font-semibold tracking-wide text-slate-500">
                         * DESCRIPTION OF GOODS
                       </label>
-                      <input type="text" placeholder="Description of Goods" value={parcelItems[0].description} onChange={(e) => { const newItems = [...parcelItems]; newItems[0].description = e.target.value; setParcelItems(newItems); }} className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
+                      <input type="text" placeholder="Description of Goods" value={parcelItems[0].description} onChange={(e) => { const newItems = [...parcelItems]; newItems[0].description = e.target.value; setParcelItems(newItems); }} className="w-full border border-slate-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
                     </div>
 
-                    <div className="space-y-1">
+                    <div className="lg:col-span-4 space-y-1">
                       <label className="text-xs font-semibold tracking-wide text-slate-500">
                         * NUMBER OF PARCELS
                       </label>
-                      <input type="number" min="1" placeholder="0" value={parcelItems[0].quantity} onChange={(e) => { const newItems = [...parcelItems]; newItems[0].quantity = e.target.value; setParcelItems(newItems); }} className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
+                      <input type="number" min="1" placeholder="0" value={parcelItems[0].quantity} onChange={(e) => { const newItems = [...parcelItems]; newItems[0].quantity = e.target.value; setParcelItems(newItems); }} className="w-full border border-slate-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
                     </div>
-                  </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="space-y-1">
+                    <div className="lg:col-span-4 space-y-1">
+                      <label className="text-xs font-semibold tracking-wide text-slate-500">
+                        * DIMENSIONS
+                      </label>
+                      <div className="flex gap-2">
+                        <input type="number" placeholder="L" value={parcelItems[0].length} onChange={(e) => { const newItems = [...parcelItems]; newItems[0].length = e.target.value; setParcelItems(newItems); }} className="w-full border border-slate-300 rounded px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
+                        <input type="number" placeholder="W" value={parcelItems[0].width} onChange={(e) => { const newItems = [...parcelItems]; newItems[0].width = e.target.value; setParcelItems(newItems); }} className="w-full border border-slate-300 rounded px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
+                        <input type="number" placeholder="H" value={parcelItems[0].height} onChange={(e) => { const newItems = [...parcelItems]; newItems[0].height = e.target.value; setParcelItems(newItems); }} className="w-full border border-slate-300 rounded px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
+                        <span className="self-center text-xs font-semibold text-slate-500 ml-1">IN</span>
+                      </div>
+                    </div>
+
+                    <div className="lg:col-span-4 space-y-1">
                       <label className="text-xs font-semibold tracking-wide text-slate-500">
                         * TOTAL WEIGHT
                       </label>
                       <div className="flex">
-                        <input type="number" placeholder="0" value={parcelItems[0].weight} onChange={(e) => { const newItems = [...parcelItems]; newItems[0].weight = e.target.value; setParcelItems(newItems); }} className="flex-1 border border-r-0 border-slate-300 rounded-l-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
-                        <span className="inline-flex items-center px-3 border border-l-0 border-slate-300 rounded-r-md text-xs font-semibold text-slate-500 bg-slate-50">LB</span>
+                        <input type="number" placeholder="0" value={parcelItems[0].weight} onChange={(e) => { const newItems = [...parcelItems]; newItems[0].weight = e.target.value; setParcelItems(newItems); }} className="flex-1 border border-r-0 border-slate-300 rounded-l rounded-r-none px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
+                        <span className="inline-flex items-center px-3 border border-l-0 border-slate-300 rounded-r rounded-l-none text-xs font-semibold text-slate-500 bg-slate-50">LB</span>
                       </div>
                     </div>
 
-                    <div className="space-y-1">
+                    <div className="lg:col-span-4 space-y-1">
                       <label className="text-xs font-semibold tracking-wide text-slate-500">
                         SERVICE LEVEL
                       </label>
-                      <select className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900">
+                      <select className="w-full border border-slate-300 rounded px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900">
                         <option>Standard</option>
                         <option>Express</option>
                         <option>Overnight</option>
