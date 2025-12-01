@@ -153,7 +153,7 @@ export default function Home() {
                       />
                       <p className="text-sm font-bold tracking-widest uppercase text-gray-400">You need it done, we've done it.</p>
                    </div>
-                   <h2 className="text-5xl md:text-7xl font-heading font-black text-white mb-8 uppercase max-w-5xl">
+                   <h2 className="text-4xl md:text-7xl font-heading font-black text-white mb-8 uppercase max-w-5xl">
                      From Obstacles <br/> to Outcomes.
                    </h2>
                 </motion.div>
@@ -400,13 +400,13 @@ export default function Home() {
 
             {/* SKY, LAND, SEA Section */}
             <section className="pb-32 bg-background relative">
-              <div className="container px-4 mx-auto">
+              <div className="container px-8 md:px-4 mx-auto">
                 <motion.h2 
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.8 }}
-                  className="text-4xl font-heading font-bold text-white text-center mb-16 uppercase"
+                  className="text-4xl font-heading font-bold text-white text-center mb-16 uppercase max-w-xs mx-auto md:max-w-none"
                 >
                   We excel in all domains
                 </motion.h2>
@@ -414,12 +414,18 @@ export default function Home() {
                 <motion.div 
                   initial="hidden"
                   whileInView="visible"
-                  viewport={{ once: true, margin: "-50px" }}
+                  viewport={{ once: true, amount: 0.2 }}
                   variants={staggerContainer}
                   className="grid grid-cols-1 lg:grid-cols-3 gap-6 auto-rows-fr"
                 >
                   {/* SKY Card */}
-                  <motion.div variants={fadeInUp} className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-colors duration-500 h-[600px]">
+                  <motion.div 
+                    variants={{
+                      hidden: { opacity: 0, x: -50 },
+                      visible: { opacity: 1, x: 0, transition: { duration: 0.8 } }
+                    }}
+                    className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-colors duration-500 h-[600px]"
+                  >
                      <div className="absolute inset-0 overflow-hidden">
                         <motion.img 
                           whileHover={{ scale: 1.1 }}
@@ -440,7 +446,13 @@ export default function Home() {
                   </motion.div>
 
                   {/* LAND Card */}
-                  <motion.div variants={fadeInUp} className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-colors duration-500 h-[600px]">
+                  <motion.div 
+                    variants={{
+                      hidden: { opacity: 0, y: 50 },
+                      visible: { opacity: 1, y: 0, transition: { duration: 0.8 } }
+                    }} 
+                    className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-colors duration-500 h-[600px]"
+                  >
                      <div className="absolute inset-0 overflow-hidden">
                         <motion.img 
                           whileHover={{ scale: 1.1 }}
@@ -461,7 +473,13 @@ export default function Home() {
                   </motion.div>
 
                   {/* SEA Card */}
-                  <motion.div variants={fadeInUp} className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-colors duration-500 h-[600px]">
+                  <motion.div 
+                    variants={{
+                      hidden: { opacity: 0, x: 50 },
+                      visible: { opacity: 1, x: 0, transition: { duration: 0.8 } }
+                    }}
+                    className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-colors duration-500 h-[600px]"
+                  >
                      <div className="absolute inset-0 overflow-hidden">
                         <motion.img 
                           whileHover={{ scale: 1.1 }}
@@ -555,7 +573,7 @@ export default function Home() {
                  whileInView={{ opacity: 1, scale: 1 }}
                  viewport={{ once: true }}
                  transition={{ duration: 0.8 }}
-                 className="max-w-4xl mx-auto relative z-10"
+                 className="max-w-4xl mx-auto relative z-10 px-8 md:px-0"
                >
                   <h2 className="text-6xl md:text-9xl font-heading font-black text-white mb-10 leading-[0.9]">
                      READY TO <br/>
