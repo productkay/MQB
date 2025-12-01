@@ -1,8 +1,9 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Menu, Phone, Truck } from "lucide-react";
+import { Menu, Phone } from "lucide-react";
 import { useState, useEffect } from "react";
+import logoImage from "@assets/2e319828-0c84-424c-b5a0-f58f6f2f9f3d-removebg-preview_1764616477753.png";
 
 export function Navbar() {
   const [location] = useLocation();
@@ -28,20 +29,19 @@ export function Navbar() {
     <header 
       className={`fixed top-0 z-50 w-full transition-all duration-300 ${
         isScrolled 
-          ? "bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b shadow-sm" 
+          ? "bg-background/95 backdrop-blur-md border-b border-white/10 shadow-lg" 
           : "bg-transparent border-transparent"
       }`}
     >
-      <div className="container mx-auto px-4 h-20 flex items-center justify-between">
+      <div className="container mx-auto px-4 h-24 flex items-center justify-between">
         {/* Logo */}
         <Link href="/">
           <a className="flex items-center gap-2 group">
-            <div className={`p-2 rounded-sm transition-colors ${isScrolled ? "bg-primary group-hover:bg-primary/90" : "bg-white/10 backdrop-blur-sm group-hover:bg-white/20"}`}>
-              <Truck className={`h-6 w-6 ${isScrolled ? "text-white" : "text-white"}`} />
-            </div>
-            <span className={`font-heading font-bold text-xl md:text-2xl tracking-tight uppercase transition-colors ${isScrolled ? "text-primary" : "text-white"}`}>
-              Pinnacle <span className="text-accent">Logistics</span>
-            </span>
+            <img 
+              src={logoImage} 
+              alt="MQB World Logistics" 
+              className="h-12 md:h-16 w-auto object-contain brightness-0 invert transition-opacity hover:opacity-80" 
+            />
           </a>
         </Link>
 
@@ -50,10 +50,10 @@ export function Navbar() {
           {navItems.map((item) => (
             <Link key={item.path} href={item.path}>
               <a 
-                className={`text-sm font-medium transition-colors hover:text-accent ${
+                className={`text-sm font-medium tracking-wide uppercase transition-all hover:text-accent ${
                   location === item.path 
-                    ? "text-accent font-semibold" 
-                    : isScrolled ? "text-foreground" : "text-white/90"
+                    ? "text-accent font-bold" 
+                    : "text-white/80"
                 }`}
               >
                 {item.label}
@@ -61,7 +61,7 @@ export function Navbar() {
             </Link>
           ))}
           <Link href="/contact">
-            <Button className={`${isScrolled ? "bg-primary hover:bg-primary/90" : "bg-accent hover:bg-accent/90"} text-white font-semibold transition-colors`}>
+            <Button className="bg-white text-black hover:bg-gray-200 rounded-full px-6 font-bold transition-transform hover:scale-105">
               Get a Quote
             </Button>
           </Link>
@@ -71,25 +71,25 @@ export function Navbar() {
         <div className="md:hidden">
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className={isScrolled ? "text-foreground" : "text-white hover:bg-white/10"}>
+              <Button variant="ghost" size="icon" className="text-white hover:bg-white/10">
                 <Menu className="h-6 w-6" />
               </Button>
             </SheetTrigger>
-            <SheetContent>
-              <div className="flex flex-col gap-6 mt-10">
+            <SheetContent className="bg-black/95 border-white/10 text-white">
+              <div className="flex flex-col gap-8 mt-10">
                 {navItems.map((item) => (
                   <Link key={item.path} href={item.path}>
                     <a 
                       onClick={() => setIsOpen(false)}
-                      className={`text-lg font-medium transition-colors hover:text-accent ${
-                        location === item.path ? "text-accent" : "text-foreground"
+                      className={`text-2xl font-heading font-bold transition-colors hover:text-accent ${
+                        location === item.path ? "text-accent" : "text-white"
                       }`}
                     >
                       {item.label}
                     </a>
                   </Link>
                 ))}
-                <Button className="w-full bg-primary hover:bg-primary/90 text-white">
+                <Button className="w-full bg-accent hover:bg-accent/90 text-white rounded-full h-12 text-lg font-bold">
                   Get a Quote
                 </Button>
               </div>
@@ -103,66 +103,66 @@ export function Navbar() {
 
 export function Footer() {
   return (
-    <footer className="bg-[#2A2A2A] text-white">
-      <div className="container mx-auto px-4 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-12">
+    <footer className="bg-black text-white border-t border-white/10">
+      <div className="container mx-auto px-4 py-20">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
           
           {/* Column 1: Brand */}
-          <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <Truck className="h-6 w-6 text-accent" />
-              <span className="font-heading font-bold text-xl tracking-tight uppercase">
-                Pinnacle <span className="text-accent">Logistics</span>
-              </span>
-            </div>
-            <p className="text-gray-400 text-sm leading-relaxed">
+          <div className="space-y-6">
+            <img 
+              src={logoImage} 
+              alt="MQB World Logistics" 
+              className="h-12 w-auto object-contain brightness-0 invert opacity-80" 
+            />
+            <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
               Providing top-tier logistics and supply chain solutions across North America. Reliable, efficient, and customer-focused.
             </p>
           </div>
 
           {/* Column 2: Quick Links */}
           <div>
-            <h3 className="font-heading font-bold text-lg mb-6 text-white">Quick Links</h3>
-            <ul className="space-y-3">
-              <li><Link href="/"><a className="text-gray-400 hover:text-accent hover:underline transition-all">Home</a></Link></li>
-              <li><Link href="/about-us"><a className="text-gray-400 hover:text-accent hover:underline transition-all">About Us</a></Link></li>
-              <li><Link href="/what-we-do"><a className="text-gray-400 hover:text-accent hover:underline transition-all">Services</a></Link></li>
-              <li><Link href="/contact"><a className="text-gray-400 hover:text-accent hover:underline transition-all">Contact</a></Link></li>
+            <h3 className="font-heading font-bold text-lg mb-6 text-white tracking-wider">QUICK LINKS</h3>
+            <ul className="space-y-4">
+              <li><Link href="/"><a className="text-gray-400 hover:text-accent hover:pl-2 transition-all">Home</a></Link></li>
+              <li><Link href="/about-us"><a className="text-gray-400 hover:text-accent hover:pl-2 transition-all">About Us</a></Link></li>
+              <li><Link href="/what-we-do"><a className="text-gray-400 hover:text-accent hover:pl-2 transition-all">Services</a></Link></li>
+              <li><Link href="/contact"><a className="text-gray-400 hover:text-accent hover:pl-2 transition-all">Contact</a></Link></li>
             </ul>
           </div>
 
           {/* Column 3: Services */}
           <div>
-            <h3 className="font-heading font-bold text-lg mb-6 text-white">Our Services</h3>
-            <ul className="space-y-3">
-              <li className="text-gray-400">Freight Forwarding</li>
-              <li className="text-gray-400">Warehousing</li>
-              <li className="text-gray-400">Supply Chain Management</li>
-              <li className="text-gray-400">Last Mile Delivery</li>
+            <h3 className="font-heading font-bold text-lg mb-6 text-white tracking-wider">SERVICES</h3>
+            <ul className="space-y-4">
+              <li className="text-gray-400 hover:text-white transition-colors cursor-default">Freight Forwarding</li>
+              <li className="text-gray-400 hover:text-white transition-colors cursor-default">Warehousing</li>
+              <li className="text-gray-400 hover:text-white transition-colors cursor-default">Supply Chain Management</li>
+              <li className="text-gray-400 hover:text-white transition-colors cursor-default">Last Mile Delivery</li>
             </ul>
           </div>
 
           {/* Column 4: Contact */}
           <div>
-            <h3 className="font-heading font-bold text-lg mb-6 text-white">Contact Us</h3>
+            <h3 className="font-heading font-bold text-lg mb-6 text-white tracking-wider">CONTACT</h3>
             <div className="space-y-4">
-              <div className="flex items-start gap-3">
-                <Phone className="h-5 w-5 text-accent mt-0.5" />
-                <div>
-                  <p className="font-semibold text-white">Head Office</p>
-                  <p className="text-gray-400 text-sm">1-800-PINNACLE</p>
-                  <p className="text-gray-400 text-sm mt-1">info@pinnaclelogistics.ca</p>
-                </div>
+              <div>
+                <p className="text-white font-bold mb-1">Head Office</p>
+                <p className="text-gray-400 text-sm">1-800-PINNACLE</p>
+                <p className="text-gray-400 text-sm">info@mqbworld.com</p>
+              </div>
+              <div>
+                 <p className="text-white font-bold mb-1">Location</p>
+                 <p className="text-gray-400 text-sm">Toronto, ON, Canada</p>
               </div>
             </div>
           </div>
         </div>
         
-        <div className="border-t border-white/10 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
-          <p>&copy; {new Date().getFullYear()} Pinnacle Logistics. All rights reserved.</p>
+        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
+          <p>&copy; {new Date().getFullYear()} MQB World Logistics. All rights reserved.</p>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-white">Privacy Policy</a>
-            <a href="#" className="hover:text-white">Terms of Service</a>
+            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
           </div>
         </div>
       </div>
