@@ -13,6 +13,14 @@ import windImage from "@assets/generated_images/wind_turbine_blade_transport.png
 import heavyImage from "@assets/generated_images/heavy_oversize_load_transport.png";
 import secureImage from "@assets/generated_images/secure_industrial_module_transport.png";
 
+// Industries Images
+import constructionImage from "@assets/generated_images/construction_site.png";
+import modularImage from "@assets/generated_images/modular_building_construction.png";
+import windEnergyImage from "@assets/generated_images/wind_energy_farm.png";
+import oilGasImage from "@assets/generated_images/oil_and_gas_refinery.png";
+import manufacturingImage from "@assets/generated_images/heavy_manufacturing_plant.png";
+import miningImage from "@assets/generated_images/mining_operation.png";
+
 export default function Home() {
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground font-sans selection:bg-accent selection:text-white">
@@ -256,23 +264,47 @@ export default function Home() {
            </div>
         </section>
 
-        {/* Scrolling Marquee Section */}
-        <section className="py-20 bg-accent text-white overflow-hidden">
-           <div className="container px-4 mx-auto mb-10 text-center">
-              <p className="text-sm font-bold tracking-widest uppercase opacity-80">Industries Served</p>
-           </div>
-           
-           <div className="relative flex overflow-x-hidden">
-              <div className="py-4 animate-scroll whitespace-nowrap flex items-center gap-32">
-                 {["CONSTRUCTION", "MODULAR BUILD", "WIND ENERGY", "OIL & GAS", "MANUFACTURING", "MINING"].map((item, i) => (
-                    <span key={i} className="text-5xl md:text-7xl font-heading font-black opacity-30 hover:opacity-100 transition-opacity cursor-pointer">
-                       {item}
-                    </span>
-                 ))}
-                 {["CONSTRUCTION", "MODULAR BUILD", "WIND ENERGY", "OIL & GAS", "MANUFACTURING", "MINING"].map((item, i) => (
-                    <span key={`dup-${i}`} className="text-5xl md:text-7xl font-heading font-black opacity-30 hover:opacity-100 transition-opacity cursor-pointer">
-                       {item}
-                    </span>
+        {/* Industries Served Section - New Grid Style */}
+        <section className="py-32 bg-background">
+           <div className="container px-4 mx-auto">
+              <div className="mb-16 text-center max-w-4xl mx-auto">
+                 <p className="text-sm font-bold tracking-widest uppercase text-accent mb-4">World Class Experience</p>
+                 <h2 className="text-5xl md:text-6xl font-heading font-black text-white mb-8 uppercase">
+                    Industries Served
+                 </h2>
+                 <p className="text-xl text-gray-400 leading-relaxed mb-6">
+                    Without a doubt, our combined expertise distinguishes Pinnacle from the competition. But it’s how we organize this world-class knowledge and bring it to market that truly separates us.
+                 </p>
+                 <p className="text-lg text-gray-500 leading-relaxed">
+                    That separation, in turn, gives Pinnacle both the confidence and the latitude to service a wide and ever-evolving range of industry verticals.
+                 </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-0 rounded-[2rem] overflow-hidden border border-white/10">
+                 {[
+                    { name: "CONSTRUCTION", image: constructionImage },
+                    { name: "MODULAR BUILD", image: modularImage },
+                    { name: "WIND ENERGY", image: windEnergyImage },
+                    { name: "OIL & GAS / ENERGY", image: oilGasImage },
+                    { name: "MANUFACTURING", image: manufacturingImage },
+                    { name: "MINING", image: miningImage }
+                 ].map((industry, i) => (
+                    <div key={i} className="relative h-[300px] group overflow-hidden border border-white/5">
+                       <img 
+                         src={industry.image} 
+                         alt={industry.name} 
+                         className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-60 group-hover:opacity-40"
+                       />
+                       <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors" />
+                       <div className="absolute inset-0 flex items-center justify-center">
+                          <h3 
+                            className="text-3xl md:text-5xl font-black text-transparent stroke-text uppercase tracking-widest text-center px-4 select-none"
+                            style={{ WebkitTextStroke: "1px white" }}
+                          >
+                             {industry.name}
+                          </h3>
+                       </div>
+                    </div>
                  ))}
               </div>
            </div>
