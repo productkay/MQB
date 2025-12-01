@@ -122,7 +122,7 @@ export default function Home() {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.9, duration: 0.8 }}
-                  className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+                  className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16 md:mb-0"
                 >
                   <Link href="/contact">
                     <Button size="lg" className="bg-white text-black hover:bg-gray-200 text-xl px-10 h-16 rounded-full font-bold transition-all hover:scale-105 hover:shadow-[0_0_30px_-5px_rgba(255,255,255,0.5)] uppercase">
@@ -142,18 +142,10 @@ export default function Home() {
                   whileInView="visible"
                   viewport={{ once: true, margin: "-100px" }}
                   variants={fadeInUp}
-                  className="mb-20"
+                  className="mb-20 text-center max-w-4xl mx-auto px-8 md:px-0"
                 >
-                   <div className="flex items-center gap-4 mb-4">
-                      <motion.div 
-                        initial={{ width: 0 }}
-                        whileInView={{ width: 48 }}
-                        transition={{ duration: 1, delay: 0.2 }}
-                        className="h-12 bg-accent"
-                      />
-                      <p className="text-sm font-bold tracking-widest uppercase text-gray-400">You need it done, we've done it.</p>
-                   </div>
-                   <h2 className="text-4xl md:text-7xl font-heading font-black text-white mb-8 uppercase max-w-5xl">
+                   <p className="text-sm font-bold tracking-widest uppercase text-accent mb-4">You need it done, we've done it.</p>
+                   <h2 className="text-4xl md:text-7xl font-heading font-black text-white mb-8 uppercase">
                      From Obstacles <br/> to Outcomes.
                    </h2>
                 </motion.div>
