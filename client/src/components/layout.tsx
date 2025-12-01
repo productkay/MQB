@@ -40,7 +40,7 @@ export function Navbar() {
             <img 
               src={logoImage} 
               alt="MQB WORLD" 
-              className="h-6 md:h-12 w-auto object-contain" 
+              className="h-10 md:h-12 w-auto object-contain" 
             />
           </a>
         </Link>
