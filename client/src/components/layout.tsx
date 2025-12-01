@@ -36,12 +36,15 @@ export function Navbar() {
       <div className="container mx-auto px-4 h-24 flex items-center justify-between">
         {/* Logo */}
         <Link href="/">
-          <a className="flex items-center gap-2 group">
+          <a className="flex items-center gap-3 group">
             <img 
               src={logoImage} 
               alt="MQB World Logistics" 
-              className="h-12 md:h-16 w-auto object-contain transition-opacity hover:opacity-80" 
+              className="h-10 md:h-12 w-auto object-contain brightness-0 invert" 
             />
+            <span className="font-heading font-black text-xl md:text-2xl tracking-tighter uppercase flex flex-col leading-none md:block md:leading-normal">
+               <span className="text-[#27ACE2]">MQB World</span> <span className="text-white">Logistics</span>
+            </span>
           </a>
         </Link>
 
@@ -111,11 +114,16 @@ export function Footer() {
           <div className="space-y-6">
             <Link href="/">
               <a className="block">
-                <img 
-                  src={logoImage} 
-                  alt="MQB World Logistics" 
-                  className="h-12 w-auto object-contain opacity-80" 
-                />
+                <div className="flex items-center gap-3">
+                  <img 
+                    src={logoImage} 
+                    alt="MQB World Logistics" 
+                    className="h-10 w-auto object-contain brightness-0 invert" 
+                  />
+                  <span className="font-heading font-black text-xl tracking-tighter uppercase">
+                    <span className="text-[#27ACE2]">MQB World</span> <span className="text-white">Logistics</span>
+                  </span>
+                </div>
               </a>
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
