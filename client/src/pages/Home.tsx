@@ -209,9 +209,9 @@ export default function Home() {
                       {OBSTACLES_DATA.map((item, index) => (
                         <motion.div 
                           key={item.id}
-                          initial={{ opacity: 0.2 }}
-                          whileInView={{ opacity: 1 }}
-                          viewport={{ amount: 0.5, margin: "-10% 0px -10% 0px" }}
+                          initial={{ opacity: 0, y: 50 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ amount: 0.4, margin: "-10% 0px -25% 0px" }}
                           onViewportEnter={() => setActiveObstacleIndex(index)}
                           className="min-h-[80vh] flex flex-col justify-center pl-10"
                         >

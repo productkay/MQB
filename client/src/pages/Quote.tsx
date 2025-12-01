@@ -98,7 +98,7 @@ export default function Quote() {
       </div>
       
       <div className="mt-8 mb-6">
-        <h2 className="text-2xl md:text-3xl font-bold text-[#27ACE2] flex items-center gap-2">
+        <h2 className="text-2xl md:text-3xl font-bold text-[#283E4C] flex items-center gap-2">
           Get {loadType === "ltl" ? "LTL (Less than Truckload)" : 
                loadType === "ftl" ? "FTL (Full Truckload)" :
                loadType === "flatbed" ? "Flatbed / Open Deck" :
@@ -124,11 +124,11 @@ export default function Quote() {
             transition={{ duration: 0.6 }}
             className="mb-8"
           >
-            <Button variant="ghost" className="mb-4 pl-0 hover:bg-transparent hover:text-[#27ACE2]" onClick={() => window.history.back()}>
+            <Button variant="ghost" className="mb-4 pl-0 hover:bg-transparent hover:text-[#283E4C]" onClick={() => window.history.back()}>
               <ArrowLeft className="w-4 h-4 mr-2" /> Back to Home
             </Button>
-            <h1 className="text-4xl md:text-5xl font-heading font-black text-[#27ACE2] mb-4 uppercase">
-              Request a Quote
+            <h1 className="text-4xl md:text-5xl font-heading font-black text-[#283E4C] mb-4 uppercase">
+              Request a <span className="text-accent">Quote</span>
             </h1>
           </motion.div>
 
@@ -149,7 +149,7 @@ export default function Quote() {
                       <div className="relative">
                         <MapPin className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
                         <Input 
-                          className="pl-10 bg-gray-50 border-gray-300 h-12 rounded-md focus:ring-[#27ACE2] focus:border-[#27ACE2]" 
+                          className="pl-10 bg-gray-50 border-gray-300 h-12 rounded-md focus:ring-[#283E4C] focus:border-[#283E4C]" 
                           placeholder="Zip/Postal Code or City"
                           value={pickupLocation}
                           onChange={(e) => setPickupLocation(e.target.value)}
@@ -161,7 +161,7 @@ export default function Quote() {
                       <div className="relative">
                         <MapPin className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
                         <Input 
-                          className="pl-10 bg-gray-50 border-gray-300 h-12 rounded-md focus:ring-[#27ACE2] focus:border-[#27ACE2]" 
+                          className="pl-10 bg-gray-50 border-gray-300 h-12 rounded-md focus:ring-[#283E4C] focus:border-[#283E4C]" 
                           placeholder="Zip/Postal Code or City"
                           value={deliveryLocation}
                           onChange={(e) => setDeliveryLocation(e.target.value)}
@@ -182,7 +182,7 @@ export default function Quote() {
                     <Calendar className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
                     <Input 
                       type="date" 
-                      className="pl-10 bg-gray-50 border-gray-300 h-12 rounded-md focus:ring-[#27ACE2] focus:border-[#27ACE2]"
+                      className="pl-10 bg-gray-50 border-gray-300 h-12 rounded-none focus:ring-[#283E4C] focus:border-[#283E4C]"
                       value={pickupDate}
                       onChange={(e) => setPickupDate(e.target.value)}
                     />
@@ -208,7 +208,7 @@ export default function Quote() {
                               <Label className="text-[10px] font-bold text-gray-500 uppercase flex items-center gap-1">
                                 * Description of Goods <TooltipProvider><Tooltip><TooltipTrigger><Info className="w-3 h-3" /></TooltipTrigger><TooltipContent>What are you shipping?</TooltipContent></Tooltip></TooltipProvider>
                               </Label>
-                              <Input placeholder="Description of Goods" className="bg-white h-10 rounded-md border-gray-300" value={item.description} onChange={(e) => {
+                              <Input placeholder="Description of Goods" className="bg-white h-10 rounded-md border-gray-300 focus:ring-[#283E4C] focus:border-[#283E4C]" value={item.description} onChange={(e) => {
                                 const newItems = [...ltlItems];
                                 newItems[index].description = e.target.value;
                                 setLtlItems(newItems);
@@ -217,7 +217,7 @@ export default function Quote() {
                             <div className="md:col-span-2 space-y-1">
                               <Label className="text-[10px] font-bold text-gray-500 uppercase">* Number of Items</Label>
                               <div className="flex">
-                                <Input placeholder="#" className="bg-white h-10 rounded-l-md rounded-r-none border-r-0 w-12 px-2 text-center border-gray-300" value={item.quantity} onChange={(e) => {
+                                <Input placeholder="#" className="bg-white h-10 rounded-l-md rounded-r-none border-r-0 w-12 px-2 text-center border-gray-300 focus:ring-[#283E4C] focus:border-[#283E4C]" value={item.quantity} onChange={(e) => {
                                   const newItems = [...ltlItems];
                                   newItems[index].quantity = e.target.value;
                                   setLtlItems(newItems);
@@ -239,17 +239,17 @@ export default function Quote() {
                             <div className="md:col-span-3 space-y-1">
                               <Label className="text-[10px] font-bold text-gray-500 uppercase">* Dimensions</Label>
                               <div className="flex">
-                                <Input placeholder="L" className="bg-white h-10 rounded-l-md rounded-r-none border-r-0 text-center px-1 border-gray-300" value={item.length} onChange={(e) => {
+                                <Input placeholder="L" className="bg-white h-10 rounded-l-md rounded-r-none border-r-0 text-center px-1 border-gray-300 focus:ring-[#283E4C] focus:border-[#283E4C]" value={item.length} onChange={(e) => {
                                   const newItems = [...ltlItems];
                                   newItems[index].length = e.target.value;
                                   setLtlItems(newItems);
                                 }} />
-                                <Input placeholder="W" className="bg-white h-10 rounded-none border-r-0 text-center px-1 border-gray-300" value={item.width} onChange={(e) => {
+                                <Input placeholder="W" className="bg-white h-10 rounded-none border-r-0 text-center px-1 border-gray-300 focus:ring-[#283E4C] focus:border-[#283E4C]" value={item.width} onChange={(e) => {
                                   const newItems = [...ltlItems];
                                   newItems[index].width = e.target.value;
                                   setLtlItems(newItems);
                                 }} />
-                                <Input placeholder="H" className="bg-white h-10 rounded-none border-r-0 text-center px-1 border-gray-300" value={item.height} onChange={(e) => {
+                                <Input placeholder="H" className="bg-white h-10 rounded-none border-r-0 text-center px-1 border-gray-300 focus:ring-[#283E4C] focus:border-[#283E4C]" value={item.height} onChange={(e) => {
                                   const newItems = [...ltlItems];
                                   newItems[index].height = e.target.value;
                                   setLtlItems(newItems);
@@ -260,7 +260,7 @@ export default function Quote() {
                             <div className="md:col-span-3 space-y-1">
                               <Label className="text-[10px] font-bold text-gray-500 uppercase">* Weight per Item</Label>
                               <div className="flex">
-                                <Input className="bg-white h-10 rounded-l-md rounded-r-none border-r-0 border-gray-300" value={item.weight} onChange={(e) => {
+                                <Input className="bg-white h-10 rounded-l-md rounded-r-none border-r-0 border-gray-300 focus:ring-[#283E4C] focus:border-[#283E4C]" value={item.weight} onChange={(e) => {
                                   const newItems = [...ltlItems];
                                   newItems[index].weight = e.target.value;
                                   setLtlItems(newItems);
@@ -575,19 +575,19 @@ export default function Quote() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <Label>Company Name</Label>
-                    <Input className="bg-gray-50 border-gray-200 h-12 rounded-xl" />
+                    <Input className="bg-gray-50 border-gray-200 h-12 rounded-xl text-[#283E4C]" />
                   </div>
                   <div className="space-y-2">
                     <Label>Contact Name</Label>
-                    <Input className="bg-gray-50 border-gray-200 h-12 rounded-xl" />
+                    <Input className="bg-gray-50 border-gray-200 h-12 rounded-xl text-[#283E4C]" />
                   </div>
                   <div className="space-y-2">
                     <Label>Email Address</Label>
-                    <Input type="email" className="bg-gray-50 border-gray-200 h-12 rounded-xl" />
+                    <Input type="email" className="bg-gray-50 border-gray-200 h-12 rounded-xl text-[#283E4C]" />
                   </div>
                   <div className="space-y-2">
                     <Label>Phone Number</Label>
-                    <Input type="tel" className="bg-gray-50 border-gray-200 h-12 rounded-xl" />
+                    <Input type="tel" className="bg-gray-50 border-gray-200 h-12 rounded-xl text-[#283E4C]" />
                   </div>
                 </div>
               </div>
