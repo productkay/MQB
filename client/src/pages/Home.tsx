@@ -1,14 +1,12 @@
 import { Navbar, Footer } from "@/components/layout";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle2, Globe, Package, Clock, ArrowUpRight, Zap, Shield, TrendingUp, ChevronDown, MoveRight, Plane, Ship, Truck } from "lucide-react";
+import { ArrowRight, CheckCircle2, Globe, Package, Clock, ArrowUpRight, Zap, Shield, TrendingUp, ChevronDown } from "lucide-react";
 import { Link } from "wouter";
 import shipImage from "@assets/generated_images/cargo_ship_at_sea.png";
 import truckImage from "@assets/generated_images/autonomous_truck_on_highway.png";
 import planeImage from "@assets/generated_images/air_cargo_plane_in_flight.png";
 import heroVideo from "@assets/generated_videos/aerial_container_port_timelapse.mp4";
 import commandImage from "@assets/generated_images/logistics_command_center.png";
-import trackingContainerImage from "@assets/generated_images/orange_shipping_container_hanging_from_crane.png";
-import workerImage from "@assets/generated_images/logistics_worker_portrait.png";
 
 // New Images for the Obstacles Section
 import mexicoTruckImage from "@assets/image-1366x1366_1764617830171.jpg";
@@ -81,158 +79,161 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Seamless Transportation Grid */}
-        <section className="py-24 bg-background relative">
+        {/* Obstacles to Outcomes - New Layout */}
+        <section className="py-32 bg-background relative">
           <div className="container px-4 mx-auto">
-            <div className="text-center mb-16">
-               <div className="inline-block px-4 py-1 rounded-full bg-white/10 border border-white/20 text-sm font-bold uppercase tracking-widest text-white mb-6">
-                 Services
+            {/* Section Header */}
+            <div className="mb-20">
+               <div className="flex items-center gap-4 mb-4">
+                  <div className="h-12 w-1 bg-accent"></div>
+                  <p className="text-sm font-bold tracking-widest uppercase text-gray-400">You need it done, we've done it.</p>
                </div>
-               <h2 className="text-4xl md:text-6xl font-heading font-black text-white mb-8">
-                 All set for seamless <br/> transportation
+               <h2 className="text-5xl md:text-7xl font-heading font-black text-white mb-8 uppercase max-w-5xl">
+                 From Obstacles <br/> to Outcomes.
                </h2>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 h-auto lg:h-[600px]">
-               {/* Global Freight - Wide Card */}
-               <div className="lg:col-span-6 group relative rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-all duration-500 h-[500px] lg:h-full">
-                  <div className="absolute inset-0">
-                     <img src={shipImage} alt="Global Freight" className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-[1.5s]" />
-                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
+            {/* The Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+               
+               {/* 1. Complex Projects to Mexico - Full Width */}
+               <div className="md:col-span-2 group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all">
+                  <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[500px]">
+                     <div className="relative h-full min-h-[300px]">
+                        <img src={mexicoTruckImage} alt="Mexico Logistics" className="absolute inset-0 w-full h-full object-cover" />
+                        <div className="absolute inset-0 bg-black/20" />
+                     </div>
+                     <div className="p-10 md:p-16 flex flex-col justify-center">
+                        <h3 className="text-3xl md:text-5xl font-black text-white uppercase mb-4">Complex Projects to Mexico</h3>
+                        <p className="text-xl text-accent font-bold mb-6 uppercase tracking-widest">Seamless Logistics between Canada & Mexico 🇨🇦🇲🇽</p>
+                        <p className="text-lg text-gray-300 leading-relaxed mb-8">
+                           We specialize in efficient cross-border transportation solutions tailored to your business needs. Whether it's full truckload, LTL, or specialized freight, our team ensures smooth delivery, reliable timelines, and hassle-free customs handling.
+                        </p>
+                        <Link href="/contact">
+                           <Button variant="outline" className="w-fit rounded-full border-white/20 text-white hover:bg-white hover:text-black font-bold uppercase">
+                              Get a Quote
+                           </Button>
+                        </Link>
+                     </div>
                   </div>
-                  <div className="absolute bottom-0 left-0 p-10 z-10 max-w-xl">
-                     <h3 className="text-3xl md:text-4xl font-heading font-medium text-white mb-4">Global freight in motion</h3>
-                     <p className="text-white/70 text-lg leading-relaxed">
-                        At the heart of international trade lies the efficiency of port logistics. Our operations span major shipping hubs worldwide, ensuring smooth, secure, and timely handling of containerized cargo.
+               </div>
+
+               {/* 2. Containers */}
+               <div className="group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full">
+                  <div className="relative h-[300px]">
+                     <img src={containerStackImage} alt="Containers" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  </div>
+                  <div className="p-10 flex-grow flex flex-col">
+                     <h3 className="text-3xl font-black text-white uppercase mb-4">Containers</h3>
+                     <p className="text-accent font-bold mb-4 uppercase text-sm tracking-wider">Need a Container in Canada? We've got you covered!</p>
+                     <p className="text-gray-400 leading-relaxed mb-6">
+                        Whether you're looking to rent or buy containers, we offer high-quality containers tailored to your needs, perfect for storage, shipping, or custom projects.
+                     </p>
+                     <div className="mt-auto pt-6 border-t border-white/10">
+                        <ul className="space-y-2">
+                           <li className="flex items-center text-white/80"><CheckCircle2 className="w-4 h-4 mr-2 text-accent" /> Fast delivery</li>
+                           <li className="flex items-center text-white/80"><CheckCircle2 className="w-4 h-4 mr-2 text-accent" /> Competitive pricing</li>
+                           <li className="flex items-center text-white/80"><CheckCircle2 className="w-4 h-4 mr-2 text-accent" /> Reliable service guaranteed</li>
+                        </ul>
+                     </div>
+                  </div>
+               </div>
+
+               {/* 3. Project Cargo */}
+               <div className="group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full">
+                  <div className="relative h-[300px]">
+                     <img src={projectCargoImage} alt="Project Cargo" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                  </div>
+                  <div className="p-10 flex-grow">
+                     <h3 className="text-3xl font-black text-white uppercase mb-4">Project Cargo</h3>
+                     <p className="text-gray-400 leading-relaxed mb-6">
+                        Every client has unique needs; we customize our services to meet your specific logistics requirements. Specialized transport for oversized, heavy-lift, or complex shipments—planned with precision and delivered with confidence across global routes.
                      </p>
                   </div>
                </div>
 
-               {/* Air Freight - Tall Card */}
-               <div className="lg:col-span-3 group relative rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-all duration-500 h-[500px] lg:h-full">
-                  <div className="absolute inset-0">
-                     <img src={planeImage} alt="Air Freight" className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-[1.5s]" />
-                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent" />
+               {/* 4. General Cargo */}
+               <div className="group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full">
+                  <div className="relative h-[300px]">
+                     <img src={generalCargoImage} alt="General Cargo" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
-                  <div className="absolute bottom-0 left-0 p-8 z-10">
-                     <h3 className="text-3xl font-heading font-medium text-white">Air freight at full speed</h3>
+                  <div className="p-10 flex-grow">
+                     <h3 className="text-3xl font-black text-white uppercase mb-4">General Cargo</h3>
+                     <p className="text-gray-400 leading-relaxed mb-6">
+                        We handle your general cargo with efficiency and care. Whether it’s packaged goods, machinery, or consumer products. Our streamlined processes ensure timely delivery and secure handling across global routes.
+                     </p>
                   </div>
                </div>
 
-               {/* People - Tall Card */}
-               <div className="lg:col-span-3 group relative rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-all duration-500 h-[500px] lg:h-full">
-                  <div className="absolute inset-0">
-                     <img src={workerImage} alt="People behind precision" className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-[1.5s]" />
-                     <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent" />
+               {/* 5. Transportation & Warehousing */}
+               <div className="group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full">
+                  <div className="relative h-[300px]">
+                     <img src={warehousingImage} alt="Warehousing" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
-                  <div className="absolute bottom-0 left-0 p-8 z-10">
-                     <h3 className="text-3xl font-heading font-medium text-white">People behind precision</h3>
+                  <div className="p-10 flex-grow">
+                     <h3 className="text-3xl font-black text-white uppercase mb-4">Transportation & Warehousing</h3>
+                     <p className="text-gray-400 leading-relaxed mb-6">
+                        We leverage a robust network of partners worldwide to facilitate smooth and cost-effective transportation and warehousing solutions. Integrated solutions for secure storage and efficient cargo movement—delivering speed, reliability, and global reach from dock to destination.
+                     </p>
                   </div>
                </div>
+
             </div>
           </div>
         </section>
 
-        {/* Tracking Visualization Section */}
-        <section className="py-24 bg-white rounded-[3rem] mx-4 relative overflow-hidden">
-           <div className="container px-4 mx-auto">
-              <div className="text-center mb-20">
-                 <h2 className="text-4xl md:text-6xl font-heading font-black text-[#283E4C] mb-4">
-                    All set for seamless <br/> transportation
-                 </h2>
-                 <p className="text-[#283E4C]/70 max-w-2xl mx-auto">
-                    We make logistic shipping much and straightforward. Combining good service and technology make everything efficient.
-                 </p>
-              </div>
-
-              {/* Arc Visualization */}
-              <div className="relative max-w-4xl mx-auto mb-12 hidden md:block">
-                 <div className="flex justify-between items-end px-20 mb-4">
-                    <div className="text-center relative z-10">
-                       <div className="bg-black text-white text-xs font-bold px-4 py-1 rounded-full mb-2">From</div>
-                       <div className="text-[#283E4C] font-bold text-xl">Hongkong</div>
-                    </div>
-                    <div className="mb-10 relative z-10">
-                       <div className="w-12 h-12 bg-[#FF5722] rounded-full flex items-center justify-center shadow-lg shadow-orange-500/30">
-                          <ArrowRight className="text-white w-6 h-6" />
-                       </div>
-                    </div>
-                    <div className="text-center relative z-10">
-                       <div className="bg-black text-white text-xs font-bold px-4 py-1 rounded-full mb-2">To</div>
-                       <div className="text-[#283E4C] font-bold text-xl">Los Angeles</div>
-                    </div>
+        {/* SKY, LAND, SEA Section */}
+        <section className="pb-32 bg-background relative">
+          <div className="container px-4 mx-auto">
+            <h2 className="text-4xl font-heading font-bold text-white text-center mb-16 uppercase">We excel in all domains</h2>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 auto-rows-fr">
+              {/* SKY Card */}
+              <div className="group relative rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-all duration-500 h-[600px]">
+                 <div className="absolute inset-0">
+                    <img src={planeImage} alt="Sky Logistics" className="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-[1.5s]" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
                  </div>
-                 {/* Dashed Arc */}
-                 <svg className="absolute top-6 left-0 w-full h-32 pointer-events-none" viewBox="0 0 800 100" preserveAspectRatio="none">
-                    <path d="M 100,100 Q 400,-50 700,100" fill="none" stroke="#e5e7eb" strokeWidth="2" strokeDasharray="8 8" />
-                 </svg>
-              </div>
-
-              {/* Tracking Card */}
-              <div className="max-w-5xl mx-auto bg-[#FFC107] rounded-[2.5rem] p-8 md:p-12 relative overflow-hidden shadow-2xl">
-                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-                    {/* Left: Timeline */}
-                    <div className="relative z-10">
-                       <h3 className="text-2xl font-bold text-[#283E4C] mb-8">Shipment No 88-729534</h3>
-                       
-                       <div className="space-y-8 relative">
-                          {/* Vertical Line */}
-                          <div className="absolute left-[15px] top-2 bottom-2 w-[2px] bg-[#283E4C]/20 border-l border-dashed border-[#283E4C]/40"></div>
-
-                          {/* Step 1 */}
-                          <div className="relative flex gap-6">
-                             <div className="w-8 h-8 rounded-full bg-[#FF5722] text-white flex items-center justify-center font-bold shrink-0 z-10 text-sm">3</div>
-                             <div>
-                                <p className="font-bold text-[#283E4C]">Arrived at Port of Los Angeles</p>
-                                <p className="text-sm text-[#283E4C]/70">Los Angeles, CA, USA</p>
-                                <p className="text-sm text-[#283E4C]/70">Shipment waiting for dispatched</p>
-                             </div>
-                          </div>
-
-                          {/* Step 2 */}
-                          <div className="relative flex gap-6 opacity-70">
-                             <div className="w-8 h-8 rounded-full bg-white/50 text-[#283E4C] flex items-center justify-center font-bold shrink-0 z-10 text-sm">2</div>
-                             <div>
-                                <p className="font-bold text-[#283E4C]">Reached to Port Jebel Ali</p>
-                                <p className="text-sm text-[#283E4C]/70">Dubai, United Arab Emirates</p>
-                                <p className="text-sm text-[#283E4C]/70">Port clearance completed</p>
-                             </div>
-                          </div>
-
-                          {/* Step 3 */}
-                          <div className="relative flex gap-6 opacity-50">
-                             <div className="w-8 h-8 rounded-full bg-white/30 text-[#283E4C] flex items-center justify-center font-bold shrink-0 z-10 text-sm">1</div>
-                             <div>
-                                <p className="font-bold text-[#283E4C]">Depart from Tsim Sha Tsui</p>
-                                <p className="text-sm text-[#283E4C]/70">Harbour Building, 38 Pier Road, HK</p>
-                                <p className="text-sm text-[#283E4C]/70">9114901075742164800018</p>
-                             </div>
-                          </div>
-                       </div>
-                    </div>
-
-                    {/* Right: Container Image */}
-                    <div className="relative h-[300px] md:h-[400px] flex items-center justify-center">
-                       {/* Crane Lines Mockup */}
-                       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full pointer-events-none">
-                          <div className="w-[2px] h-[20%] bg-black/80 absolute left-[30%] top-0 rotate-[-15deg] origin-bottom"></div>
-                          <div className="w-[2px] h-[20%] bg-black/80 absolute right-[30%] top-0 rotate-[15deg] origin-bottom"></div>
-                       </div>
-                       
-                       <img 
-                          src={trackingContainerImage} 
-                          alt="Shipping Container" 
-                          className="relative z-10 w-full h-full object-contain drop-shadow-2xl transform hover:scale-105 transition-transform duration-700" 
-                       />
-                       
-                       {/* Container Number Overlay on Image if needed, but image has one */}
-                       <div className="absolute bottom-10 left-10 text-white/80 font-mono text-sm z-20 mix-blend-overlay">
-                          88-729534
-                       </div>
-                    </div>
+                 <div className="absolute bottom-0 left-0 p-10 z-10">
+                    <h3 className="text-5xl font-black text-white mb-6 uppercase">SKY</h3>
+                    <p className="text-lg text-gray-200 leading-relaxed mb-8">
+                      When speed and security matter most, our air logistics deliver. We move urgent cargo across global airspace with efficiency, transparency, and expert coordination.
+                    </p>
+                    <Button variant="outline" className="rounded-full border-white text-white hover:bg-white hover:text-black font-bold uppercase">Learn More</Button>
                  </div>
               </div>
-           </div>
+
+              {/* LAND Card */}
+              <div className="group relative rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-all duration-500 h-[600px]">
+                 <div className="absolute inset-0">
+                    <img src={truckImage} alt="Land Logistics" className="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-[1.5s]" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+                 </div>
+                 <div className="absolute bottom-0 left-0 p-10 z-10">
+                    <h3 className="text-5xl font-black text-white mb-6 uppercase">LAND</h3>
+                    <p className="text-lg text-gray-200 leading-relaxed mb-8">
+                      Whether it’s cross-country trucking or complex multimodal transport, our land logistics solutions are built for control and consistency.
+                    </p>
+                    <Button variant="outline" className="rounded-full border-white text-white hover:bg-white hover:text-black font-bold uppercase">Learn More</Button>
+                 </div>
+              </div>
+
+              {/* SEA Card */}
+              <div className="group relative rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-all duration-500 h-[600px]">
+                 <div className="absolute inset-0">
+                    <img src={shipImage} alt="Sea Logistics" className="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-[1.5s]" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+                 </div>
+                 <div className="absolute bottom-0 left-0 p-10 z-10">
+                    <h3 className="text-5xl font-black text-white mb-6 uppercase">SEA</h3>
+                    <p className="text-lg text-gray-200 leading-relaxed mb-8">
+                      We specialize in end-to-end maritime logistics, managing ocean freight with precision and reliability across international waters.
+                    </p>
+                    <Button variant="outline" className="rounded-full border-white text-white hover:bg-white hover:text-black font-bold uppercase">Learn More</Button>
+                 </div>
+              </div>
+            </div>
+          </div>
         </section>
 
         {/* Industries Served Section - New Grid Style with Different Font */}
