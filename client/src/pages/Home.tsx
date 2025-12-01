@@ -511,9 +511,6 @@ export default function Home() {
                      <p className="text-xl text-gray-400 leading-relaxed mb-6">
                         Without a doubt, our combined expertise distinguishes Pinnacle from the competition. But it’s how we organize this world-class knowledge and bring it to market that truly separates us.
                      </p>
-                     <p className="text-lg text-gray-500 leading-relaxed">
-                        That separation, in turn, gives Pinnacle both the confidence and the latitude to service a wide and ever-evolving range of industry verticals.
-                     </p>
                   </motion.div>
 
                   <motion.div 
