@@ -30,7 +30,7 @@ export default function Home() {
       
       <main className="flex-grow pt-24 px-4 md:px-6 pb-10">
         {/* Hero Section */}
-        <section className="relative w-full h-[85vh] min-h-[600px] rounded-[3rem] overflow-hidden shadow-2xl shadow-accent/5 border border-white/10 mx-auto max-w-[1800px] group mb-6">
+        <section className="relative w-full h-[85vh] min-h-[600px] rounded-[1.5rem] md:rounded-[3rem] overflow-hidden shadow-2xl shadow-accent/5 border border-white/10 mx-auto max-w-[1800px] group mb-6">
           {/* Background Video */}
           <div className="absolute inset-0 z-0">
             <video 
@@ -97,7 +97,7 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                
                {/* 1. Complex Projects to Mexico - Full Width */}
-               <div className="md:col-span-2 group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-200 view-animate">
+               <div className="md:col-span-2 group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-200 view-animate">
                   <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[500px]">
                      <div className="relative h-full min-h-[300px]">
                         <img src={mexicoTruckImage} alt="Mexico Logistics" className="absolute inset-0 w-full h-full object-cover" />
@@ -119,7 +119,7 @@ export default function Home() {
                </div>
 
                {/* 2. Containers */}
-               <div className="group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-300 view-animate">
+               <div className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-300 view-animate">
                   <div className="relative h-[300px]">
                      <img src={containerStackImage} alt="Containers" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
@@ -140,7 +140,7 @@ export default function Home() {
                </div>
 
                {/* 3. Project Cargo */}
-               <div className="group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-400 view-animate">
+               <div className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-400 view-animate">
                   <div className="relative h-[300px]">
                      <img src={projectCargoImage} alt="Project Cargo" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
@@ -153,7 +153,7 @@ export default function Home() {
                </div>
 
                {/* 4. General Cargo */}
-               <div className="group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-500 view-animate">
+               <div className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-500 view-animate">
                   <div className="relative h-[300px]">
                      <img src={generalCargoImage} alt="General Cargo" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
@@ -166,7 +166,7 @@ export default function Home() {
                </div>
 
                {/* 5. Transportation & Warehousing */}
-               <div className="group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-600 view-animate">
+               <div className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-600 view-animate">
                   <div className="relative h-[300px]">
                      <img src={warehousingImage} alt="Warehousing" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
@@ -189,7 +189,7 @@ export default function Home() {
             
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 auto-rows-fr">
               {/* SKY Card */}
-              <div className="group relative rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-all duration-500 h-[600px] animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-200 view-animate">
+              <div className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-all duration-500 h-[600px] animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-200 view-animate">
                  <div className="absolute inset-0">
                     <img src={planeImage} alt="Sky Logistics" className="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-[1.5s]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
@@ -204,7 +204,7 @@ export default function Home() {
               </div>
 
               {/* LAND Card */}
-              <div className="group relative rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-all duration-500 h-[600px] animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-400 view-animate">
+              <div className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-all duration-500 h-[600px] animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-400 view-animate">
                  <div className="absolute inset-0">
                     <img src={truckImage} alt="Land Logistics" className="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-[1.5s]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
@@ -219,7 +219,7 @@ export default function Home() {
               </div>
 
               {/* SEA Card */}
-              <div className="group relative rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-all duration-500 h-[600px] animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-600 view-animate">
+              <div className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-all duration-500 h-[600px] animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-600 view-animate">
                  <div className="absolute inset-0">
                     <img src={shipImage} alt="Sea Logistics" className="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-[1.5s]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
