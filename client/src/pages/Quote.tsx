@@ -5,37 +5,97 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "wouter";
 import { useEffect, useState } from "react";
-import { ArrowLeft, Truck, Package, MapPin, Calendar, FileText, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, Truck, Package, MapPin, Calendar, FileText, CheckCircle2, Plus, Trash2, Info } from "lucide-react";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+
+type LoadType = "ltl" | "ftl" | "flatbed" | "container" | "parcel";
 
 export default function Quote() {
   const [location] = useLocation();
-  const [formData, setFormData] = useState({
-    from: "",
-    to: "",
-    date: "",
-    loadType: "ltl",
-    weight: "",
-    dimensions: "",
-    commodity: "",
-    company: "",
-    name: "",
-    email: "",
-    phone: ""
+  const [loadType, setLoadType] = useState<LoadType>("ltl");
+  
+  // Common State
+  const [pickupDate, setPickupDate] = useState("");
+  const [pickupLocation, setPickupLocation] = useState("");
+  const [deliveryLocation, setDeliveryLocation] = useState("");
+
+  // LTL State
+  const [ltlItems, setLtlItems] = useState([
+    { description: "", quantity: "", unit: "Pallets", length: "", width: "", height: "", dimUnit: "IN", weight: "", weightUnit: "LB", class: "None", hazmat: false, nonStackable: false }
+  ]);
+  const [ltlTempControl, setLtlTempControl] = useState("None (Not Required)");
+
+  // Flatbed State
+  const [flatbedData, setFlatbedData] = useState({
+    description: "",
+    length: "", width: "", height: "", dimUnit: "IN",
+    weight: "", weightUnit: "LB",
+    truckType: "Flatbed",
+    instructions: ""
   });
 
+  // Container State
+  const [containerData, setContainerData] = useState({
+    description: "",
+    type: "Empty",
+    quantity: "",
+    size: "40' Standard",
+    weight: "", weightUnit: "LB",
+    hazmat: false,
+    instructions: ""
+  });
+
+  // Parcel State
+  const [parcelItems, setParcelItems] = useState([
+    { description: "", quantity: "", unit: "BOX", length: "", width: "", height: "", dimUnit: "IN", weight: "", weightUnit: "LB", declaredValue: "", currency: "CAD", hazmat: false }
+  ]);
+
   useEffect(() => {
-    // Parse query params to pre-fill form
     const searchParams = new URLSearchParams(window.location.search);
-    setFormData(prev => ({
-      ...prev,
-      from: searchParams.get("from") || "",
-      to: searchParams.get("to") || "",
-      date: searchParams.get("date") || ""
-    }));
+    setPickupLocation(searchParams.get("from") || "");
+    setDeliveryLocation(searchParams.get("to") || "");
+    setPickupDate(searchParams.get("date") || "");
   }, []);
+
+  // Helper to calculate total weight (mock logic)
+  const calculateTotalWeight = () => {
+    if (loadType === "ltl") {
+      return ltlItems.reduce((acc, item) => acc + (parseFloat(item.weight) || 0) * (parseFloat(item.quantity) || 1), 0);
+    }
+    if (loadType === "flatbed") return parseFloat(flatbedData.weight) || 0;
+    if (loadType === "container") return (parseFloat(containerData.weight) || 0) * (parseFloat(containerData.quantity) || 1);
+    if (loadType === "parcel") {
+      return parcelItems.reduce((acc, item) => acc + (parseFloat(item.weight) || 0) * (parseFloat(item.quantity) || 1), 0);
+    }
+    return 0;
+  };
+
+  const renderLoadTypeSelector = () => (
+    <div className="mb-8 bg-[#283E4C] text-white p-6 rounded-t-3xl -mt-6 -mx-6 md:-mt-8 md:-mx-8 shadow-md">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 className="text-2xl md:text-3xl font-bold mb-2 flex items-center gap-2">
+            Get {loadType === "ltl" ? "LTL (Less than Truckload)" : 
+                 loadType === "ftl" ? "FTL (Full Truckload)" :
+                 loadType === "flatbed" ? "Flatbed / Open Deck" :
+                 loadType === "container" ? "Container" : "Parcel"} Quotes
+          </h2>
+          <div className="flex flex-wrap gap-2 text-sm text-gray-300">
+            <span>( change to </span>
+            {["ltl", "ftl", "flatbed", "container", "parcel"].filter(t => t !== loadType).map((type, i, arr) => (
+              <span key={type} className="cursor-pointer hover:text-accent transition-colors" onClick={() => setLoadType(type as LoadType)}>
+                {type.toUpperCase()}{i < arr.length - 1 ? " | " : ""}
+              </span>
+            ))}
+            <span> )</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
@@ -56,9 +116,6 @@ export default function Quote() {
             <h1 className="text-4xl md:text-5xl font-heading font-black text-[#283E4C] mb-4 uppercase">
               Request a <span className="text-accent">Quote</span>
             </h1>
-            <p className="text-xl text-gray-500 max-w-2xl">
-              Provide your shipment details below and our team will get back to you with a competitive rate within 2 hours.
-            </p>
           </motion.div>
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -68,117 +125,431 @@ export default function Quote() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="lg:col-span-2 space-y-6"
+              className="lg:col-span-2 space-y-8"
             >
-              {/* 1. Shipment Details */}
+              {/* Pickup/Delivery Section (kept for functionality, styled to fit) */}
               <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
-                <div className="flex items-center mb-6">
-                  <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent mr-4">
-                    <Truck className="w-5 h-5" />
-                  </div>
-                  <h2 className="text-2xl font-bold text-[#283E4C]">Shipment Details</h2>
-                </div>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                  <div className="space-y-2">
-                    <Label>Pickup Location (Ship From)</Label>
-                    <div className="relative">
-                      <MapPin className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
-                      <Input 
-                        className="pl-10 bg-gray-50 border-gray-200 h-12 rounded-xl focus:ring-accent focus:border-accent" 
-                        placeholder="City, Zip, or Address"
-                        value={formData.from}
-                        onChange={(e) => setFormData({...formData, from: e.target.value})}
-                      />
+                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="space-y-2">
+                      <Label className="text-xs font-bold text-gray-500 uppercase">Pickup Location</Label>
+                      <div className="relative">
+                        <MapPin className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
+                        <Input 
+                          className="pl-10 bg-gray-50 border-gray-200 h-12 rounded-xl" 
+                          placeholder="Zip/Postal Code or City"
+                          value={pickupLocation}
+                          onChange={(e) => setPickupLocation(e.target.value)}
+                        />
+                      </div>
                     </div>
-                  </div>
-                  <div className="space-y-2">
-                    <Label>Delivery Location (Ship To)</Label>
-                    <div className="relative">
-                      <MapPin className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
-                      <Input 
-                        className="pl-10 bg-gray-50 border-gray-200 h-12 rounded-xl focus:ring-accent focus:border-accent" 
-                        placeholder="City, Zip, or Address"
-                        value={formData.to}
-                        onChange={(e) => setFormData({...formData, to: e.target.value})}
-                      />
+                    <div className="space-y-2">
+                      <Label className="text-xs font-bold text-gray-500 uppercase">Delivery Location</Label>
+                      <div className="relative">
+                        <MapPin className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
+                        <Input 
+                          className="pl-10 bg-gray-50 border-gray-200 h-12 rounded-xl" 
+                          placeholder="Zip/Postal Code or City"
+                          value={deliveryLocation}
+                          onChange={(e) => setDeliveryLocation(e.target.value)}
+                        />
+                      </div>
                     </div>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  <div className="space-y-2">
-                    <Label>Ready Date</Label>
-                    <div className="relative">
-                      <Calendar className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
-                      <Input 
-                        type="date"
-                        className="pl-10 bg-gray-50 border-gray-200 h-12 rounded-xl focus:ring-accent focus:border-accent" 
-                        value={formData.date}
-                        onChange={(e) => setFormData({...formData, date: e.target.value})}
-                      />
-                    </div>
-                  </div>
-                  <div className="space-y-2 md:col-span-2">
-                    <Label>Load Type</Label>
-                    <Select defaultValue="ltl">
-                      <SelectTrigger className="bg-gray-50 border-gray-200 h-12 rounded-xl focus:ring-accent focus:border-accent">
-                        <SelectValue placeholder="Select load type" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="ltl">LTL (Less Than Truckload)</SelectItem>
-                        <SelectItem value="ftl">FTL (Full Truckload)</SelectItem>
-                        <SelectItem value="flatbed">Flatbed</SelectItem>
-                        <SelectItem value="container">Container / Drayage</SelectItem>
-                        <SelectItem value="specialized">Specialized / Oversized</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </div>
-                </div>
+                 </div>
               </div>
 
-              {/* 2. Cargo Information */}
-              <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
-                <div className="flex items-center mb-6">
-                  <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent mr-4">
-                    <Package className="w-5 h-5" />
+              {/* Dynamic Load Form */}
+              <div className="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-gray-100 overflow-hidden">
+                {renderLoadTypeSelector()}
+
+                {/* Common Date Field */}
+                <div className="mb-8">
+                  <Label className="text-xs font-bold text-gray-500 uppercase mb-2 block">* Choose a Pickup Date</Label>
+                  <div className="relative max-w-md">
+                    <Calendar className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
+                    <Input 
+                      type="date" 
+                      className="pl-10 bg-gray-50 border-gray-200 h-12 rounded-xl"
+                      value={pickupDate}
+                      onChange={(e) => setPickupDate(e.target.value)}
+                    />
                   </div>
-                  <h2 className="text-2xl font-bold text-[#283E4C]">Cargo Information</h2>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-                   <div className="space-y-2">
-                      <Label>Total Weight (lbs)</Label>
-                      <Input 
-                        type="number" 
-                        placeholder="e.g. 5000"
-                        className="bg-gray-50 border-gray-200 h-12 rounded-xl focus:ring-accent focus:border-accent" 
-                      />
+                {/* LTL Form */}
+                {loadType === "ltl" && (
+                  <div className="space-y-6">
+                    {ltlItems.map((item, index) => (
+                      <div key={index} className="p-4 bg-gray-50 rounded-2xl border border-gray-100 relative">
+                         {index > 0 && (
+                           <Button variant="ghost" size="icon" className="absolute top-2 right-2 text-red-400 hover:text-red-600 hover:bg-red-50" onClick={() => {
+                             const newItems = [...ltlItems];
+                             newItems.splice(index, 1);
+                             setLtlItems(newItems);
+                           }}>
+                             <Trash2 className="w-4 h-4" />
+                           </Button>
+                         )}
+                         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                            <div className="md:col-span-4 space-y-1">
+                              <Label className="text-[10px] font-bold text-gray-500 uppercase flex items-center gap-1">
+                                * Description of Goods <TooltipProvider><Tooltip><TooltipTrigger><Info className="w-3 h-3" /></TooltipTrigger><TooltipContent>What are you shipping?</TooltipContent></Tooltip></TooltipProvider>
+                              </Label>
+                              <Input placeholder="Description of Goods" className="bg-white h-10" value={item.description} onChange={(e) => {
+                                const newItems = [...ltlItems];
+                                newItems[index].description = e.target.value;
+                                setLtlItems(newItems);
+                              }} />
+                            </div>
+                            <div className="md:col-span-2 space-y-1">
+                              <Label className="text-[10px] font-bold text-gray-500 uppercase">* Number of Items</Label>
+                              <div className="flex">
+                                <Input placeholder="#" className="bg-white h-10 rounded-r-none border-r-0 w-12 px-2 text-center" value={item.quantity} onChange={(e) => {
+                                  const newItems = [...ltlItems];
+                                  newItems[index].quantity = e.target.value;
+                                  setLtlItems(newItems);
+                                }} />
+                                <Select value={item.unit} onValueChange={(v) => {
+                                  const newItems = [...ltlItems];
+                                  newItems[index].unit = v;
+                                  setLtlItems(newItems);
+                                }}>
+                                  <SelectTrigger className="bg-white h-10 rounded-l-none border-l-0"><SelectValue /></SelectTrigger>
+                                  <SelectContent>
+                                    <SelectItem value="Pallets">Pallets</SelectItem>
+                                    <SelectItem value="Bundles">Bundles</SelectItem>
+                                    <SelectItem value="Crates">Crates</SelectItem>
+                                  </SelectContent>
+                                </Select>
+                              </div>
+                            </div>
+                            <div className="md:col-span-3 space-y-1">
+                              <Label className="text-[10px] font-bold text-gray-500 uppercase">* Dimensions</Label>
+                              <div className="flex">
+                                <Input placeholder="L" className="bg-white h-10 rounded-none border-r-0 text-center px-1" value={item.length} onChange={(e) => {
+                                  const newItems = [...ltlItems];
+                                  newItems[index].length = e.target.value;
+                                  setLtlItems(newItems);
+                                }} />
+                                <Input placeholder="W" className="bg-white h-10 rounded-none border-r-0 text-center px-1" value={item.width} onChange={(e) => {
+                                  const newItems = [...ltlItems];
+                                  newItems[index].width = e.target.value;
+                                  setLtlItems(newItems);
+                                }} />
+                                <Input placeholder="H" className="bg-white h-10 rounded-none border-r-0 text-center px-1" value={item.height} onChange={(e) => {
+                                  const newItems = [...ltlItems];
+                                  newItems[index].height = e.target.value;
+                                  setLtlItems(newItems);
+                                }} />
+                                <div className="bg-gray-100 h-10 flex items-center px-2 border border-l-0 border-gray-200 rounded-r-md text-xs text-gray-500 font-bold">IN</div>
+                              </div>
+                            </div>
+                            <div className="md:col-span-3 space-y-1">
+                              <Label className="text-[10px] font-bold text-gray-500 uppercase">* Weight per Item</Label>
+                              <div className="flex">
+                                <Input className="bg-white h-10 rounded-r-none border-r-0" value={item.weight} onChange={(e) => {
+                                  const newItems = [...ltlItems];
+                                  newItems[index].weight = e.target.value;
+                                  setLtlItems(newItems);
+                                }} />
+                                <div className="bg-gray-100 h-10 flex items-center px-2 border border-l-0 border-gray-200 rounded-r-md text-xs text-gray-500 font-bold">LB</div>
+                              </div>
+                            </div>
+                         </div>
+                         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 mt-4 items-center">
+                            <div className="md:col-span-3 space-y-1">
+                              <Label className="text-[10px] font-bold text-gray-500 uppercase">Class (USA)</Label>
+                              <Select value={item.class} onValueChange={(v) => {
+                                const newItems = [...ltlItems];
+                                newItems[index].class = v;
+                                setLtlItems(newItems);
+                              }}>
+                                <SelectTrigger className="bg-white h-10"><SelectValue /></SelectTrigger>
+                                <SelectContent>
+                                  <SelectItem value="None">None</SelectItem>
+                                  <SelectItem value="50">50</SelectItem>
+                                  <SelectItem value="60">60</SelectItem>
+                                  <SelectItem value="70">70</SelectItem>
+                                </SelectContent>
+                              </Select>
+                            </div>
+                            <div className="md:col-span-9 flex gap-6 pt-4">
+                              <div className="flex items-center space-x-2">
+                                <Checkbox id={`hazmat-${index}`} checked={item.hazmat} onCheckedChange={(c) => {
+                                  const newItems = [...ltlItems];
+                                  newItems[index].hazmat = c as boolean;
+                                  setLtlItems(newItems);
+                                }} />
+                                <Label htmlFor={`hazmat-${index}`} className="font-normal cursor-pointer text-sm text-gray-600">Hazmat?</Label>
+                              </div>
+                              <div className="flex items-center space-x-2">
+                                <Checkbox id={`stack-${index}`} checked={item.nonStackable} onCheckedChange={(c) => {
+                                  const newItems = [...ltlItems];
+                                  newItems[index].nonStackable = c as boolean;
+                                  setLtlItems(newItems);
+                                }} />
+                                <Label htmlFor={`stack-${index}`} className="font-normal cursor-pointer text-sm text-gray-600">Non-Stackable?</Label>
+                              </div>
+                            </div>
+                         </div>
+                      </div>
+                    ))}
+
+                    <Button variant="outline" className="w-full border-dashed border-2 h-14 text-gray-500 hover:text-accent hover:border-accent" onClick={() => setLtlItems([...ltlItems, { description: "", quantity: "", unit: "Pallets", length: "", width: "", height: "", dimUnit: "IN", weight: "", weightUnit: "LB", class: "None", hazmat: false, nonStackable: false }])}>
+                      <Plus className="w-4 h-4 mr-2" /> Click to Add Another Item
+                    </Button>
+
+                    <div className="space-y-2">
+                      <Label className="text-[10px] font-bold text-gray-500 uppercase">Temperature Control</Label>
+                      <Select value={ltlTempControl} onValueChange={setLtlTempControl}>
+                        <SelectTrigger className="bg-white h-12"><SelectValue /></SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="None (Not Required)">None (Not Required)</SelectItem>
+                          <SelectItem value="Refrigerated">Refrigerated</SelectItem>
+                          <SelectItem value="Frozen">Frozen</SelectItem>
+                          <SelectItem value="Heated">Heated</SelectItem>
+                        </SelectContent>
+                      </Select>
+                      <p className="text-xs text-gray-400">Note: We are not able to insure temperature controlled loads at this time.</p>
+                    </div>
+                  </div>
+                )}
+
+                {/* Flatbed Form */}
+                {loadType === "flatbed" && (
+                  <div className="space-y-6">
+                     <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                        <div className="md:col-span-4 space-y-1">
+                          <Label className="text-[10px] font-bold text-gray-500 uppercase">* Description of Goods</Label>
+                          <Input placeholder="Description of Goods" className="bg-white h-10" value={flatbedData.description} onChange={(e) => setFlatbedData({...flatbedData, description: e.target.value})} />
+                        </div>
+                        <div className="md:col-span-3 space-y-1">
+                          <Label className="text-[10px] font-bold text-gray-500 uppercase">* Dimensions</Label>
+                          <div className="flex">
+                            <Input placeholder="L" className="bg-white h-10 rounded-none border-r-0 text-center px-1" value={flatbedData.length} onChange={(e) => setFlatbedData({...flatbedData, length: e.target.value})} />
+                            <Input placeholder="W" className="bg-white h-10 rounded-none border-r-0 text-center px-1" value={flatbedData.width} onChange={(e) => setFlatbedData({...flatbedData, width: e.target.value})} />
+                            <Input placeholder="H" className="bg-white h-10 rounded-none border-r-0 text-center px-1" value={flatbedData.height} onChange={(e) => setFlatbedData({...flatbedData, height: e.target.value})} />
+                            <div className="bg-gray-100 h-10 flex items-center px-2 border border-l-0 border-gray-200 rounded-r-md text-xs text-gray-500 font-bold">IN</div>
+                          </div>
+                        </div>
+                        <div className="md:col-span-3 space-y-1">
+                          <Label className="text-[10px] font-bold text-gray-500 uppercase">* Total Weight</Label>
+                          <div className="flex">
+                            <Input className="bg-white h-10 rounded-r-none border-r-0" value={flatbedData.weight} onChange={(e) => setFlatbedData({...flatbedData, weight: e.target.value})} />
+                            <div className="bg-gray-100 h-10 flex items-center px-2 border border-l-0 border-gray-200 rounded-r-md text-xs text-gray-500 font-bold">LB</div>
+                          </div>
+                        </div>
+                        <div className="md:col-span-2 space-y-1">
+                          <Label className="text-[10px] font-bold text-gray-500 uppercase">* Truck Type</Label>
+                          <Select value={flatbedData.truckType} onValueChange={(v) => setFlatbedData({...flatbedData, truckType: v})}>
+                            <SelectTrigger className="bg-white h-10"><SelectValue /></SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="Flatbed">Flatbed</SelectItem>
+                              <SelectItem value="Step Deck">Step Deck</SelectItem>
+                              <SelectItem value="Double Drop">Double Drop</SelectItem>
+                              <SelectItem value="RGN">RGN</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                     </div>
+                     <div className="space-y-2">
+                        <Label className="text-[10px] font-bold text-gray-500 uppercase">Special Instructions</Label>
+                        <Textarea 
+                          placeholder="Please enter additional information about dimensions, packaging, special services..." 
+                          className="bg-white min-h-[100px] rounded-xl"
+                          value={flatbedData.instructions}
+                          onChange={(e) => setFlatbedData({...flatbedData, instructions: e.target.value})}
+                        />
+                     </div>
+                  </div>
+                )}
+
+                {/* Container Form */}
+                {loadType === "container" && (
+                  <div className="space-y-6">
+                     <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                        <div className="md:col-span-3 space-y-1">
+                          <Label className="text-[10px] font-bold text-gray-500 uppercase">* Description of Goods</Label>
+                          <Input placeholder="Description of Goods" className="bg-white h-10" value={containerData.description} onChange={(e) => setContainerData({...containerData, description: e.target.value})} />
+                        </div>
+                        <div className="md:col-span-2 space-y-1">
+                          <Label className="text-[10px] font-bold text-gray-500 uppercase">* Type</Label>
+                          <Select value={containerData.type} onValueChange={(v) => setContainerData({...containerData, type: v})}>
+                            <SelectTrigger className="bg-white h-10"><SelectValue /></SelectTrigger>
+                            <SelectContent>
+                              <SelectItem value="Empty">Empty</SelectItem>
+                              <SelectItem value="Full">Full</SelectItem>
+                            </SelectContent>
+                          </Select>
+                        </div>
+                        <div className="md:col-span-4 space-y-1">
+                          <Label className="text-[10px] font-bold text-gray-500 uppercase">* # and Length of Containers</Label>
+                          <div className="flex">
+                            <Input placeholder="#" className="bg-white h-10 rounded-r-none border-r-0 w-16 px-2 text-center" value={containerData.quantity} onChange={(e) => setContainerData({...containerData, quantity: e.target.value})} />
+                            <Select value={containerData.size} onValueChange={(v) => setContainerData({...containerData, size: v})}>
+                              <SelectTrigger className="bg-white h-10 rounded-l-none border-l-0"><SelectValue /></SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="20' Standard">20' Standard</SelectItem>
+                                <SelectItem value="40' Standard">40' Standard</SelectItem>
+                                <SelectItem value="40' High Cube">40' High Cube</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+                        </div>
+                        <div className="md:col-span-3 space-y-1">
+                          <Label className="text-[10px] font-bold text-gray-500 uppercase">* Weight per Container</Label>
+                          <div className="flex">
+                            <Input className="bg-white h-10 rounded-r-none border-r-0" value={containerData.weight} onChange={(e) => setContainerData({...containerData, weight: e.target.value})} />
+                            <div className="bg-gray-100 h-10 flex items-center px-2 border border-l-0 border-gray-200 rounded-r-md text-xs text-gray-500 font-bold">LB</div>
+                          </div>
+                        </div>
+                     </div>
+                     <div className="flex items-center space-x-2">
+                        <Checkbox id="hazmat-cont" checked={containerData.hazmat} onCheckedChange={(c) => setContainerData({...containerData, hazmat: c as boolean})} />
+                        <Label htmlFor="hazmat-cont" className="font-normal cursor-pointer text-sm text-gray-600">Hazmat?</Label>
+                     </div>
+                     <div className="space-y-2">
+                        <Label className="text-[10px] font-bold text-gray-500 uppercase">Special Instructions</Label>
+                        <Textarea 
+                          placeholder="Additional shipment details and special instructions..." 
+                          className="bg-white min-h-[100px] rounded-xl"
+                          value={containerData.instructions}
+                          onChange={(e) => setContainerData({...containerData, instructions: e.target.value})}
+                        />
+                     </div>
+                  </div>
+                )}
+
+                {/* Parcel Form */}
+                {loadType === "parcel" && (
+                  <div className="space-y-6">
+                    {parcelItems.map((item, index) => (
+                      <div key={index} className="p-4 bg-gray-50 rounded-2xl border border-gray-100 relative">
+                         {index > 0 && (
+                           <Button variant="ghost" size="icon" className="absolute top-2 right-2 text-red-400 hover:text-red-600 hover:bg-red-50" onClick={() => {
+                             const newItems = [...parcelItems];
+                             newItems.splice(index, 1);
+                             setParcelItems(newItems);
+                           }}>
+                             <Trash2 className="w-4 h-4" />
+                           </Button>
+                         )}
+                         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                            <div className="md:col-span-4 space-y-1">
+                              <Label className="text-[10px] font-bold text-gray-500 uppercase">* Description of Goods</Label>
+                              <Input placeholder="Description of Goods" className="bg-white h-10" value={item.description} onChange={(e) => {
+                                const newItems = [...parcelItems];
+                                newItems[index].description = e.target.value;
+                                setParcelItems(newItems);
+                              }} />
+                            </div>
+                            <div className="md:col-span-2 space-y-1">
+                              <Label className="text-[10px] font-bold text-gray-500 uppercase">* Number of Items</Label>
+                              <div className="flex">
+                                <Input placeholder="#" className="bg-white h-10 rounded-r-none border-r-0 w-12 px-2 text-center" value={item.quantity} onChange={(e) => {
+                                  const newItems = [...parcelItems];
+                                  newItems[index].quantity = e.target.value;
+                                  setParcelItems(newItems);
+                                }} />
+                                <div className="bg-gray-100 h-10 flex items-center px-2 border border-l-0 border-gray-200 rounded-r-md text-xs text-gray-500 font-bold min-w-[60px] justify-center">BOX</div>
+                              </div>
+                            </div>
+                            <div className="md:col-span-3 space-y-1">
+                              <Label className="text-[10px] font-bold text-gray-500 uppercase">* Dimensions</Label>
+                              <div className="flex">
+                                <Input placeholder="L" className="bg-white h-10 rounded-none border-r-0 text-center px-1" value={item.length} onChange={(e) => {
+                                  const newItems = [...parcelItems];
+                                  newItems[index].length = e.target.value;
+                                  setParcelItems(newItems);
+                                }} />
+                                <Input placeholder="W" className="bg-white h-10 rounded-none border-r-0 text-center px-1" value={item.width} onChange={(e) => {
+                                  const newItems = [...parcelItems];
+                                  newItems[index].width = e.target.value;
+                                  setParcelItems(newItems);
+                                }} />
+                                <Input placeholder="H" className="bg-white h-10 rounded-none border-r-0 text-center px-1" value={item.height} onChange={(e) => {
+                                  const newItems = [...parcelItems];
+                                  newItems[index].height = e.target.value;
+                                  setParcelItems(newItems);
+                                }} />
+                                <div className="bg-gray-100 h-10 flex items-center px-2 border border-l-0 border-gray-200 rounded-r-md text-xs text-gray-500 font-bold">IN</div>
+                              </div>
+                            </div>
+                            <div className="md:col-span-3 space-y-1">
+                              <Label className="text-[10px] font-bold text-gray-500 uppercase">* Weight per Item</Label>
+                              <div className="flex">
+                                <Input className="bg-white h-10 rounded-r-none border-r-0" value={item.weight} onChange={(e) => {
+                                  const newItems = [...parcelItems];
+                                  newItems[index].weight = e.target.value;
+                                  setParcelItems(newItems);
+                                }} />
+                                <div className="bg-gray-100 h-10 flex items-center px-2 border border-l-0 border-gray-200 rounded-r-md text-xs text-gray-500 font-bold">LB</div>
+                              </div>
+                            </div>
+                         </div>
+                         <div className="grid grid-cols-1 md:grid-cols-12 gap-4 mt-4 items-center">
+                            <div className="md:col-span-4 space-y-1">
+                              <Label className="text-[10px] font-bold text-gray-500 uppercase">* Declared Value per Item</Label>
+                              <div className="flex">
+                                <Input className="bg-white h-10 rounded-r-none border-r-0" value={item.declaredValue} onChange={(e) => {
+                                  const newItems = [...parcelItems];
+                                  newItems[index].declaredValue = e.target.value;
+                                  setParcelItems(newItems);
+                                }} />
+                                <div className="bg-gray-100 h-10 flex items-center px-2 border border-l-0 border-gray-200 rounded-r-md text-xs text-gray-500 font-bold">CAD</div>
+                              </div>
+                            </div>
+                            <div className="md:col-span-8 flex gap-6 pt-4">
+                              <div className="flex items-center space-x-2">
+                                <Checkbox id={`hazmat-parcel-${index}`} checked={item.hazmat} onCheckedChange={(c) => {
+                                  const newItems = [...parcelItems];
+                                  newItems[index].hazmat = c as boolean;
+                                  setParcelItems(newItems);
+                                }} />
+                                <Label htmlFor={`hazmat-parcel-${index}`} className="font-normal cursor-pointer text-sm text-gray-600">Hazmat?</Label>
+                              </div>
+                            </div>
+                         </div>
+                      </div>
+                    ))}
+
+                    <Button variant="outline" className="w-full border-dashed border-2 h-14 text-gray-500 hover:text-accent hover:border-accent" onClick={() => setParcelItems([...parcelItems, { description: "", quantity: "", unit: "BOX", length: "", width: "", height: "", dimUnit: "IN", weight: "", weightUnit: "LB", declaredValue: "", currency: "CAD", hazmat: false }])}>
+                      <Plus className="w-4 h-4 mr-2" /> Click to Add Another Item
+                    </Button>
+                  </div>
+                )}
+
+                {/* FTL Form (Fallback / Simple) */}
+                {loadType === "ftl" && (
+                  <div className="space-y-6 text-center py-10">
+                    <Truck className="w-16 h-16 text-gray-200 mx-auto mb-4" />
+                    <h3 className="text-xl font-bold text-gray-400">Full Truckload Quote</h3>
+                    <p className="text-gray-500 max-w-md mx-auto">For FTL quotes, please provide your shipment details below or contact our dedicated FTL team directly.</p>
+                    {/* Use Flatbed layout as base for FTL for now */}
+                     <div className="text-left mt-8">
+                        <div className="space-y-2">
+                          <Label className="text-[10px] font-bold text-gray-500 uppercase">Special Instructions</Label>
+                          <Textarea 
+                            placeholder="Describe your full truckload requirements..." 
+                            className="bg-white min-h-[100px] rounded-xl"
+                          />
+                       </div>
+                     </div>
+                  </div>
+                )}
+
+                {/* Total Weight Footer */}
+                <div className="mt-8 pt-6 border-t border-gray-100 flex flex-col md:flex-row justify-end items-center gap-4">
+                   <div className="text-xl font-bold text-gray-400 uppercase">
+                      Total Quote Weight <span className="text-3xl text-[#27ACE2] ml-2">{calculateTotalWeight().toLocaleString()} LB</span>
                    </div>
-                   <div className="space-y-2 md:col-span-2">
-                      <Label>Dimensions / Pallet Count</Label>
-                      <Input 
-                        placeholder="e.g. 4 Standard Pallets (48x40x48)"
-                        className="bg-gray-50 border-gray-200 h-12 rounded-xl focus:ring-accent focus:border-accent" 
-                      />
-                   </div>
+                   <Button size="lg" className="bg-[#77BC1F] hover:bg-[#6da61d] text-white h-14 px-10 rounded-md text-lg font-bold shadow-lg uppercase tracking-wide">
+                      Get Quotes
+                   </Button>
                 </div>
 
-                <div className="space-y-2 mb-6">
-                  <Label>Commodity Description</Label>
-                  <Textarea 
-                    placeholder="Describe what you are shipping..."
-                    className="bg-gray-50 border-gray-200 rounded-xl min-h-[100px] focus:ring-accent focus:border-accent" 
-                  />
-                </div>
-
-                <div className="flex items-center space-x-2">
-                  <Checkbox id="hazmat" />
-                  <Label htmlFor="hazmat" className="font-normal cursor-pointer">This shipment contains Hazardous Materials</Label>
-                </div>
               </div>
 
-              {/* 3. Contact Info */}
+              {/* 3. Contact Info (Simplified for flow) */}
               <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
                 <div className="flex items-center mb-6">
                   <div className="w-10 h-10 rounded-full bg-accent/10 flex items-center justify-center text-accent mr-4">
@@ -190,26 +561,22 @@ export default function Quote() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <Label>Company Name</Label>
-                    <Input className="bg-gray-50 border-gray-200 h-12 rounded-xl focus:ring-accent focus:border-accent" />
+                    <Input className="bg-gray-50 border-gray-200 h-12 rounded-xl" />
                   </div>
                   <div className="space-y-2">
                     <Label>Contact Name</Label>
-                    <Input className="bg-gray-50 border-gray-200 h-12 rounded-xl focus:ring-accent focus:border-accent" />
+                    <Input className="bg-gray-50 border-gray-200 h-12 rounded-xl" />
                   </div>
                   <div className="space-y-2">
                     <Label>Email Address</Label>
-                    <Input type="email" className="bg-gray-50 border-gray-200 h-12 rounded-xl focus:ring-accent focus:border-accent" />
+                    <Input type="email" className="bg-gray-50 border-gray-200 h-12 rounded-xl" />
                   </div>
                   <div className="space-y-2">
                     <Label>Phone Number</Label>
-                    <Input type="tel" className="bg-gray-50 border-gray-200 h-12 rounded-xl focus:ring-accent focus:border-accent" />
+                    <Input type="tel" className="bg-gray-50 border-gray-200 h-12 rounded-xl" />
                   </div>
                 </div>
               </div>
-
-              <Button size="lg" className="w-full bg-accent hover:bg-accent/90 text-white h-16 rounded-2xl text-xl font-bold shadow-lg uppercase tracking-wide">
-                Submit Quote Request
-              </Button>
 
             </motion.div>
 
