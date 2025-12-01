@@ -2,9 +2,9 @@ import { Navbar, Footer } from "@/components/layout";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2, Globe, Package, Clock, ArrowUpRight, Zap, Shield, TrendingUp } from "lucide-react";
 import { Link } from "wouter";
-import mapImage from "@assets/generated_images/global_supply_chain_abstract.png";
-import heroVideo from "@assets/generated_videos/highway_traffic_at_night_time_lapse.mp4";
-import warehouseImage from "@assets/generated_images/modern_warehouse_interior.png";
+import shipImage from "@assets/generated_images/cargo_ship_at_sea.png";
+import heroVideo from "@assets/generated_videos/aerial_container_port_timelapse.mp4";
+import commandImage from "@assets/generated_images/logistics_command_center.png";
 
 export default function Home() {
   return (
@@ -26,7 +26,7 @@ export default function Home() {
               <source src={heroVideo} type="video/mp4" />
             </video>
             {/* Overlays */}
-            <div className="absolute inset-0 bg-black/40" />
+            <div className="absolute inset-0 bg-black/30" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
           </div>
           
@@ -83,13 +83,13 @@ export default function Home() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 auto-rows-[400px]">
               
-              {/* Large Card 1 */}
+              {/* Large Card 1 - Global Reach (Ship Image) */}
               <div className="md:col-span-2 group relative rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-all duration-500">
                  <div className="absolute inset-0 bg-gradient-to-br from-accent/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                  <img 
-                   src={mapImage} 
-                   alt="Global Map" 
-                   className="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-110 transition-transform duration-[1.5s]" 
+                   src={shipImage} 
+                   alt="Global Shipping" 
+                   className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-[1.5s]" 
                  />
                  <div className="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent" />
                  <div className="absolute bottom-0 left-0 p-10">
@@ -142,7 +142,7 @@ export default function Home() {
                  <p className="text-white/80 font-medium text-lg">On-Time Delivery Rate</p>
               </div>
 
-              {/* Wide Card 5 */}
+              {/* Wide Card 5 - Data Driven (Command Center) */}
               <div className="md:col-span-2 group relative rounded-[2.5rem] overflow-hidden bg-[#0A0A0A] border border-white/5 hover:border-accent/30 transition-all duration-500 flex items-center">
                  <div className="w-1/2 p-10 z-10">
                     <TrendingUp className="w-10 h-10 text-accent mb-6" />
@@ -153,7 +153,7 @@ export default function Home() {
                  </div>
                  <div className="absolute right-0 top-0 w-3/5 h-full">
                     <div className="absolute inset-0 bg-gradient-to-l from-transparent to-[#0A0A0A] z-10" />
-                    <img src={warehouseImage} className="w-full h-full object-cover opacity-50" alt="Analytics" />
+                    <img src={commandImage} className="w-full h-full object-cover opacity-50" alt="Analytics" />
                  </div>
               </div>
 

@@ -1,7 +1,6 @@
 import { Navbar, Footer } from "@/components/layout";
-import warehouseImage from "@assets/generated_images/modern_warehouse_interior.png";
-import teamImage from "@assets/generated_images/logistics_office_team.png";
-import heroVideo from "@assets/generated_videos/highway_traffic_at_night_time_lapse.mp4";
+import warehouseImage from "@assets/generated_images/automated_warehouse_robots.png";
+import truckImage from "@assets/generated_images/autonomous_truck_on_highway.png";
 import { ArrowRight } from "lucide-react";
 
 export default function About() {
@@ -16,7 +15,7 @@ export default function About() {
           <div className="absolute inset-0 z-0">
             <img 
               src={warehouseImage} 
-              alt="Warehouse Interior" 
+              alt="Automated Warehouse" 
               className="w-full h-full object-cover opacity-50 scale-105 hover:scale-100 transition-transform duration-[2s]" 
             />
             <div className="absolute inset-0 bg-gradient-to-r from-black via-black/50 to-transparent" />
@@ -56,8 +55,8 @@ export default function About() {
               
               <div className="relative h-[600px] lg:h-auto rounded-[3rem] overflow-hidden border border-white/5 group">
                  <img 
-                   src={teamImage} 
-                   alt="Our Team" 
+                   src={truckImage} 
+                   alt="Autonomous Logistics" 
                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" 
                  />
                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />

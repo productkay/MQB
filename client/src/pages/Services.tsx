@@ -2,7 +2,9 @@ import { Navbar, Footer } from "@/components/layout";
 import { Button } from "@/components/ui/button";
 import { Truck, Ship, Plane, Package, Warehouse, Map, ArrowUpRight } from "lucide-react";
 import { Link } from "wouter";
-import mapImage from "@assets/generated_images/global_supply_chain_abstract.png";
+import shipImage from "@assets/generated_images/cargo_ship_at_sea.png";
+import truckImage from "@assets/generated_images/autonomous_truck_on_highway.png";
+import warehouseImage from "@assets/generated_images/automated_warehouse_robots.png";
 
 export default function Services() {
   return (
@@ -22,8 +24,8 @@ export default function Services() {
               </p>
            </div>
            {/* Abstract BG */}
-           <div className="absolute inset-0 opacity-20 mix-blend-overlay">
-              <img src={mapImage} className="w-full h-full object-cover" />
+           <div className="absolute inset-0 opacity-30 mix-blend-overlay">
+              <img src={shipImage} className="w-full h-full object-cover" alt="Logistics Background" />
            </div>
         </section>
 
@@ -31,7 +33,7 @@ export default function Services() {
         <section className="py-20 max-w-[1800px] mx-auto">
            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               
-              {/* Card 1 */}
+              {/* Card 1 - Road Freight */}
               <div className="lg:col-span-2 bg-[#111] rounded-[3rem] p-10 md:p-16 border border-white/5 relative overflow-hidden group hover:border-accent/30 transition-all">
                  <div className="relative z-10">
                     <Truck className="w-16 h-16 text-accent mb-8" />
@@ -43,12 +45,13 @@ export default function Services() {
                        View Coverage Map
                     </Button>
                  </div>
-                 <div className="absolute right-0 bottom-0 w-1/2 h-full opacity-20 group-hover:opacity-30 transition-opacity">
-                    <img src={mapImage} className="w-full h-full object-cover grayscale" />
+                 <div className="absolute right-0 bottom-0 w-1/2 h-full opacity-30 group-hover:opacity-40 transition-opacity">
+                    <img src={truckImage} className="w-full h-full object-cover grayscale mask-image-linear-gradient" alt="Truck" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-[#111] to-transparent" />
                  </div>
               </div>
 
-              {/* Card 2 - Tall */}
+              {/* Card 2 - Tall - Air Freight */}
               <div className="bg-card rounded-[3rem] p-10 border border-white/5 flex flex-col justify-between group hover:bg-white hover:text-black transition-colors duration-500">
                  <div>
                     <Plane className="w-12 h-12 text-white group-hover:text-black mb-6 transition-colors" />
@@ -64,7 +67,7 @@ export default function Services() {
                  </div>
               </div>
 
-              {/* Card 3 */}
+              {/* Card 3 - Ocean Freight */}
               <div className="bg-card rounded-[3rem] p-10 border border-white/5 flex flex-col justify-between group hover:bg-white hover:text-black transition-colors duration-500">
                  <div>
                     <Ship className="w-12 h-12 text-white group-hover:text-black mb-6 transition-colors" />
@@ -80,7 +83,7 @@ export default function Services() {
                  </div>
               </div>
 
-              {/* Card 4 - Wide */}
+              {/* Card 4 - Wide - Warehousing */}
               <div className="lg:col-span-2 bg-[#111] rounded-[3rem] p-10 md:p-16 border border-white/5 relative overflow-hidden group hover:border-accent/30 transition-all flex items-center">
                  <div className="relative z-10 w-full md:w-2/3">
                     <Warehouse className="w-16 h-16 text-accent mb-8" />
@@ -88,6 +91,10 @@ export default function Services() {
                     <p className="text-xl text-gray-400 mb-8">
                        Secure, climate-controlled storage with advanced inventory management systems.
                     </p>
+                 </div>
+                 <div className="absolute right-0 top-0 w-2/5 h-full opacity-40">
+                    <img src={warehouseImage} className="w-full h-full object-cover" alt="Warehouse" />
+                    <div className="absolute inset-0 bg-gradient-to-l from-transparent to-[#111]" />
                  </div>
               </div>
 
