@@ -62,33 +62,19 @@ export default function Home() {
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
   const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
 
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
-    setIsLoaded(true);
-  }, []);
-
   return (
-    <AnimatePresence>
-      {isLoaded && (
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.8, ease: "easeInOut" }}
-          className="min-h-screen flex flex-col bg-background text-foreground font-sans selection:bg-accent selection:text-white overflow-x-hidden"
+    <div className="min-h-screen flex flex-col bg-background text-foreground font-sans selection:bg-accent selection:text-white overflow-x-hidden">
+      <Navbar />
+      
+      <main className="flex-grow pt-24 px-4 md:px-6 pb-10">
+        {/* Hero Section */}
+        <motion.section 
+          ref={ref}
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, ease: "easeOut" }}
+          className="relative w-full h-[85vh] min-h-[600px] rounded-[1.5rem] md:rounded-[3rem] overflow-hidden shadow-2xl shadow-accent/5 border border-white/10 mx-auto max-w-[1800px] group mb-6 z-0"
         >
-          <Navbar />
-          
-          <main className="flex-grow pt-24 px-4 md:px-6 pb-10">
-            {/* Hero Section */}
-            <motion.section 
-              ref={ref}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 1, ease: "easeOut" }}
-              className="relative w-full h-[85vh] min-h-[600px] rounded-[1.5rem] md:rounded-[3rem] overflow-hidden shadow-2xl shadow-accent/5 border border-white/10 mx-auto max-w-[1800px] group mb-6 z-0"
-            >
               {/* Background Video with Parallax */}
               <motion.div style={{ y, opacity }} className="absolute inset-0 z-0">
                 <video 
@@ -608,11 +594,9 @@ export default function Home() {
                />
             </section>
 
-          </main>
+      </main>
 
-          <Footer />
-        </motion.div>
-      )}
-    </AnimatePresence>
+      <Footer />
+    </div>
   );
 }
