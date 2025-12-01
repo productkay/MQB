@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, Phone } from "lucide-react";
 import { useState, useEffect } from "react";
-import logoImage from "@assets/Asset 2_1764619046659.png";
+import logoImage from "@assets/MQB-World-Logistics-logo--colours+white_txt_1764620771031.png";
 
 export function Navbar() {
   const [location] = useLocation();

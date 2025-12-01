@@ -1,12 +1,14 @@
 import { Navbar, Footer } from "@/components/layout";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle2, Globe, Package, Clock, ArrowUpRight, Zap, Shield, TrendingUp, ChevronDown } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { Link } from "wouter";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
+
 import shipImage from "@assets/generated_images/cargo_ship_at_sea.png";
 import truckImage from "@assets/generated_images/autonomous_truck_on_highway.png";
 import planeImage from "@assets/generated_images/air_cargo_plane_in_flight.png";
 import heroVideo from "@assets/generated_videos/aerial_container_port_timelapse.mp4";
-import commandImage from "@assets/generated_images/logistics_command_center.png";
 
 // New Images for the Obstacles Section
 import mexicoTruckImage from "@assets/image-1366x1366_1764617830171.jpg";
@@ -23,48 +25,97 @@ import oilGasImage from "@assets/generated_images/oil_and_gas_refinery.png";
 import manufacturingImage from "@assets/generated_images/heavy_manufacturing_plant.png";
 import miningImage from "@assets/generated_images/mining_operation.png";
 
+const fadeInUp = {
+  hidden: { opacity: 0, y: 60 },
+  visible: { 
+    opacity: 1, 
+    y: 0,
+    transition: { duration: 0.8 }
+  }
+};
+
+const staggerContainer = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.2,
+      delayChildren: 0.1
+    }
+  }
+};
+
 export default function Home() {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"]
+  });
+
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
+  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground font-sans selection:bg-accent selection:text-white">
+    <div className="min-h-screen flex flex-col bg-background text-foreground font-sans selection:bg-accent selection:text-white overflow-x-hidden">
       <Navbar />
       
       <main className="flex-grow pt-24 px-4 md:px-6 pb-10">
         {/* Hero Section */}
-        <section className="relative w-full h-[85vh] min-h-[600px] rounded-[1.5rem] md:rounded-[3rem] overflow-hidden shadow-2xl shadow-accent/5 border border-white/10 mx-auto max-w-[1800px] group mb-6">
-          {/* Background Video */}
-          <div className="absolute inset-0 z-0">
+        <motion.section 
+          ref={ref}
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, ease: "easeOut" }}
+          className="relative w-full h-[85vh] min-h-[600px] rounded-[1.5rem] md:rounded-[3rem] overflow-hidden shadow-2xl shadow-accent/5 border border-white/10 mx-auto max-w-[1800px] group mb-6 z-0"
+        >
+          {/* Background Video with Parallax */}
+          <motion.div style={{ y, opacity }} className="absolute inset-0 z-0">
             <video 
               autoPlay 
               muted 
               loop 
               playsInline
-              className="w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-[3s] ease-out"
+              className="w-full h-full object-cover scale-105"
             >
               <source src={heroVideo} type="video/mp4" />
             </video>
             <div className="absolute inset-0 bg-black/30" />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
-          </div>
+          </motion.div>
           
           {/* Content */}
           <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
-            <div className="animate-in slide-in-from-bottom-8 fade-in duration-1000 delay-100">
+            <motion.div 
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.5, duration: 0.8 }}
+            >
               <h1 className="text-5xl md:text-[7rem] font-heading font-black leading-[0.9] tracking-tighter text-white mb-8 drop-shadow-lg uppercase">
                 Experience <br/>
                 <span className="text-accent">In Motion.</span>
               </h1>
-            </div>
+            </motion.div>
             
-            <div className="max-w-3xl mx-auto mb-12 animate-in slide-in-from-bottom-8 fade-in duration-1000 delay-300">
+            <motion.div 
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.7, duration: 0.8 }}
+              className="max-w-3xl mx-auto mb-12"
+            >
                <h2 className="text-2xl md:text-4xl text-white font-bold mb-6">
                   We simplify and solve complex logistical challenges.
                </h2>
               <p className="text-lg md:text-2xl text-white/90 font-medium leading-relaxed drop-shadow-md">
                 Get the best of both worlds: the flexibility of a broker and the expertise of a carrier, for efficient, cost-effective, and creative logistics solutions – start to finish.
               </p>
-            </div>
+            </motion.div>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center animate-in slide-in-from-bottom-8 fade-in duration-1000 delay-500">
+            <motion.div 
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.9, duration: 0.8 }}
+              className="flex flex-col sm:flex-row gap-4 justify-center items-center"
+            >
               <Link href="/contact">
                 <Button size="lg" className="bg-white text-black hover:bg-gray-200 text-xl px-10 h-16 rounded-full font-bold transition-all hover:scale-105 hover:shadow-[0_0_30px_-5px_rgba(255,255,255,0.5)] uppercase">
                   Get a Quote
@@ -75,32 +126,55 @@ export default function Home() {
                   Get On Board
                 </Button>
               </Link>
-            </div>
+            </motion.div>
           </div>
-        </section>
+        </motion.section>
 
         {/* Obstacles to Outcomes - New Layout */}
         <section className="py-32 bg-background relative">
           <div className="container px-4 mx-auto">
             {/* Section Header */}
-            <div className="mb-20 animate-in slide-in-from-bottom-12 fade-in duration-1000 view-animate">
+            <motion.div 
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-100px" }}
+              variants={fadeInUp}
+              className="mb-20"
+            >
                <div className="flex items-center gap-4 mb-4">
-                  <div className="h-12 w-1 bg-accent"></div>
+                  <motion.div 
+                    initial={{ width: 0 }}
+                    whileInView={{ width: 48 }}
+                    transition={{ duration: 1, delay: 0.2 }}
+                    className="h-12 bg-accent"
+                  />
                   <p className="text-sm font-bold tracking-widest uppercase text-gray-400">You need it done, we've done it.</p>
                </div>
                <h2 className="text-5xl md:text-7xl font-heading font-black text-white mb-8 uppercase max-w-5xl">
                  From Obstacles <br/> to Outcomes.
                </h2>
-            </div>
+            </motion.div>
 
             {/* The Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <motion.div 
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-100px" }}
+              variants={staggerContainer}
+              className="grid grid-cols-1 md:grid-cols-2 gap-8"
+            >
                
                {/* 1. Complex Projects to Mexico - Full Width */}
-               <div className="md:col-span-2 group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-200 view-animate">
+               <motion.div variants={fadeInUp} className="md:col-span-2 group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500">
                   <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[500px]">
-                     <div className="relative h-full min-h-[300px]">
-                        <img src={mexicoTruckImage} alt="Mexico Logistics" className="absolute inset-0 w-full h-full object-cover" />
+                     <div className="relative h-full min-h-[300px] overflow-hidden">
+                        <motion.img 
+                          whileHover={{ scale: 1.05 }}
+                          transition={{ duration: 0.7 }}
+                          src={mexicoTruckImage} 
+                          alt="Mexico Logistics" 
+                          className="absolute inset-0 w-full h-full object-cover" 
+                        />
                         <div className="absolute inset-0 bg-black/20" />
                      </div>
                      <div className="p-10 md:p-16 flex flex-col justify-center">
@@ -116,12 +190,18 @@ export default function Home() {
                         </Link>
                      </div>
                   </div>
-               </div>
+               </motion.div>
 
                {/* 2. Containers */}
-               <div className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-300 view-animate">
-                  <div className="relative h-[300px]">
-                     <img src={containerStackImage} alt="Containers" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+               <motion.div variants={fadeInUp} className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
+                  <div className="relative h-[300px] overflow-hidden">
+                     <motion.img 
+                       whileHover={{ scale: 1.05 }}
+                       transition={{ duration: 0.7 }}
+                       src={containerStackImage} 
+                       alt="Containers" 
+                       className="absolute inset-0 w-full h-full object-cover" 
+                     />
                   </div>
                   <div className="p-10 flex-grow flex flex-col">
                      <h3 className="text-3xl font-black text-white uppercase mb-4">Containers</h3>
@@ -137,12 +217,18 @@ export default function Home() {
                         </ul>
                      </div>
                   </div>
-               </div>
+               </motion.div>
 
                {/* 3. Project Cargo */}
-               <div className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-400 view-animate">
-                  <div className="relative h-[300px]">
-                     <img src={projectCargoImage} alt="Project Cargo" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+               <motion.div variants={fadeInUp} className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
+                  <div className="relative h-[300px] overflow-hidden">
+                     <motion.img 
+                       whileHover={{ scale: 1.05 }}
+                       transition={{ duration: 0.7 }}
+                       src={projectCargoImage} 
+                       alt="Project Cargo" 
+                       className="absolute inset-0 w-full h-full object-cover" 
+                     />
                   </div>
                   <div className="p-10 flex-grow">
                      <h3 className="text-3xl font-black text-white uppercase mb-4">Project Cargo</h3>
@@ -150,12 +236,18 @@ export default function Home() {
                         Every client has unique needs; we customize our services to meet your specific logistics requirements. Specialized transport for oversized, heavy-lift, or complex shipments—planned with precision and delivered with confidence across global routes.
                      </p>
                   </div>
-               </div>
+               </motion.div>
 
                {/* 4. General Cargo */}
-               <div className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-500 view-animate">
-                  <div className="relative h-[300px]">
-                     <img src={generalCargoImage} alt="General Cargo" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+               <motion.div variants={fadeInUp} className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
+                  <div className="relative h-[300px] overflow-hidden">
+                     <motion.img 
+                       whileHover={{ scale: 1.05 }}
+                       transition={{ duration: 0.7 }}
+                       src={generalCargoImage} 
+                       alt="General Cargo" 
+                       className="absolute inset-0 w-full h-full object-cover" 
+                     />
                   </div>
                   <div className="p-10 flex-grow">
                      <h3 className="text-3xl font-black text-white uppercase mb-4">General Cargo</h3>
@@ -163,12 +255,18 @@ export default function Home() {
                         We handle your general cargo with efficiency and care. Whether it’s packaged goods, machinery, or consumer products. Our streamlined processes ensure timely delivery and secure handling across global routes.
                      </p>
                   </div>
-               </div>
+               </motion.div>
 
                {/* 5. Transportation & Warehousing */}
-               <div className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-600 view-animate">
-                  <div className="relative h-[300px]">
-                     <img src={warehousingImage} alt="Warehousing" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+               <motion.div variants={fadeInUp} className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full">
+                  <div className="relative h-[300px] overflow-hidden">
+                     <motion.img 
+                       whileHover={{ scale: 1.05 }}
+                       transition={{ duration: 0.7 }}
+                       src={warehousingImage} 
+                       alt="Warehousing" 
+                       className="absolute inset-0 w-full h-full object-cover" 
+                     />
                   </div>
                   <div className="p-10 flex-grow">
                      <h3 className="text-3xl font-black text-white uppercase mb-4">Transportation & Warehousing</h3>
@@ -176,23 +274,43 @@ export default function Home() {
                         We leverage a robust network of partners worldwide to facilitate smooth and cost-effective transportation and warehousing solutions. Integrated solutions for secure storage and efficient cargo movement—delivering speed, reliability, and global reach from dock to destination.
                      </p>
                   </div>
-               </div>
+               </motion.div>
 
-            </div>
+            </motion.div>
           </div>
         </section>
 
         {/* SKY, LAND, SEA Section */}
         <section className="pb-32 bg-background relative">
           <div className="container px-4 mx-auto">
-            <h2 className="text-4xl font-heading font-bold text-white text-center mb-16 uppercase animate-in slide-in-from-bottom-8 fade-in duration-1000 view-animate">We excel in all domains</h2>
+            <motion.h2 
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8 }}
+              className="text-4xl font-heading font-bold text-white text-center mb-16 uppercase"
+            >
+              We excel in all domains
+            </motion.h2>
             
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 auto-rows-fr">
+            <motion.div 
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-50px" }}
+              variants={staggerContainer}
+              className="grid grid-cols-1 lg:grid-cols-3 gap-6 auto-rows-fr"
+            >
               {/* SKY Card */}
-              <div className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-all duration-500 h-[600px] animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-200 view-animate">
-                 <div className="absolute inset-0">
-                    <img src={planeImage} alt="Sky Logistics" className="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-[1.5s]" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+              <motion.div variants={fadeInUp} className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-colors duration-500 h-[600px]">
+                 <div className="absolute inset-0 overflow-hidden">
+                    <motion.img 
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.7 }}
+                      src={planeImage} 
+                      alt="Sky Logistics" 
+                      className="w-full h-full object-cover opacity-60" 
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent pointer-events-none" />
                  </div>
                  <div className="absolute bottom-0 left-0 p-10 z-10">
                     <h3 className="text-5xl font-black text-white mb-6 uppercase">SKY</h3>
@@ -201,13 +319,19 @@ export default function Home() {
                     </p>
                     <Button variant="outline" className="rounded-full border-white text-white hover:bg-white hover:text-black font-bold uppercase">Learn More</Button>
                  </div>
-              </div>
+              </motion.div>
 
               {/* LAND Card */}
-              <div className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-all duration-500 h-[600px] animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-400 view-animate">
-                 <div className="absolute inset-0">
-                    <img src={truckImage} alt="Land Logistics" className="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-[1.5s]" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+              <motion.div variants={fadeInUp} className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-colors duration-500 h-[600px]">
+                 <div className="absolute inset-0 overflow-hidden">
+                    <motion.img 
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.7 }}
+                      src={truckImage} 
+                      alt="Land Logistics" 
+                      className="w-full h-full object-cover opacity-60" 
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent pointer-events-none" />
                  </div>
                  <div className="absolute bottom-0 left-0 p-10 z-10">
                     <h3 className="text-5xl font-black text-white mb-6 uppercase">LAND</h3>
@@ -216,13 +340,19 @@ export default function Home() {
                     </p>
                     <Button variant="outline" className="rounded-full border-white text-white hover:bg-white hover:text-black font-bold uppercase">Learn More</Button>
                  </div>
-              </div>
+              </motion.div>
 
               {/* SEA Card */}
-              <div className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-all duration-500 h-[600px] animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-600 view-animate">
-                 <div className="absolute inset-0">
-                    <img src={shipImage} alt="Sea Logistics" className="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-[1.5s]" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+              <motion.div variants={fadeInUp} className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-colors duration-500 h-[600px]">
+                 <div className="absolute inset-0 overflow-hidden">
+                    <motion.img 
+                      whileHover={{ scale: 1.1 }}
+                      transition={{ duration: 0.7 }}
+                      src={shipImage} 
+                      alt="Sea Logistics" 
+                      className="w-full h-full object-cover opacity-60" 
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent pointer-events-none" />
                  </div>
                  <div className="absolute bottom-0 left-0 p-10 z-10">
                     <h3 className="text-5xl font-black text-white mb-6 uppercase">SEA</h3>
@@ -231,15 +361,21 @@ export default function Home() {
                     </p>
                     <Button variant="outline" className="rounded-full border-white text-white hover:bg-white hover:text-black font-bold uppercase">Learn More</Button>
                  </div>
-              </div>
-            </div>
+              </motion.div>
+            </motion.div>
           </div>
         </section>
 
         {/* Industries Served Section - New Grid Style with Different Font */}
         <section className="py-32 bg-background">
            <div className="container px-4 mx-auto">
-              <div className="mb-16 text-center max-w-4xl mx-auto animate-in slide-in-from-bottom-8 fade-in duration-1000 view-animate">
+              <motion.div 
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true }}
+                variants={fadeInUp}
+                className="mb-16 text-center max-w-4xl mx-auto"
+              >
                  <p className="text-sm font-bold tracking-widest uppercase text-accent mb-4">World Class Experience</p>
                  <h2 className="text-5xl md:text-6xl font-heading font-black text-white mb-8 uppercase">
                     Industries Served
@@ -250,9 +386,15 @@ export default function Home() {
                  <p className="text-lg text-gray-500 leading-relaxed">
                     That separation, in turn, gives Pinnacle both the confidence and the latitude to service a wide and ever-evolving range of industry verticals.
                  </p>
-              </div>
+              </motion.div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <motion.div 
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-50px" }}
+                variants={staggerContainer}
+                className="grid grid-cols-1 md:grid-cols-2 gap-6"
+              >
                  {[
                     { name: "CONSTRUCTION", image: constructionImage },
                     { name: "MODULAR BUILD", image: modularImage },
@@ -261,11 +403,17 @@ export default function Home() {
                     { name: "MANUFACTURING", image: manufacturingImage },
                     { name: "MINING", image: miningImage }
                  ].map((industry, i) => (
-                    <div key={i} className="relative h-[300px] group overflow-hidden border border-white/5 rounded-[2rem] animate-in slide-in-from-bottom-12 fade-in duration-1000 view-animate" style={{ animationDelay: `${i * 100}ms` }}>
-                       <img 
+                    <motion.div 
+                      key={i} 
+                      variants={fadeInUp}
+                      className="relative h-[300px] group overflow-hidden border border-white/5 rounded-[1.5rem] md:rounded-[2rem]"
+                    >
+                       <motion.img 
+                         whileHover={{ scale: 1.1 }}
+                         transition={{ duration: 0.7 }}
                          src={industry.image} 
                          alt={industry.name} 
-                         className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-60 group-hover:opacity-40"
+                         className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-40"
                        />
                        <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors" />
                        <div className="absolute inset-0 flex items-center justify-center">
@@ -276,15 +424,21 @@ export default function Home() {
                              {industry.name}
                           </h3>
                        </div>
-                    </div>
+                    </motion.div>
                  ))}
-              </div>
+              </motion.div>
            </div>
         </section>
 
         {/* CTA Section */}
-        <section className="py-40 bg-[#283E4C] text-center px-4">
-           <div className="max-w-4xl mx-auto">
+        <section className="py-40 bg-[#283E4C] text-center px-4 relative overflow-hidden">
+           <motion.div 
+             initial={{ opacity: 0, scale: 0.9 }}
+             whileInView={{ opacity: 1, scale: 1 }}
+             viewport={{ once: true }}
+             transition={{ duration: 0.8 }}
+             className="max-w-4xl mx-auto relative z-10"
+           >
               <h2 className="text-6xl md:text-9xl font-heading font-black text-white mb-10 leading-[0.9]">
                  READY TO <br/>
                  <span className="text-accent">START?</span>
@@ -297,7 +451,24 @@ export default function Home() {
                     Get a Quote
                  </Button>
               </Link>
-           </div>
+           </motion.div>
+           
+           {/* Background Decoration */}
+           <motion.div 
+             animate={{ 
+               scale: [1, 1.2, 1],
+               rotate: [0, 5, -5, 0]
+             }}
+             transition={{ 
+               duration: 20, 
+               repeat: Infinity,
+               ease: "linear"
+             }}
+             className="absolute top-0 left-0 w-full h-full opacity-5 pointer-events-none"
+             style={{
+               background: 'radial-gradient(circle at center, var(--accent), transparent 70%)'
+             }}
+           />
         </section>
 
       </main>
