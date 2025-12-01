@@ -77,84 +77,85 @@ export default function Home() {
     <div className="min-h-screen flex flex-col bg-background text-foreground font-sans selection:bg-accent selection:text-white overflow-x-hidden">
       <Navbar />
       
-      <main className="flex-grow pt-0 px-0 pb-10">
-        {/* Services Sticky Section - Replaced with user provided HTML/CSS structure converted to Tailwind */}
-        <section className="bg-[#163442] text-white py-24 px-6 md:px-[8%]">
-          <div className="flex flex-col md:flex-row gap-12 items-start">
-            
-            {/* Left Column */}
-            <div className="w-full md:w-[40%] shrink-0">
-              <div className="sticky top-[15vh] rounded-[24px] overflow-hidden">
-                <img 
-                  src={mexicoTruckImage} 
-                  alt="Cross-border logistics truck" 
-                  className="w-full h-auto block" 
-                />
-              </div>
-            </div>
-
-            {/* Right Column */}
-            <div className="flex-1 w-full">
-              <div className="mb-12">
-                <p className="tracking-[0.12em] uppercase text-[0.85rem] text-[#33a3d8] mb-4 leading-relaxed font-bold">
-                  TRANSPORTATION &amp; WAREHOUSING<br/>
-                  COMPLEX PROJECTS TO MEXICO<br/>
-                  SEAMLESS LOGISTICS BETWEEN CANADA &amp; MEXICO 🇨🇦🇲🇽
-                </p>
-                <h2 className="text-[2.1rem] md:text-[2.8rem] leading-[1.1] mb-6 font-heading font-black">
-                  You need it done, we've done it.<br/>
-                  <span className="text-[#a8b3c0]">From Obstacles to Outcomes.</span>
-                </h2>
-                <p className="max-w-[36rem] mb-8 text-lg md:text-xl leading-relaxed text-gray-200">
-                  We specialize in efficient cross-border transportation solutions tailored to your business needs.
-                  Whether it's full truckload, LTL, or specialized freight, our team ensures smooth delivery,
-                  reliable timelines, and hassle-free customs handling.
-                </p>
-                <Link href="/contact" className="inline-block px-8 py-4 rounded-full bg-white text-[#163442] font-bold hover:bg-gray-100 transition-colors">
-                  Get a Quote
-                </Link>
+      <main className="flex-grow pt-10 px-0 pb-10">
+        {/* Services Sticky Section */}
+        <section className="relative w-full bg-background text-foreground pt-12 pb-32">
+          <div className="container mx-auto px-4 md:px-6">
+            <div className="flex flex-col md:flex-row gap-8 md:gap-20">
+              {/* Left Column - Sticky Image */}
+              <div className="w-full md:w-[40%] relative hidden md:block">
+                <div className="sticky top-[15vh] h-[75vh] rounded-3xl overflow-hidden border border-white/10 shadow-2xl services-sticky-image">
+                    <img 
+                      src={mexicoTruckImage} 
+                      alt="Logistics Truck and Port" 
+                      className="w-full h-full object-cover" 
+                    />
+                    <div className="absolute inset-0 bg-black/20" />
+                </div>
               </div>
 
-              {/* Service Blocks */}
-              <div className="py-14 border-t border-white/10">
-                <h3 className="text-2xl font-bold mb-3 text-white">Containers</h3>
-                <p className="max-w-[32rem] text-gray-300 leading-relaxed text-lg mb-4">
-                  Need a Container in Canada? We've got you covered! Whether you're looking to rent or buy containers,
-                  we offer high-quality containers tailored to your needs, perfect for storage, shipping, or custom projects.
-                </p>
-                <ul className="pl-5 list-disc space-y-2 text-gray-300 text-lg marker:text-[#33a3d8]">
-                  <li>Fast delivery</li>
-                  <li>Competitive pricing</li>
-                  <li>Reliable service guaranteed</li>
-                </ul>
-              </div>
+              {/* Right Column - Scrollable Content */}
+              <div className="w-full md:w-[60%] flex flex-col services-right">
+                {/* Mobile Image (visible only on mobile) */}
+                <div className="md:hidden h-[50vh] rounded-2xl overflow-hidden mb-12 border border-white/10 relative">
+                    <img 
+                      src={mexicoTruckImage} 
+                      alt="Logistics Truck and Port" 
+                      className="w-full h-full object-cover" 
+                    />
+                    <div className="absolute inset-0 bg-black/20" />
+                </div>
 
-              <div className="py-14 border-t border-white/10">
-                <h3 className="text-2xl font-bold mb-3 text-white">Project Cargo</h3>
-                <p className="max-w-[32rem] text-gray-300 leading-relaxed text-lg">
-                  Every client has unique needs; we customize our services to meet your specific logistics requirements.
-                  Specialized transport for oversized, heavy-lift, or complex shipments—planned with precision and
-                  delivered with confidence across global routes.
-                </p>
-              </div>
+                {/* Header Content */}
+                <div className="min-h-[80vh] flex flex-col justify-center mb-24 pt-10 md:pt-0">
+                    <div className="flex flex-col gap-3 mb-8">
+                      <span className="text-xs md:text-sm font-bold tracking-widest uppercase text-accent">Transportation & Warehousing</span>
+                      <span className="text-xs md:text-sm font-bold tracking-widest uppercase text-accent">Complex Projects to Mexico</span>
+                      <span className="text-xs md:text-sm font-bold tracking-widest uppercase text-accent">Seamless Logistics between Canada & Mexico 🇨🇦🇲🇽</span>
+                    </div>
+                    
+                    <h1 className="text-4xl md:text-7xl font-heading font-black text-white mb-8 uppercase leading-[0.95] tracking-tight">
+                      You need it done, <br/> we've done it. <br/>
+                      <span className="text-gray-500">From Obstacles <br/> to Outcomes.</span>
+                    </h1>
 
-              <div className="py-14 border-t border-white/10">
-                <h3 className="text-2xl font-bold mb-3 text-white">General Cargo</h3>
-                <p className="max-w-[32rem] text-gray-300 leading-relaxed text-lg">
-                  We handle your general cargo with efficiency and care. Whether it’s packaged goods, machinery, or
-                  consumer products. Our streamlined processes ensure timely delivery and secure handling across global routes.
-                </p>
-              </div>
+                    <p className="text-lg md:text-xl text-gray-300 leading-relaxed mb-10 max-w-xl">
+                      We specialize in efficient cross-border transportation solutions tailored to your business needs. Whether it's full truckload, LTL, or specialized freight, our team ensures smooth delivery, reliable timelines, and hassle-free customs handling.
+                    </p>
 
-              <div className="py-14 border-t border-white/10">
-                <h3 className="text-2xl font-bold mb-3 text-white">Transportation &amp; Warehousing</h3>
-                <p className="max-w-[32rem] text-gray-300 leading-relaxed text-lg">
-                  We leverage a robust network of partners worldwide to facilitate smooth and cost-effective transportation
-                  and warehousing solutions. Integrated solutions for secure storage and efficient cargo movement—delivering
-                  speed, reliability, and global reach from dock to destination.
-                </p>
-              </div>
+                    <div>
+                      <Link href="/contact">
+                        <Button className="bg-white text-black hover:bg-gray-200 rounded-full px-10 py-7 font-bold text-lg uppercase transition-transform hover:scale-105 shadow-[0_0_20px_rgba(255,255,255,0.3)]">
+                            Get a Quote
+                        </Button>
+                      </Link>
+                    </div>
+                </div>
 
+                {/* Service Blocks */}
+                <div className="flex flex-col gap-40">
+                    {SERVICES_DATA.map((item) => (
+                        <div key={item.id} className="min-h-[50vh] flex flex-col justify-center">
+                            <h3 className="text-3xl md:text-5xl font-black text-white uppercase mb-6">{item.title}</h3>
+                            {item.subtitle && (
+                                <p className="text-lg text-accent font-bold mb-6 uppercase tracking-widest">{item.subtitle}</p>
+                            )}
+                            <p className="text-lg text-gray-300 leading-relaxed mb-8 text-xl max-w-2xl">
+                                {item.description}
+                            </p>
+                            {item.list && (
+                                <ul className="space-y-4">
+                                {item.list.map((listItem, i) => (
+                                    <li key={i} className="flex items-center text-white/90 text-lg">
+                                    <CheckCircle2 className="w-6 h-6 mr-4 text-accent shrink-0" /> {listItem}
+                                    </li>
+                                ))}
+                                </ul>
+                            )}
+                        </div>
+                    ))}
+                </div>
+              </div>
             </div>
           </div>
         </section>
