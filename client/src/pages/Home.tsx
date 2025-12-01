@@ -161,39 +161,41 @@ export default function Home() {
             </motion.section>
 
             {/* Obstacles to Outcomes - Sticky Scroll Layout */}
-            <section className="py-32 bg-background relative">
-              <div className="container px-4 mx-auto">
+            <section className="py-24 bg-[#163442] relative">
+              <div className="container px-4 md:px-[8%] mx-auto">
                 
                 {/* Desktop Sticky Scroll Layout */}
-                <div className="hidden md:flex gap-20 relative">
+                <div className="hidden md:flex gap-12 items-start">
                    {/* Left Column: Sticky Image */}
-                   <div className="w-1/2 h-screen sticky top-24 flex items-center justify-center rounded-3xl overflow-hidden shadow-2xl border border-white/10 bg-[#283E4C]">
-                      <AnimatePresence mode="wait">
-                        <motion.div
-                          key={activeImage}
-                          initial={{ opacity: 0, scale: 0.97, y: 20 }}
-                          animate={{ opacity: 1, scale: 1, y: 0 }}
-                          exit={{ opacity: 0 }}
-                          transition={{ duration: 0.7, ease: "easeInOut" }}
-                          className="absolute inset-0 w-full h-full"
-                        >
-                          <img 
-                            src={activeImage}
-                            alt="Logistics Service"
-                            className="w-full h-full object-cover"
-                          />
-                        </motion.div>
-                      </AnimatePresence>
-                      <div className="absolute inset-0 bg-black/20 z-10" />
+                   <div className="w-[40%] flex-none sticky top-[15vh]">
+                      <div className="w-full aspect-[4/3] rounded-3xl overflow-hidden relative shadow-2xl">
+                        <AnimatePresence mode="wait">
+                          <motion.div
+                            key={activeImage}
+                            initial={{ opacity: 0, scale: 0.95 }}
+                            animate={{ opacity: 1, scale: 1 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.5, ease: "easeInOut" }}
+                            className="absolute inset-0 w-full h-full"
+                          >
+                            <img 
+                              src={activeImage}
+                              alt="Logistics Service"
+                              className="w-full h-full object-cover"
+                            />
+                          </motion.div>
+                        </AnimatePresence>
+                        <div className="absolute inset-0 bg-black/10 z-10" />
+                      </div>
                    </div>
 
                    {/* Right Column: Scrollable Text Content */}
-                   <div className="w-1/2 py-20 flex flex-col gap-32">
-                      {/* Header Section - Triggers Default Image */}
+                   <div className="flex-1">
+                      {/* Header Section */}
                       <motion.div 
                         onViewportEnter={() => setActiveImage(mexicoTruckImage)}
                         viewport={{ amount: 0.5, margin: "0px 0px -50% 0px" }}
-                        className="min-h-[50vh] flex flex-col justify-center pl-10"
+                        className="mb-12"
                       >
                          <motion.div
                            initial="hidden"
@@ -201,24 +203,24 @@ export default function Home() {
                            viewport={{ once: true }}
                            variants={staggerContainer}
                          >
-                           <motion.div variants={fadeInUp} className="flex flex-col gap-1 mb-6">
-                             <span className="text-xs md:text-sm font-bold tracking-widest uppercase text-accent">Transportation & Warehousing</span>
-                             <span className="text-xs md:text-sm font-bold tracking-widest uppercase text-accent">Complex Projects to Mexico</span>
-                             <span className="text-xs md:text-sm font-bold tracking-widest uppercase text-accent">Seamless Logistics between Canada & Mexico 🇨🇦🇲🇽</span>
-                           </motion.div>
+                           <motion.p variants={fadeInUp} className="text-sm font-bold tracking-[0.12em] uppercase text-[#33a3d8] mb-4 leading-relaxed">
+                             Transportation & Warehousing<br/>
+                             Complex Projects to Mexico<br/>
+                             Seamless Logistics between Canada & Mexico 🇨🇦🇲🇽
+                           </motion.p>
                            
-                           <motion.h2 variants={fadeInUp} className="text-3xl md:text-6xl font-heading font-black text-white mb-8 uppercase leading-tight">
-                             You need it done, <br/> we've done it. <br/>
-                             <span className="text-gray-400">From Obstacles <br/> to Outcomes.</span>
+                           <motion.h2 variants={fadeInUp} className="text-[2.8rem] leading-[1.1] font-heading font-bold text-white mb-6">
+                             You need it done, we've done it.<br/>
+                             <span className="text-[#a8b3c0]">From Obstacles to Outcomes.</span>
                            </motion.h2>
 
-                           <motion.p variants={fadeInUp} className="text-lg text-gray-300 leading-relaxed mb-10 max-w-xl">
+                           <motion.p variants={fadeInUp} className="text-lg text-white/90 leading-relaxed mb-8 max-w-xl">
                              We specialize in efficient cross-border transportation solutions tailored to your business needs. Whether it's full truckload, LTL, or specialized freight, our team ensures smooth delivery, reliable timelines, and hassle-free customs handling.
                            </motion.p>
 
                            <motion.div variants={fadeInUp}>
                              <Link href="/contact">
-                               <Button className="bg-white text-black hover:bg-gray-200 rounded-full px-8 py-6 font-bold text-lg uppercase transition-transform hover:scale-105">
+                               <Button className="inline-block px-7 py-6 rounded-full bg-white text-[#163442] font-semibold uppercase hover:bg-gray-100 transition-colors text-base">
                                   Get a Quote
                                </Button>
                              </Link>
@@ -227,34 +229,33 @@ export default function Home() {
                       </motion.div>
 
                       {/* Service Blocks */}
-                      {SERVICES_DATA.map((item) => (
-                        <motion.div 
-                          key={item.id}
-                          initial={{ opacity: 0, y: 50 }}
-                          whileInView={{ opacity: 1, y: 0 }}
-                          viewport={{ amount: 0.5, margin: "-10% 0px -40% 0px" }}
-                          onViewportEnter={() => setActiveImage(item.image)}
-                          className="min-h-[60vh] flex flex-col justify-center pl-10"
-                        >
-                           <h3 className="text-4xl font-black text-white uppercase mb-6">{item.title}</h3>
-                           {item.subtitle && (
-                             <p className="text-lg text-accent font-bold mb-6 uppercase tracking-widest">{item.subtitle}</p>
-                           )}
-                           <p className="text-lg text-gray-300 leading-relaxed mb-8 text-xl">
-                              {item.description}
-                           </p>
-                           
-                           {item.list && (
-                              <ul className="space-y-4 mb-8">
-                                {item.list.map((listItem, i) => (
-                                  <li key={i} className="flex items-center text-white/90 text-lg">
-                                    <CheckCircle2 className="w-6 h-6 mr-3 text-accent" /> {listItem}
-                                  </li>
-                                ))}
-                              </ul>
-                           )}
-                        </motion.div>
-                      ))}
+                      <div className="flex flex-col">
+                        {SERVICES_DATA.map((item) => (
+                          <motion.div 
+                            key={item.id}
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ amount: 0.5, margin: "-10% 0px -40% 0px" }}
+                            onViewportEnter={() => setActiveImage(item.image)}
+                            className="py-14 border-t border-white/10"
+                          >
+                             <h3 className="text-2xl font-bold text-white mb-3">{item.title}</h3>
+                             <p className="text-white/80 leading-relaxed mb-4 max-w-lg">
+                                {item.description}
+                             </p>
+                             
+                             {item.list && (
+                                <ul className="mt-3 pl-5 list-none space-y-2">
+                                  {item.list.map((listItem, i) => (
+                                    <li key={i} className="flex items-center text-white/80 text-base">
+                                      <span className="w-1.5 h-1.5 bg-[#33a3d8] rounded-full mr-3 flex-shrink-0" /> {listItem}
+                                    </li>
+                                  ))}
+                                </ul>
+                             )}
+                          </motion.div>
+                        ))}
+                      </div>
                    </div>
                 </div>
                 
@@ -263,19 +264,19 @@ export default function Home() {
                   {/* Header Section */}
                   <div className="text-center px-4">
                      <div className="flex flex-col gap-1 mb-6 items-center">
-                       <span className="text-xs font-bold tracking-widest uppercase text-accent">Transportation & Warehousing</span>
-                       <span className="text-xs font-bold tracking-widest uppercase text-accent">Complex Projects to Mexico</span>
-                       <span className="text-xs font-bold tracking-widest uppercase text-accent">Seamless Logistics between Canada & Mexico 🇨🇦🇲🇽</span>
+                       <span className="text-xs font-bold tracking-widest uppercase text-[#33a3d8]">Transportation & Warehousing</span>
+                       <span className="text-xs font-bold tracking-widest uppercase text-[#33a3d8]">Complex Projects to Mexico</span>
+                       <span className="text-xs font-bold tracking-widest uppercase text-[#33a3d8]">Seamless Logistics between Canada & Mexico 🇨🇦🇲🇽</span>
                      </div>
-                     <h2 className="text-3xl font-heading font-black text-white mb-6 uppercase leading-tight">
+                     <h2 className="text-3xl font-heading font-bold text-white mb-6 leading-tight">
                        You need it done, <br/> we've done it. <br/>
-                       <span className="text-gray-400">From Obstacles <br/> to Outcomes.</span>
+                       <span className="text-[#a8b3c0]">From Obstacles <br/> to Outcomes.</span>
                      </h2>
-                     <p className="text-base text-gray-300 leading-relaxed mb-8">
+                     <p className="text-base text-white/90 leading-relaxed mb-8">
                        We specialize in efficient cross-border transportation solutions tailored to your business needs. Whether it's full truckload, LTL, or specialized freight, our team ensures smooth delivery, reliable timelines, and hassle-free customs handling.
                      </p>
                      <Link href="/contact">
-                       <Button className="bg-white text-black hover:bg-gray-200 rounded-full px-8 py-6 font-bold text-lg uppercase w-full">
+                       <Button className="w-full px-7 py-6 rounded-full bg-white text-[#163442] font-semibold uppercase hover:bg-gray-100 transition-colors text-base">
                           Get a Quote
                        </Button>
                      </Link>
@@ -295,19 +296,16 @@ export default function Home() {
                            <div className="rounded-2xl overflow-hidden h-[300px] shadow-lg border border-white/10 sticky top-24 z-10">
                               <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
                            </div>
-                           <div className="relative z-20 bg-background/80 backdrop-blur-sm p-4 rounded-xl border border-white/5">
-                              <h3 className="text-3xl font-black text-white uppercase mb-4">{item.title}</h3>
-                              {item.subtitle && (
-                                <p className="text-sm text-accent font-bold mb-4 uppercase tracking-widest">{item.subtitle}</p>
-                              )}
-                              <p className="text-gray-300 leading-relaxed mb-6">
+                           <div className="relative z-20 bg-[#163442]/90 backdrop-blur-sm p-4 rounded-xl border border-white/5">
+                              <h3 className="text-2xl font-bold text-white mb-3">{item.title}</h3>
+                              <p className="text-white/80 leading-relaxed mb-4">
                                  {item.description}
                               </p>
                               {item.list && (
-                                <ul className="space-y-3">
+                                <ul className="space-y-2">
                                   {item.list.map((listItem, i) => (
-                                    <li key={i} className="flex items-center text-white/90 text-sm">
-                                      <CheckCircle2 className="w-5 h-5 mr-3 text-accent" /> {listItem}
+                                    <li key={i} className="flex items-center text-white/80 text-sm">
+                                      <span className="w-1.5 h-1.5 bg-[#33a3d8] rounded-full mr-3 flex-shrink-0" /> {listItem}
                                     </li>
                                   ))}
                                 </ul>
