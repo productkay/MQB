@@ -1,94 +1,95 @@
 import { Navbar, Footer } from "@/components/layout";
-import warehouseImage from "@assets/generated_images/modern_warehouse_interior.png";
-import { CheckCircle2 } from "lucide-react";
+import warehouseImage from "@assets/generated_images/automated_warehouse_robots.png";
+import truckImage from "@assets/generated_images/autonomous_truck_on_highway.png";
+import { ArrowRight } from "lucide-react";
 
 export default function About() {
   return (
-    <div className="min-h-screen flex flex-col bg-white text-foreground">
+    <div className="min-h-screen flex flex-col bg-background text-foreground">
       <Navbar />
       
-      <main className="flex-grow pt-24 pb-20">
+      <main className="flex-grow pt-24 pb-10 px-4 md:px-6">
         
-        {/* Header */}
-        <div className="bg-gray-100 py-16 md:py-24 border-b border-gray-200">
-          <div className="container px-4 mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-heading font-bold text-primary mb-4">About Pinnacle Logistics</h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Your trusted partner in transportation and supply chain excellence.
-            </p>
+        {/* Hero Section - Moises Style */}
+        <section className="relative w-full min-h-[70vh] rounded-[3rem] overflow-hidden border border-white/10 mx-auto max-w-[1800px] mb-6">
+          <div className="absolute inset-0 z-0">
+            <img 
+              src={warehouseImage} 
+              alt="Automated Warehouse" 
+              className="w-full h-full object-cover opacity-50 scale-105 hover:scale-100 transition-transform duration-[2s]" 
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-black via-black/50 to-transparent" />
           </div>
-        </div>
-
-        {/* Main Content */}
-        <section className="py-20">
-          <div className="container px-4 mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
-              <div>
-                <h2 className="text-3xl font-heading font-bold text-primary mb-6">Our Company</h2>
-                <div className="space-y-6 text-lg text-gray-600 leading-relaxed">
-                  <p>
-                    Pinnacle Logistics was founded on a simple principle: to provide reliable, transparent, and efficient logistics solutions to businesses of all sizes. What started as a small fleet has grown into a comprehensive logistics network serving clients across North America.
-                  </p>
-                  <p>
-                    We understand that in today's fast-paced economy, your supply chain is the backbone of your business. That's why we treat every shipment as if it were our own, ensuring it arrives safely and on schedule.
-                  </p>
-                </div>
-
-                <div className="mt-10">
-                  <h3 className="text-2xl font-bold text-primary mb-4">Why Partner With Us?</h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {[
-                      "Experienced Team",
-                      "Modern Fleet",
-                      "Real-Time Technology",
-                      "Customer-Centric Approach",
-                      "Safety First Culture",
-                      "Cost-Effective Solutions"
-                    ].map((item, i) => (
-                      <div key={i} className="flex items-center gap-3">
-                        <CheckCircle2 className="w-5 h-5 text-accent" />
-                        <span className="text-gray-700 font-medium">{item}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-              
-              <div className="relative">
-                <img 
-                  src={warehouseImage} 
-                  alt="Pinnacle Warehouse" 
-                  className="rounded-sm shadow-lg w-full object-cover"
-                />
-                <div className="bg-primary p-8 rounded-sm shadow-xl absolute -bottom-10 -left-10 max-w-xs hidden md:block">
-                  <p className="text-white font-bold text-lg italic">
-                    "Excellence is not an act, but a habit. We strive for perfection in every delivery."
-                  </p>
-                </div>
-              </div>
+          
+          <div className="relative z-10 h-full flex flex-col justify-center px-10 md:px-20 py-20">
+            <div className="max-w-3xl animate-in slide-in-from-left-8 fade-in duration-1000">
+              <h5 className="text-accent font-bold tracking-widest uppercase mb-6">Who We Are</h5>
+              <h1 className="text-6xl md:text-8xl font-heading font-black text-white mb-8 leading-[0.9]">
+                CULTIVATE <br/> <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">SUCCESS.</span>
+              </h1>
+              <p className="text-xl md:text-2xl text-gray-300 leading-relaxed max-w-2xl">
+                Our combined expertise distinguishes Pinnacle from the competition. But it’s how we organize this world-class knowledge and bring it to market that truly separates us.
+              </p>
             </div>
           </div>
         </section>
 
-        {/* Values Section */}
-        <section className="py-20 bg-primary text-white">
-          <div className="container px-4 mx-auto text-center">
-            <h2 className="text-3xl font-heading font-bold mb-12">Our Core Values</h2>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="bg-white/5 p-8 rounded-sm border border-white/10">
-                <h3 className="text-xl font-bold text-accent mb-4">Integrity</h3>
-                <p className="text-white/80">We conduct our business with the highest ethical standards, building trust through honesty and transparency.</p>
+        {/* Split Section 1 - "The Musician's App" equivalent */}
+        <section className="py-20 max-w-[1800px] mx-auto">
+           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <div className="bg-card rounded-[3rem] p-10 md:p-20 border border-white/5 flex flex-col justify-center">
+                 <h2 className="text-4xl md:text-6xl font-heading font-bold text-white mb-6">
+                    Skill & <span className="text-accent">Experience.</span>
+                 </h2>
+                 <p className="text-xl text-gray-400 leading-relaxed mb-8">
+                    Our clients choose us because we’ve been intentional about honing our experiences—the successes and the failures—allowing them to shape us into true specialists.
+                 </p>
+                 <div className="flex gap-4">
+                    <div className="h-20 w-1 bg-accent rounded-full" />
+                    <div>
+                       <p className="text-white font-bold text-lg mb-1">True Specialists</p>
+                       <p className="text-gray-500">Our experiences are our service offering.</p>
+                    </div>
+                 </div>
               </div>
-              <div className="bg-white/5 p-8 rounded-sm border border-white/10">
-                <h3 className="text-xl font-bold text-accent mb-4">Reliability</h3>
-                <p className="text-white/80">We deliver on our promises. You can count on us to get the job done right, every time.</p>
+              
+              <div className="relative h-[600px] lg:h-auto rounded-[3rem] overflow-hidden border border-white/5 group">
+                 <img 
+                   src={truckImage} 
+                   alt="Autonomous Logistics" 
+                   className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" 
+                 />
+                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
+                 <div className="absolute bottom-10 left-10">
+                    <p className="text-white font-bold text-2xl">Vision & Transparency</p>
+                    <p className="text-gray-400">We take extra steps to identify and measure risk so we can eliminate surprises.</p>
+                 </div>
               </div>
-              <div className="bg-white/5 p-8 rounded-sm border border-white/10">
-                <h3 className="text-xl font-bold text-accent mb-4">Safety</h3>
-                <p className="text-white/80">The safety of our drivers, your cargo, and the public is our top priority. We never compromise on safety.</p>
-              </div>
-            </div>
-          </div>
+           </div>
+        </section>
+
+        {/* Scrolling Gallery / Values */}
+        <section className="py-20 overflow-hidden">
+           <div className="container mx-auto px-4 mb-10">
+              <h2 className="text-4xl font-heading font-bold text-white text-center">Our Core Values</h2>
+           </div>
+           
+           <div className="flex gap-6 overflow-x-auto pb-10 snap-x px-4 no-scrollbar">
+              {[
+                { title: "Integrity", desc: "We do what we say we are going to do." },
+                { title: "Transparency", desc: "Trust and transparency go hand in hand." },
+                { title: "Follow-Through", desc: "Continuing to learn as we move forward." },
+                { title: "Experience", desc: "Why experience matters and is a corporate value." }
+              ].map((item, i) => (
+                 <div key={i} className="flex-none w-[350px] h-[450px] bg-[#111] rounded-[2.5rem] border border-white/10 p-10 flex flex-col justify-end group hover:border-accent/50 transition-colors snap-center">
+                    <div className="w-12 h-12 bg-white/5 rounded-full mb-auto flex items-center justify-center text-white font-bold text-xl group-hover:bg-accent transition-colors">
+                       {i + 1}
+                    </div>
+                    <h3 className="text-3xl font-bold text-white mb-4">{item.title}</h3>
+                    <p className="text-gray-400 text-lg">{item.desc}</p>
+                 </div>
+              ))}
+           </div>
         </section>
 
       </main>
