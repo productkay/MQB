@@ -11,6 +11,7 @@ import {
   CarouselNext, 
   CarouselPrevious 
 } from "@/components/ui/carousel";
+import { HeroSearch } from "@/components/HeroSearch";
 
 import shipImage from "@assets/generated_images/cargo_ship_at_sea.png";
 import truckImage from "@assets/generated_images/autonomous_truck_on_highway.png";
@@ -165,18 +166,8 @@ export default function Home() {
                    </motion.div>
                 </div>
 
-                <div className="overflow-hidden flex flex-col sm:flex-row gap-4 justify-center items-center mb-16 md:mb-0">
-                  <motion.div
-                    initial={{ y: 30, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.6 }}
-                  >
-                    <Link href="/contact">
-                      <Button size="lg" className="bg-white text-black hover:bg-gray-200 text-xl px-10 h-16 rounded-full font-bold transition-all hover:scale-105 hover:shadow-[0_0_30px_-5px_rgba(255,255,255,0.5)] uppercase">
-                        Get a Quote
-                      </Button>
-                    </Link>
-                  </motion.div>
+                <div className="w-full px-4 md:px-0 mb-16 md:mb-0">
+                  <HeroSearch />
                 </div>
               </div>
             </motion.section>
