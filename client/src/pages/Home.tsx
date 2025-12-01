@@ -271,7 +271,7 @@ export default function Home() {
                        <div className="absolute inset-0 flex items-center justify-center">
                           <h3 
                             className="text-3xl md:text-5xl font-heading font-black text-transparent uppercase tracking-widest text-center px-4 select-none transition-all duration-500 group-hover:text-white/10"
-                            style={{ WebkitTextStroke: "1px white" }}
+                            style={{ fontFamily: "'Montserrat', sans-serif", WebkitTextStroke: "1px white" }}
                           >
                              {industry.name}
                           </h3>

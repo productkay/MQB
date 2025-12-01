@@ -37,11 +37,9 @@ export function Navbar() {
         {/* Logo */}
         <Link href="/">
           <a className="flex items-center gap-2 group">
-            <img 
-              src={logoImage} 
-              alt="MQB World Logistics" 
-              className="h-12 md:h-16 w-auto object-contain brightness-0 invert transition-opacity hover:opacity-80" 
-            />
+            <span className="font-heading font-black text-2xl md:text-3xl tracking-tighter uppercase">
+               <span className="text-accent">MQB World</span> <span className="text-white">Logistics</span>
+            </span>
           </a>
         </Link>
 
@@ -109,11 +107,13 @@ export function Footer() {
           
           {/* Column 1: Brand */}
           <div className="space-y-6">
-            <img 
-              src={logoImage} 
-              alt="MQB World Logistics" 
-              className="h-12 w-auto object-contain brightness-0 invert opacity-80" 
-            />
+            <Link href="/">
+              <a className="block">
+                <span className="font-heading font-black text-2xl tracking-tighter uppercase">
+                  <span className="text-accent">MQB World</span> <span className="text-white">Logistics</span>
+                </span>
+              </a>
+            </Link>
             <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
               Providing top-tier logistics and supply chain solutions across North America. Reliable, efficient, and customer-focused.
             </p>
