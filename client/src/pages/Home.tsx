@@ -70,19 +70,25 @@ export default function Home() {
         {/* Hero Section */}
         <motion.section 
           ref={ref}
-          initial={{ opacity: 0, scale: 0.95 }}
+          initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, ease: "easeOut" }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }} // Custom ease similar to Salient
           className="relative w-full h-[85vh] min-h-[600px] rounded-[1.5rem] md:rounded-[3rem] overflow-hidden shadow-2xl shadow-accent/5 border border-white/10 mx-auto max-w-[1800px] group mb-6 z-0"
         >
               {/* Background Video with Parallax */}
-              <motion.div style={{ y, opacity }} className="absolute inset-0 z-0">
+              <motion.div 
+                initial={{ scale: 1.1 }} 
+                animate={{ scale: 1 }} 
+                transition={{ duration: 1.5, ease: "easeOut" }}
+                style={{ y, opacity }} 
+                className="absolute inset-0 z-0"
+              >
                 <video 
                   autoPlay 
                   muted 
                   loop 
                   playsInline
-                  className="w-full h-full object-cover scale-105"
+                  className="w-full h-full object-cover"
                 >
                   <source src={heroVideo} type="video/mp4" />
                 </video>
@@ -92,44 +98,47 @@ export default function Home() {
               
               {/* Content */}
               <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
-                <motion.div 
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.5, duration: 0.8 }}
-                  className="pt-20 md:pt-0" // Added mobile top padding
-                >
-                  <h1 className="text-5xl md:text-[7rem] font-heading font-black leading-[0.9] tracking-tighter text-white mb-8 drop-shadow-lg uppercase">
-                    Experience <br/>
-                    <span className="text-accent">In Motion.</span>
-                  </h1>
-                </motion.div>
+                <div className="overflow-hidden pt-20 md:pt-0">
+                  <motion.div 
+                    initial={{ y: 100, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+                  >
+                    <h1 className="text-5xl md:text-[7rem] font-heading font-black leading-[0.9] tracking-tighter text-white mb-8 drop-shadow-lg uppercase">
+                      Experience <br/>
+                      <span className="text-accent">In Motion.</span>
+                    </h1>
+                  </motion.div>
+                </div>
                 
-                <motion.div 
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.7, duration: 0.8 }}
-                  className="max-w-3xl mx-auto mb-12"
-                >
-                   <h2 className="text-2xl md:text-4xl text-white font-bold mb-6">
-                      We simplify and solve complex logistical challenges.
-                   </h2>
-                  <p className="text-lg md:text-2xl text-white/90 font-medium leading-relaxed drop-shadow-md">
-                    Get the best of both worlds: the flexibility of a broker and the expertise of a carrier, for efficient, cost-effective, and creative logistics solutions – start to finish.
-                  </p>
-                </motion.div>
+                <div className="overflow-hidden max-w-3xl mx-auto mb-12">
+                   <motion.div 
+                    initial={{ y: 50, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
+                   >
+                     <h2 className="text-2xl md:text-4xl text-white font-bold mb-6">
+                        We simplify and solve complex logistical challenges.
+                     </h2>
+                    <p className="text-lg md:text-2xl text-white/90 font-medium leading-relaxed drop-shadow-md">
+                      Get the best of both worlds: the flexibility of a broker and the expertise of a carrier, for efficient, cost-effective, and creative logistics solutions – start to finish.
+                    </p>
+                   </motion.div>
+                </div>
 
-                <motion.div 
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.9, duration: 0.8 }}
-                  className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16 md:mb-0"
-                >
-                  <Link href="/contact">
-                    <Button size="lg" className="bg-white text-black hover:bg-gray-200 text-xl px-10 h-16 rounded-full font-bold transition-all hover:scale-105 hover:shadow-[0_0_30px_-5px_rgba(255,255,255,0.5)] uppercase">
-                      Get a Quote
-                    </Button>
-                  </Link>
-                </motion.div>
+                <div className="overflow-hidden flex flex-col sm:flex-row gap-4 justify-center items-center mb-16 md:mb-0">
+                  <motion.div
+                    initial={{ y: 30, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.6 }}
+                  >
+                    <Link href="/contact">
+                      <Button size="lg" className="bg-white text-black hover:bg-gray-200 text-xl px-10 h-16 rounded-full font-bold transition-all hover:scale-105 hover:shadow-[0_0_30px_-5px_rgba(255,255,255,0.5)] uppercase">
+                        Get a Quote
+                      </Button>
+                    </Link>
+                  </motion.div>
+                </div>
               </div>
             </motion.section>
 
