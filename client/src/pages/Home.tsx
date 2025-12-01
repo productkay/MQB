@@ -1,12 +1,17 @@
 import { Navbar, Footer } from "@/components/layout";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, CheckCircle2, Globe, Package, Clock, ArrowUpRight, Zap, Shield, TrendingUp } from "lucide-react";
+import { ArrowRight, CheckCircle2, Globe, Package, Clock, ArrowUpRight, Zap, Shield, TrendingUp, ChevronDown } from "lucide-react";
 import { Link } from "wouter";
 import shipImage from "@assets/generated_images/cargo_ship_at_sea.png";
 import truckImage from "@assets/generated_images/autonomous_truck_on_highway.png";
 import planeImage from "@assets/generated_images/air_cargo_plane_in_flight.png";
 import heroVideo from "@assets/generated_videos/aerial_container_port_timelapse.mp4";
 import commandImage from "@assets/generated_images/logistics_command_center.png";
+
+// New Images for the Projects Section
+import windImage from "@assets/generated_images/wind_turbine_blade_transport.png";
+import heavyImage from "@assets/generated_images/heavy_oversize_load_transport.png";
+import secureImage from "@assets/generated_images/secure_industrial_module_transport.png";
 
 export default function Home() {
   return (
@@ -15,7 +20,7 @@ export default function Home() {
       
       <main className="flex-grow pt-24 px-4 md:px-6 pb-10">
         {/* Hero Section - Single Unified Card with Video Background */}
-        <section className="relative w-full h-[85vh] min-h-[600px] rounded-[3rem] overflow-hidden shadow-2xl shadow-accent/5 border border-white/10 mx-auto max-w-[1800px] group">
+        <section className="relative w-full h-[85vh] min-h-[600px] rounded-[3rem] overflow-hidden shadow-2xl shadow-accent/5 border border-white/10 mx-auto max-w-[1800px] group mb-6">
           {/* Background Video */}
           <div className="absolute inset-0 z-0">
             <video 
@@ -65,24 +70,92 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Intro Text Section */}
-        <section className="py-24 bg-background relative">
-          <div className="container px-4 mx-auto text-center">
-             <h2 className="text-5xl md:text-7xl font-heading font-black text-white mb-6 uppercase">
-               You Need It Done, <br/> <span className="text-accent">We've Done It.</span>
-             </h2>
-             <p className="text-2xl text-white font-bold mb-6 uppercase tracking-widest">
-               From Obstacles to Outcomes.
-             </p>
-             <p className="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
-               Pinnacle delivers world-class transport solutions – any time, any place, any project. When you work with us, you don’t just get the right logistics answer; you gain decades of hard-earned knowledge from some of the most experienced professionals in the business.
-             </p>
+        {/* Obstacles to Outcomes Section - Replaced with Grid Style */}
+        <section className="py-32 bg-background relative">
+          <div className="container px-4 mx-auto">
+            {/* Section Header */}
+            <div className="mb-24">
+               <div className="flex items-center gap-4 mb-4">
+                  <div className="h-12 w-1 bg-accent"></div>
+                  <p className="text-sm font-bold tracking-widest uppercase text-gray-400">You need it done, we've done it.</p>
+               </div>
+               <h2 className="text-5xl md:text-7xl font-heading font-black text-white mb-8 uppercase max-w-5xl">
+                 From Obstacles <br/> to Outcomes.
+               </h2>
+               <p className="text-xl text-gray-400 max-w-4xl leading-relaxed mb-6">
+                 Pinnacle delivers world-class transport solutions – any time, any place, any project.
+               </p>
+               <p className="text-lg text-gray-500 max-w-4xl leading-relaxed">
+                 When you work with us, you don’t just get the right logistics answer; you gain decades of hard-earned knowledge from some of the most experienced professionals in the business. Check out these expert-led logistics solutions – strategically designed, precisely executed, and tailored to the toughest challenges.
+               </p>
+            </div>
+
+            {/* The Grid - Big, Heavy, Secure */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+               
+               {/* Item 1 - BIG */}
+               <div className="flex flex-col items-center">
+                  <div className="mb-6 text-center">
+                     <div className="inline-flex flex-col items-center">
+                        <ChevronDown className="w-6 h-6 text-accent animate-bounce" />
+                        <span className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-600 uppercase tracking-widest">BIG</span>
+                     </div>
+                  </div>
+                  <div className="w-full h-[300px] md:h-[400px] relative group overflow-hidden border border-white/10">
+                     <img src={windImage} alt="Wind Transportation" className="w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-700" />
+                     <div className="absolute inset-0 bg-gradient-to-t from-accent/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                     <div className="absolute bottom-0 left-0 w-full p-8 text-center bg-black/40 backdrop-blur-sm border-t border-white/10">
+                        <h3 className="text-3xl font-black text-white uppercase mb-1">Fort Macleod</h3>
+                        <p className="text-sm font-bold tracking-widest text-white/80 uppercase">Wind Transportation</p>
+                     </div>
+                  </div>
+               </div>
+
+               {/* Item 2 - HEAVY */}
+               <div className="flex flex-col items-center">
+                  <div className="mb-6 text-center">
+                     <div className="inline-flex flex-col items-center">
+                        <ChevronDown className="w-6 h-6 text-accent animate-bounce delay-100" />
+                        <span className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-600 uppercase tracking-widest">HEAVY</span>
+                     </div>
+                  </div>
+                  <div className="w-full h-[300px] md:h-[400px] relative group overflow-hidden border border-white/10">
+                     <img src={heavyImage} alt="Oversize Delivery" className="w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-700" />
+                     <div className="absolute inset-0 bg-gradient-to-t from-accent/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                     <div className="absolute bottom-0 left-0 w-full p-8 text-center bg-black/40 backdrop-blur-sm border-t border-white/10">
+                        <h3 className="text-3xl font-black text-white uppercase mb-1">White Hills</h3>
+                        <p className="text-sm font-bold tracking-widest text-white/80 uppercase">Oversize Delivery</p>
+                     </div>
+                  </div>
+               </div>
+
+               {/* Item 3 - SECURE */}
+               <div className="flex flex-col items-center">
+                  <div className="mb-6 text-center">
+                     <div className="inline-flex flex-col items-center">
+                        <ChevronDown className="w-6 h-6 text-accent animate-bounce delay-200" />
+                        <span className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white to-gray-600 uppercase tracking-widest">SECURE</span>
+                     </div>
+                  </div>
+                  <div className="w-full h-[300px] md:h-[400px] relative group overflow-hidden border border-white/10">
+                     <img src={secureImage} alt="Secure Modules" className="w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-700" />
+                     <div className="absolute inset-0 bg-gradient-to-t from-accent/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                     <div className="absolute bottom-0 left-0 w-full p-8 text-center bg-black/40 backdrop-blur-sm border-t border-white/10">
+                        <h3 className="text-3xl font-black text-white uppercase mb-1">Raytheon</h3>
+                        <p className="text-sm font-bold tracking-widest text-white/80 uppercase">Secure Modules</p>
+                     </div>
+                  </div>
+               </div>
+
+            </div>
           </div>
         </section>
 
         {/* SKY, LAND, SEA Section - 3 Cards with Images */}
         <section className="pb-32 bg-background relative">
           <div className="container px-4 mx-auto">
+            <h2 className="text-4xl font-heading font-bold text-white text-center mb-16 uppercase">We excel in all domains</h2>
+            
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 auto-rows-fr">
               
               {/* SKY Card */}
