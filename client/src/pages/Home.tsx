@@ -129,11 +129,6 @@ export default function Home() {
                       Get a Quote
                     </Button>
                   </Link>
-                  <Link href="/contact">
-                    <Button size="lg" variant="outline" className="border-white/30 text-white bg-black/20 hover:bg-white/20 text-xl px-10 h-16 rounded-full font-bold backdrop-blur-md transition-all hover:scale-105 uppercase">
-                      Get On Board
-                    </Button>
-                  </Link>
                 </motion.div>
               </div>
             </motion.section>

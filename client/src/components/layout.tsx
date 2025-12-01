@@ -33,14 +33,14 @@ export function Navbar() {
           : "bg-transparent border-transparent"
       }`}
     >
-      <div className="container mx-auto px-4 h-24 flex items-center justify-between">
+      <div className="container mx-auto px-4 h-20 md:h-24 flex items-center justify-between">
         {/* Logo */}
         <Link href="/">
           <a className="flex items-center gap-3 group">
             <img 
               src={logoImage} 
               alt="MQB WORLD" 
-              className="h-8 md:h-12 w-auto object-contain" 
+              className="h-6 md:h-12 w-auto object-contain" 
             />
           </a>
         </Link>
@@ -71,7 +71,7 @@ export function Navbar() {
         <div className="md:hidden">
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon" className="text-white hover:bg-white/10">
+              <Button variant="ghost" size="icon" className="text-white hover:bg-white/10 hover:backdrop-blur-sm">
                 <Menu className="h-6 w-6" />
               </Button>
             </SheetTrigger>
