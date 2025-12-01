@@ -97,7 +97,7 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                
                {/* 1. Complex Projects to Mexico - Full Width */}
-               <div className="md:col-span-2 group relative rounded-[2.5rem] overflow-hidden bg-[#111] border border-white/5 hover:border-accent/30 transition-all">
+               <div className="md:col-span-2 group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all">
                   <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[500px]">
                      <div className="relative h-full min-h-[300px]">
                         <img src={mexicoTruckImage} alt="Mexico Logistics" className="absolute inset-0 w-full h-full object-cover" />
@@ -119,7 +119,7 @@ export default function Home() {
                </div>
 
                {/* 2. Containers */}
-               <div className="group relative rounded-[2.5rem] overflow-hidden bg-[#111] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full">
+               <div className="group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full">
                   <div className="relative h-[300px]">
                      <img src={containerStackImage} alt="Containers" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
@@ -140,7 +140,7 @@ export default function Home() {
                </div>
 
                {/* 3. Project Cargo */}
-               <div className="group relative rounded-[2.5rem] overflow-hidden bg-[#111] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full">
+               <div className="group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full">
                   <div className="relative h-[300px]">
                      <img src={projectCargoImage} alt="Project Cargo" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
@@ -153,7 +153,7 @@ export default function Home() {
                </div>
 
                {/* 4. General Cargo */}
-               <div className="group relative rounded-[2.5rem] overflow-hidden bg-[#111] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full">
+               <div className="group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full">
                   <div className="relative h-[300px]">
                      <img src={generalCargoImage} alt="General Cargo" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
@@ -166,7 +166,7 @@ export default function Home() {
                </div>
 
                {/* 5. Transportation & Warehousing */}
-               <div className="group relative rounded-[2.5rem] overflow-hidden bg-[#111] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full">
+               <div className="group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full">
                   <div className="relative h-[300px]">
                      <img src={warehousingImage} alt="Warehousing" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
@@ -270,7 +270,7 @@ export default function Home() {
                        <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors" />
                        <div className="absolute inset-0 flex items-center justify-center">
                           <h3 
-                            className="text-3xl md:text-5xl font-heading font-black text-transparent uppercase tracking-widest text-center px-4 select-none transition-all duration-500 group-hover:text-white/10"
+                            className="text-2xl md:text-4xl lg:text-5xl font-heading font-black text-transparent uppercase tracking-widest text-center px-2 select-none transition-all duration-500 group-hover:text-white/10 break-words"
                             style={{ fontFamily: "'Montserrat', sans-serif", WebkitTextStroke: "1px white" }}
                           >
                              {industry.name}
@@ -283,7 +283,7 @@ export default function Home() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-40 bg-black text-center px-4">
+        <section className="py-40 bg-[#283E4C] text-center px-4">
            <div className="max-w-4xl mx-auto">
               <h2 className="text-6xl md:text-9xl font-heading font-black text-white mb-10 leading-[0.9]">
                  READY TO <br/>
