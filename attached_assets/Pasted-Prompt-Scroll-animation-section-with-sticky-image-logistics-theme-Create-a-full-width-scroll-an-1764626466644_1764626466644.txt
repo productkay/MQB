@@ -1,0 +1,111 @@
+Prompt: Scroll animation section with sticky image (logistics theme)
+
+Create a full-width, scroll-animated section inspired by the “ENCHANT YOUR AUDIENCE” section from the Salient theme, but using the following copy and structure.
+
+Layout
+
+Two-column layout on desktop.
+
+Left column:
+
+A tall, rounded-corner photo related to logistics or transport (e.g. containers, trucks, ports).
+
+This image area will change based on scroll state.
+
+Right column:
+
+Top eyebrow text:
+Transportation & Warehousing
+Complex Projects to Mexico
+Seamless Logistics between Canada & Mexico 🇨🇦🇲🇽
+
+Main headline on two lines:
+You need it done, we've done it.
+From Obstacles to Outcomes.
+
+Short intro paragraph:
+We specialize in efficient cross-border transportation solutions tailored to your business needs. Whether it's full truckload, LTL, or specialized freight, our team ensures smooth delivery, reliable timelines, and hassle-free customs handling.
+
+Primary button:
+Get a Quote
+
+Below that, four stacked service blocks (these will drive the left image changes):
+
+Containers
+Need a Container in Canada? We've got you covered!
+Whether you're looking to rent or buy containers, we offer high-quality containers tailored to your needs, perfect for storage, shipping, or custom projects.
+Bullet points:
+Fast delivery
+Competitive pricing
+Reliable service guaranteed
+
+Project Cargo
+Every client has unique needs; we customize our services to meet your specific logistics requirements. Specialized transport for oversized, heavy-lift, or complex shipments—planned with precision and delivered with confidence across global routes.
+
+General Cargo
+We handle your general cargo with efficiency and care. Whether it’s packaged goods, machinery, or consumer products. Our streamlined processes ensure timely delivery and secure handling across global routes.
+
+Transportation & Warehousing
+We leverage a robust network of partners worldwide to facilitate smooth and cost-effective transportation and warehousing solutions. Integrated solutions for secure storage and efficient cargo movement—delivering speed, reliability, and global reach from dock to destination.
+
+Scroll behavior and animations
+
+The whole section should be at least 100vh tall, with scroll-based animation.
+
+As the user scrolls:
+
+The left image column is sticky and stays fixed in place while the user scrolls through the content on the right.
+
+The right side scrolls normally.
+
+Connect the scroll position of the service blocks to the left image:
+
+Default state (before any service block is centered):
+
+Show a hero image representing cross-border transportation between Canada and Mexico.
+
+When the Containers block is the active one (vertically centered in the viewport on the right):
+
+Cross-fade to an image of shipping containers.
+
+When the Project Cargo block is active:
+
+Cross-fade to an image showing oversized or heavy-lift cargo / specialized transport.
+
+When General Cargo is active:
+
+Cross-fade to an image with pallets, packaged goods, machinery, or mixed freight.
+
+When Transportation & Warehousing is active:
+
+Cross-fade to an image of a warehouse interior and trucks or forklifts.
+
+For each image transition:
+
+Use a smooth cross-fade of about 0.5–0.7 seconds.
+
+Add a subtle motion: scale from about 0.97 to 1.0 and a small translateY movement (10–20px) to make the change feel dynamic.
+
+Use soft easing (ease-out or ease-in-out).
+
+Headline animation:
+
+When the section first enters the viewport:
+
+Animate the eyebrow lines and headline (You need it done, we've done it. / From Obstacles to Outcomes.) with a slight upward slide and fade-in, with a small stagger between lines.
+
+Responsiveness
+
+On tablet and mobile:
+
+Stack layout vertically:
+
+Image on top, text and service blocks below.
+
+Keep the same scroll logic:
+
+As the user scrolls and each service block comes into view, update the image above with the same cross-fade and slight motion.
+
+Ensure the sticky behavior is simplified if needed on mobile to avoid jank, but keep the feeling that the image changes as you move through the services.
+
+Use my text exactly as written above and focus on creating a premium, modern, trustworthy logistics feel similar to Salient’s smooth animations.

@@ -53,22 +53,14 @@ const staggerContainer = {
   }
 };
 
-const OBSTACLES_DATA = [
-  {
-    id: "mexico",
-    title: "Complex Projects to Mexico",
-    subtitle: "Seamless Logistics between Canada & Mexico 🇨🇦🇲🇽",
-    description: "We specialize in efficient cross-border transportation solutions tailored to your business needs. Whether it's full truckload, LTL, or specialized freight, our team ensures smooth delivery, reliable timelines, and hassle-free customs handling.",
-    image: mexicoTruckImage,
-    hasButton: true
-  },
+const SERVICES_DATA = [
   {
     id: "containers",
     title: "Containers",
     subtitle: "Need a Container in Canada? We've got you covered!",
     description: "Whether you're looking to rent or buy containers, we offer high-quality containers tailored to your needs, perfect for storage, shipping, or custom projects.",
-    image: containerStackImage,
-    list: ["Fast delivery", "Competitive pricing", "Reliable service guaranteed"]
+    list: ["Fast delivery", "Competitive pricing", "Reliable service guaranteed"],
+    image: containerStackImage
   },
   {
     id: "project-cargo",
@@ -100,7 +92,7 @@ export default function Home() {
   const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
   const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
 
-  const [activeObstacleIndex, setActiveObstacleIndex] = useState(0);
+  const [activeImage, setActiveImage] = useState(mexicoTruckImage);
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground font-sans selection:bg-accent selection:text-white overflow-x-hidden">
@@ -168,56 +160,85 @@ export default function Home() {
               </div>
             </motion.section>
 
-            {/* Obstacles to Outcomes - Sticky Scroll Layout (Desktop) */}
+            {/* Obstacles to Outcomes - Sticky Scroll Layout */}
             <section className="py-32 bg-background relative">
               <div className="container px-4 mx-auto">
-                {/* Section Header */}
-                <motion.div 
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, margin: "-100px" }}
-                  variants={fadeInUp}
-                  className="mb-20 text-center max-w-4xl mx-auto px-8 md:px-0"
-                >
-                   <p className="text-xs md:text-sm font-bold tracking-widest uppercase text-accent mb-4">You need it done, we've done it.</p>
-                   <h2 className="text-3xl md:text-7xl font-heading font-black text-white mb-8 uppercase">
-                     From Obstacles <br/> to Outcomes.
-                   </h2>
-                </motion.div>
-
+                
                 {/* Desktop Sticky Scroll Layout */}
                 <div className="hidden md:flex gap-20 relative">
                    {/* Left Column: Sticky Image */}
                    <div className="w-1/2 h-screen sticky top-24 flex items-center justify-center rounded-3xl overflow-hidden shadow-2xl border border-white/10 bg-[#283E4C]">
                       <AnimatePresence mode="wait">
-                        <motion.img 
-                          key={activeObstacleIndex}
-                          src={OBSTACLES_DATA[activeObstacleIndex].image}
-                          alt={OBSTACLES_DATA[activeObstacleIndex].title}
-                          initial={{ opacity: 0, scale: 1.05 }}
-                          animate={{ opacity: 1, scale: 1 }}
+                        <motion.div
+                          key={activeImage}
+                          initial={{ opacity: 0, scale: 0.97, y: 20 }}
+                          animate={{ opacity: 1, scale: 1, y: 0 }}
                           exit={{ opacity: 0 }}
                           transition={{ duration: 0.7, ease: "easeInOut" }}
-                          className="absolute inset-0 w-full h-full object-cover"
-                        />
+                          className="absolute inset-0 w-full h-full"
+                        >
+                          <img 
+                            src={activeImage}
+                            alt="Logistics Service"
+                            className="w-full h-full object-cover"
+                          />
+                        </motion.div>
                       </AnimatePresence>
                       <div className="absolute inset-0 bg-black/20 z-10" />
                    </div>
 
                    {/* Right Column: Scrollable Text Content */}
-                   <div className="w-1/2 py-20">
-                      {OBSTACLES_DATA.map((item, index) => (
+                   <div className="w-1/2 py-20 flex flex-col gap-32">
+                      {/* Header Section - Triggers Default Image */}
+                      <motion.div 
+                        onViewportEnter={() => setActiveImage(mexicoTruckImage)}
+                        viewport={{ amount: 0.5, margin: "0px 0px -50% 0px" }}
+                        className="min-h-[50vh] flex flex-col justify-center pl-10"
+                      >
+                         <motion.div
+                           initial="hidden"
+                           whileInView="visible"
+                           viewport={{ once: true }}
+                           variants={staggerContainer}
+                         >
+                           <motion.div variants={fadeInUp} className="flex flex-col gap-1 mb-6">
+                             <span className="text-xs md:text-sm font-bold tracking-widest uppercase text-accent">Transportation & Warehousing</span>
+                             <span className="text-xs md:text-sm font-bold tracking-widest uppercase text-accent">Complex Projects to Mexico</span>
+                             <span className="text-xs md:text-sm font-bold tracking-widest uppercase text-accent">Seamless Logistics between Canada & Mexico 🇨🇦🇲🇽</span>
+                           </motion.div>
+                           
+                           <motion.h2 variants={fadeInUp} className="text-3xl md:text-6xl font-heading font-black text-white mb-8 uppercase leading-tight">
+                             You need it done, <br/> we've done it. <br/>
+                             <span className="text-gray-400">From Obstacles <br/> to Outcomes.</span>
+                           </motion.h2>
+
+                           <motion.p variants={fadeInUp} className="text-lg text-gray-300 leading-relaxed mb-10 max-w-xl">
+                             We specialize in efficient cross-border transportation solutions tailored to your business needs. Whether it's full truckload, LTL, or specialized freight, our team ensures smooth delivery, reliable timelines, and hassle-free customs handling.
+                           </motion.p>
+
+                           <motion.div variants={fadeInUp}>
+                             <Link href="/contact">
+                               <Button className="bg-white text-black hover:bg-gray-200 rounded-full px-8 py-6 font-bold text-lg uppercase transition-transform hover:scale-105">
+                                  Get a Quote
+                               </Button>
+                             </Link>
+                           </motion.div>
+                         </motion.div>
+                      </motion.div>
+
+                      {/* Service Blocks */}
+                      {SERVICES_DATA.map((item) => (
                         <motion.div 
                           key={item.id}
                           initial={{ opacity: 0, y: 50 }}
                           whileInView={{ opacity: 1, y: 0 }}
-                          viewport={{ amount: 0.4, margin: "-10% 0px -25% 0px" }}
-                          onViewportEnter={() => setActiveObstacleIndex(index)}
-                          className="min-h-[80vh] flex flex-col justify-center pl-10"
+                          viewport={{ amount: 0.5, margin: "-10% 0px -40% 0px" }}
+                          onViewportEnter={() => setActiveImage(item.image)}
+                          className="min-h-[60vh] flex flex-col justify-center pl-10"
                         >
-                           <h3 className="text-5xl font-black text-white uppercase mb-6">{item.title}</h3>
+                           <h3 className="text-4xl font-black text-white uppercase mb-6">{item.title}</h3>
                            {item.subtitle && (
-                             <p className="text-xl text-accent font-bold mb-6 uppercase tracking-widest">{item.subtitle}</p>
+                             <p className="text-lg text-accent font-bold mb-6 uppercase tracking-widest">{item.subtitle}</p>
                            )}
                            <p className="text-lg text-gray-300 leading-relaxed mb-8 text-xl">
                               {item.description}
@@ -232,59 +253,69 @@ export default function Home() {
                                 ))}
                               </ul>
                            )}
-
-                           {item.hasButton && (
-                              <Link href="/contact">
-                                 <Button variant="outline" className="w-fit rounded-full border-white/20 text-white hover:bg-white hover:text-black font-bold uppercase text-lg px-8 py-6 h-auto">
-                                    Get a Quote
-                                 </Button>
-                              </Link>
-                           )}
                         </motion.div>
                       ))}
                    </div>
                 </div>
                 
-                {/* Carousel (Mobile) */}
-                <div className="md:hidden">
-                  <Carousel className="w-full max-w-sm mx-auto">
-                    <CarouselContent>
-                      {OBSTACLES_DATA.map((item) => (
-                        <CarouselItem key={item.id}>
-                          <div className="group relative rounded-2xl overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-colors duration-500 flex flex-col h-full min-h-[500px]">
-                              <div className="relative h-[250px] overflow-hidden">
-                                <img 
-                                  src={item.image} 
-                                  alt={item.title} 
-                                  className="absolute inset-0 w-full h-full object-cover" 
-                                />
-                                <div className="absolute inset-0 bg-black/20" />
-                              </div>
-                              <div className="p-8 flex-grow flex flex-col justify-center">
-                                <h3 className="text-2xl font-black text-white uppercase mb-4">{item.title}</h3>
-                                {item.subtitle && (
-                                  <p className="text-sm text-accent font-bold mb-4 uppercase tracking-widest">{item.subtitle}</p>
-                                )}
-                                <p className="text-gray-300 leading-relaxed mb-6 text-sm">
-                                  {item.description}
-                                </p>
-                                {item.hasButton && (
-                                  <Link href="/contact">
-                                    <Button variant="outline" className="w-fit rounded-full border-white/20 text-white hover:bg-white hover:text-black font-bold uppercase text-xs">
-                                        Get a Quote
-                                    </Button>
-                                  </Link>
-                                )}
-                              </div>
-                          </div>
-                        </CarouselItem>
-                      ))}
-                    </CarouselContent>
-                    <div className="flex justify-center gap-4 mt-4">
-                      <CarouselPrevious className="static translate-y-0 translate-x-0" />
-                      <CarouselNext className="static translate-y-0 translate-x-0" />
-                    </div>
-                  </Carousel>
+                {/* Mobile Layout (Stack) */}
+                <div className="md:hidden flex flex-col gap-12">
+                  {/* Header Section */}
+                  <div className="text-center px-4">
+                     <div className="flex flex-col gap-1 mb-6 items-center">
+                       <span className="text-xs font-bold tracking-widest uppercase text-accent">Transportation & Warehousing</span>
+                       <span className="text-xs font-bold tracking-widest uppercase text-accent">Complex Projects to Mexico</span>
+                       <span className="text-xs font-bold tracking-widest uppercase text-accent">Seamless Logistics between Canada & Mexico 🇨🇦🇲🇽</span>
+                     </div>
+                     <h2 className="text-3xl font-heading font-black text-white mb-6 uppercase leading-tight">
+                       You need it done, <br/> we've done it. <br/>
+                       <span className="text-gray-400">From Obstacles <br/> to Outcomes.</span>
+                     </h2>
+                     <p className="text-base text-gray-300 leading-relaxed mb-8">
+                       We specialize in efficient cross-border transportation solutions tailored to your business needs. Whether it's full truckload, LTL, or specialized freight, our team ensures smooth delivery, reliable timelines, and hassle-free customs handling.
+                     </p>
+                     <Link href="/contact">
+                       <Button className="bg-white text-black hover:bg-gray-200 rounded-full px-8 py-6 font-bold text-lg uppercase w-full">
+                          Get a Quote
+                       </Button>
+                     </Link>
+                  </div>
+
+                  {/* Services List */}
+                  <div className="space-y-16">
+                     {/* Default / Mexico */}
+                     <div className="space-y-6">
+                        <div className="rounded-2xl overflow-hidden h-[300px] shadow-lg border border-white/10">
+                           <img src={mexicoTruckImage} alt="Mexico Logistics" className="w-full h-full object-cover" />
+                        </div>
+                     </div>
+
+                     {SERVICES_DATA.map((item) => (
+                        <div key={item.id} className="space-y-6 px-4">
+                           <div className="rounded-2xl overflow-hidden h-[300px] shadow-lg border border-white/10 sticky top-24 z-10">
+                              <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
+                           </div>
+                           <div className="relative z-20 bg-background/80 backdrop-blur-sm p-4 rounded-xl border border-white/5">
+                              <h3 className="text-3xl font-black text-white uppercase mb-4">{item.title}</h3>
+                              {item.subtitle && (
+                                <p className="text-sm text-accent font-bold mb-4 uppercase tracking-widest">{item.subtitle}</p>
+                              )}
+                              <p className="text-gray-300 leading-relaxed mb-6">
+                                 {item.description}
+                              </p>
+                              {item.list && (
+                                <ul className="space-y-3">
+                                  {item.list.map((listItem, i) => (
+                                    <li key={i} className="flex items-center text-white/90 text-sm">
+                                      <CheckCircle2 className="w-5 h-5 mr-3 text-accent" /> {listItem}
+                                    </li>
+                                  ))}
+                                </ul>
+                              )}
+                           </div>
+                        </div>
+                     ))}
+                  </div>
                 </div>
                 
               </div>
