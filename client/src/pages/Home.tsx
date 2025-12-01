@@ -95,7 +95,7 @@ export default function Home() {
   const [activeImage, setActiveImage] = useState(mexicoTruckImage);
 
   return (
-    <div className="min-h-screen flex flex-col bg-background text-foreground font-sans selection:bg-accent selection:text-white overflow-x-hidden">
+    <div className="min-h-screen flex flex-col bg-background text-foreground font-sans selection:bg-accent selection:text-white">
       <Navbar />
       
       <main className="flex-grow pt-24 px-4 md:px-6 pb-10">
