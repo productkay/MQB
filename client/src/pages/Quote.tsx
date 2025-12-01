@@ -74,23 +74,37 @@ export default function Quote() {
   };
 
   const renderLoadTypeSelector = () => (
-    <div className="mb-8 bg-[#283E4C] text-white p-6 rounded-t-3xl -mt-6 -mx-6 md:-mt-8 md:-mx-8 shadow-md">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div>
-          <h2 className="text-2xl md:text-3xl font-bold mb-2 flex items-center gap-2">
-            Get {loadType === "ltl" ? "LTL (Less than Truckload)" : 
-                 loadType === "ftl" ? "FTL (Full Truckload)" :
-                 loadType === "flatbed" ? "Flatbed / Open Deck" :
-                 loadType === "container" ? "Container" : "Parcel"} Quotes
-          </h2>
-          <div className="flex flex-wrap gap-2 text-sm text-gray-300">
-            <span>( change to </span>
-            {["ltl", "ftl", "flatbed", "container", "parcel"].filter(t => t !== loadType).map((type, i, arr) => (
-              <span key={type} className="cursor-pointer hover:text-accent transition-colors" onClick={() => setLoadType(type as LoadType)}>
-                {type.toUpperCase()}{i < arr.length - 1 ? " | " : ""}
-              </span>
-            ))}
-            <span> )</span>
+    <div className="mb-8">
+      <div className="flex flex-wrap gap-1 mb-0 px-4 md:px-0">
+        {[
+          { id: "ltl", label: "LTL" },
+          { id: "ftl", label: "FTL" },
+          { id: "flatbed", label: "Flatbed" },
+          { id: "container", label: "Container" },
+          { id: "parcel", label: "Parcel" }
+        ].map((type) => (
+          <button
+            key={type.id}
+            onClick={() => setLoadType(type.id as LoadType)}
+            className={`px-6 py-3 text-sm md:text-base font-bold uppercase tracking-wider rounded-t-xl transition-all border-t border-x border-transparent ${
+              loadType === type.id
+                ? "bg-[#283E4C] text-white shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)] translate-y-[1px] z-10"
+                : "bg-gray-200 text-gray-500 hover:bg-gray-300 hover:text-[#283E4C] border-gray-300"
+            }`}
+          >
+            {type.label}
+          </button>
+        ))}
+      </div>
+      <div className="bg-[#283E4C] text-white p-6 rounded-b-3xl rounded-tr-3xl md:rounded-tr-3xl rounded-tl-3xl md:rounded-tl-none shadow-md relative z-0">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 className="text-2xl md:text-3xl font-bold flex items-center gap-2">
+              Get {loadType === "ltl" ? "LTL (Less than Truckload)" : 
+                   loadType === "ftl" ? "FTL (Full Truckload)" :
+                   loadType === "flatbed" ? "Flatbed / Open Deck" :
+                   loadType === "container" ? "Container" : "Parcel"} Quotes
+            </h2>
           </div>
         </div>
       </div>

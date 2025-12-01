@@ -144,24 +144,20 @@ export default function Home() {
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
                   >
-                    <h1 className="text-5xl md:text-[7rem] font-heading font-black leading-[0.9] tracking-tighter text-white mb-8 drop-shadow-lg uppercase">
-                      Experience <br/>
-                      <span className="text-accent">In Motion.</span>
+                    <h1 className="text-4xl md:text-[5rem] font-heading font-black leading-[1.1] tracking-tighter text-white mb-8 drop-shadow-lg uppercase max-w-6xl mx-auto">
+                      We simplify and solve complex logistical <span className="text-accent">challenges</span>
                     </h1>
                   </motion.div>
                 </div>
                 
-                <div className="overflow-hidden max-w-3xl mx-auto mb-12">
+                <div className="overflow-hidden max-w-4xl mx-auto mb-12">
                    <motion.div 
                     initial={{ y: 50, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
                    >
-                     <h2 className="text-2xl md:text-4xl text-white font-bold mb-6">
-                        We simplify and solve complex logistical challenges.
-                     </h2>
                     <p className="text-lg md:text-2xl text-white/90 font-medium leading-relaxed drop-shadow-md">
-                      Get the best of both worlds: the flexibility of a broker and the expertise of a carrier, for efficient, cost-effective, and creative logistics solutions – start to finish.
+                      MQB World Logistics optimizes project cargo through multimodal import/export solutions engineered to meet complex logistical demands
                     </p>
                    </motion.div>
                 </div>
