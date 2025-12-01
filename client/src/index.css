@@ -71,8 +71,8 @@
   --secondary: 217 19% 20%;
   --secondary-foreground: 210 40% 98%;
 
-  /* Keep Red Accent for CTAs */
-  --accent: 350 80% 55%;
+  /* Electric Blue Accent for CTAs */
+  --accent: 210 100% 50%;
   --accent-foreground: 210 40% 98%;
 
   --muted: 217 19% 20%;
@@ -100,7 +100,7 @@
   --primary-foreground: 222 47% 11.2%;
   --secondary: 217 19% 20%;
   --secondary-foreground: 210 40% 98%;
-  --accent: 350 80% 55%;
+  --accent: 210 100% 50%;
   --accent-foreground: 210 40% 98%;
   --muted: 217 19% 20%;
   --muted-foreground: 215 20% 65%;
