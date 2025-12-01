@@ -144,8 +144,8 @@ export default function Home() {
                   variants={fadeInUp}
                   className="mb-20 text-center max-w-4xl mx-auto px-8 md:px-0"
                 >
-                   <p className="text-sm font-bold tracking-widest uppercase text-accent mb-4">You need it done, we've done it.</p>
-                   <h2 className="text-4xl md:text-7xl font-heading font-black text-white mb-8 uppercase">
+                   <p className="text-xs md:text-sm font-bold tracking-widest uppercase text-accent mb-4">You need it done, we've done it.</p>
+                   <h2 className="text-3xl md:text-7xl font-heading font-black text-white mb-8 uppercase">
                      From Obstacles <br/> to Outcomes.
                    </h2>
                 </motion.div>
@@ -398,7 +398,7 @@ export default function Home() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.8 }}
-                  className="text-4xl font-heading font-bold text-white text-center mb-16 uppercase max-w-xs mx-auto md:max-w-none"
+                  className="text-3xl md:text-4xl font-heading font-bold text-white text-center mb-16 uppercase max-w-xs mx-auto md:max-w-none"
                 >
                   We excel in all domains
                 </motion.h2>
@@ -413,8 +413,8 @@ export default function Home() {
                   {/* SKY Card */}
                   <motion.div 
                     variants={{
-                      hidden: { opacity: 0, x: -50 },
-                      visible: { opacity: 1, x: 0, transition: { duration: 0.8 } }
+                      hidden: { opacity: 0, x: -30 },
+                      visible: { opacity: 1, x: 0, transition: { duration: 1, ease: "easeOut" } }
                     }}
                     className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-colors duration-500 h-[600px]"
                   >
@@ -440,8 +440,8 @@ export default function Home() {
                   {/* LAND Card */}
                   <motion.div 
                     variants={{
-                      hidden: { opacity: 0, y: 50 },
-                      visible: { opacity: 1, y: 0, transition: { duration: 0.8 } }
+                      hidden: { opacity: 0, y: 30 },
+                      visible: { opacity: 1, y: 0, transition: { duration: 1, ease: "easeOut", delay: 0.2 } }
                     }} 
                     className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-colors duration-500 h-[600px]"
                   >
@@ -467,8 +467,8 @@ export default function Home() {
                   {/* SEA Card */}
                   <motion.div 
                     variants={{
-                      hidden: { opacity: 0, x: 50 },
-                      visible: { opacity: 1, x: 0, transition: { duration: 0.8 } }
+                      hidden: { opacity: 0, x: 30 },
+                      visible: { opacity: 1, x: 0, transition: { duration: 1, ease: "easeOut", delay: 0.4 } }
                     }}
                     className="group relative rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-colors duration-500 h-[600px]"
                   >
@@ -504,8 +504,8 @@ export default function Home() {
                     variants={fadeInUp}
                     className="mb-16 text-center max-w-4xl mx-auto"
                   >
-                     <p className="text-sm font-bold tracking-widest uppercase text-accent mb-4">World Class Experience</p>
-                     <h2 className="text-5xl md:text-6xl font-heading font-black text-white mb-8 uppercase">
+                     <p className="text-xs md:text-sm font-bold tracking-widest uppercase text-accent mb-4">World Class Experience</p>
+                     <h2 className="text-3xl md:text-6xl font-heading font-black text-white mb-8 uppercase">
                         Industries Served
                      </h2>
                      <p className="text-xl text-gray-400 leading-relaxed mb-6">
@@ -567,7 +567,7 @@ export default function Home() {
                  transition={{ duration: 0.8 }}
                  className="max-w-4xl mx-auto relative z-10 px-8 md:px-0"
                >
-                  <h2 className="text-6xl md:text-9xl font-heading font-black text-white mb-10 leading-[0.9]">
+                  <h2 className="text-4xl md:text-9xl font-heading font-black text-white mb-10 leading-[0.9]">
                      READY TO <br/>
                      <span className="text-accent">START?</span>
                   </h2>
