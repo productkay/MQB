@@ -1,0 +1,144 @@
+1. Layout
+
+Desktop
+
+Two main columns inside a container:
+
+Left column (IMAGE PANEL)
+
+One tall image related to logistics (containers, trucks, ports, etc.).
+
+This image area will change based on which service block is active, but its position must stay fixed while the user scrolls inside this section.
+
+Right column (CONTENT PANEL)
+
+Eyebrow lines (small text, stacked):
+
+Transportation & Warehousing
+
+Complex Projects to Mexico
+
+Seamless Logistics between Canada & Mexico 🇨🇦🇲🇽
+
+Main headline (2 lines):
+
+You need it done, we've done it.
+
+From Obstacles to Outcomes.
+
+Short paragraph:
+
+We specialize in efficient cross-border transportation solutions tailored to your business needs. Whether it's full truckload, LTL, or specialized freight, our team ensures smooth delivery, reliable timelines, and hassle-free customs handling.
+
+Primary button: Get a Quote
+
+Then 4 stacked service blocks (these control the image changes):
+
+Containers
+
+Subtitle + paragraph:
+Need a Container in Canada? We've got you covered!
+Whether you're looking to rent or buy containers, we offer high-quality containers tailored to your needs, perfect for storage, shipping, or custom projects.
+Bullets:
+
+Fast delivery
+
+Competitive pricing
+
+Reliable service guaranteed
+
+Project Cargo
+Every client has unique needs; we customize our services to meet your specific logistics requirements. Specialized transport for oversized, heavy-lift, or complex shipments—planned with precision and delivered with confidence across global routes.
+
+General Cargo
+We handle your general cargo with efficiency and care. Whether it’s packaged goods, machinery, or consumer products. Our streamlined processes ensure timely delivery and secure handling across global routes.
+
+Transportation & Warehousing
+We leverage a robust network of partners worldwide to facilitate smooth and cost-effective transportation and warehousing solutions. Integrated solutions for secure storage and efficient cargo movement—delivering speed, reliability, and global reach from dock to destination.
+
+2. Sticky / pinned behavior (IMPORTANT)
+
+The left image column must be STICKY while this section is in view.
+
+Implement this like a classic sticky sidebar:
+
+The left column uses sticky behavior, similar to:
+position: sticky; top: 10%;
+
+This means:
+
+When the user scrolls through the content, the photo stays in the same vertical position on the screen.
+
+Only the right column content scrolls (the service blocks move up and down).
+
+The image should not scroll away until the user reaches the end of this whole section.
+
+Do NOT animate or move the left image vertically on scroll.
+
+No parallax, no translateY.
+
+Only its content (the image being shown) changes, not its position.
+
+3. Scroll-triggered image changes
+
+As the user scrolls through the right-hand service blocks:
+
+Default state (before any block is “active”):
+
+Show a hero image representing cross-border logistics between Canada and Mexico.
+
+When Containers block is centered / active on the right:
+
+Cross-fade the left panel image to containers / container yard.
+
+When Project Cargo is active:
+
+Cross-fade to an image of oversized or heavy-lift cargo / special transport.
+
+When General Cargo is active:
+
+Cross-fade to an image with pallets, packaged goods, machinery, etc..
+
+When Transportation & Warehousing is active:
+
+Cross-fade to an image showing a warehouse interior with racks, forklifts, and/or trucks.
+
+Each image change should:
+
+Use a smooth cross-fade (about 0.5–0.7 seconds).
+
+Optional: subtle scale from 0.97 → 1.0 to feel premium.
+
+Use soft easing (ease-out or ease-in-out).
+
+4. Heading animations
+
+When the section first comes into view:
+
+Animate in the eyebrow lines and the main headline:
+
+Slight upward motion + fade-in.
+
+Small stagger between lines for a polished feel.
+
+5. Responsiveness
+
+Tablet / Mobile:
+
+Stack layout vertically:
+
+Image block on top, then all text and service blocks below.
+
+The “sticky” behavior can be simplified:
+
+It’s OK if the image is not sticky on mobile, but still:
+
+As each service block scrolls into view, update the image above with the corresponding one using the same cross-fade effect.
+
+6. Visual style
+
+Aim for a premium, modern logistics look, similar in smoothness and polish to the Salient “Enchant Your Audience” section.
+
+Rounded corners and a soft shadow for the left image panel.
+
+Clean typography and enough white space so the section feels high-end and easy to scan.
