@@ -176,7 +176,7 @@ export default function Quote() {
                       type="date" 
                       value={pickupDate}
                       onChange={(e) => setPickupDate(e.target.value)}
-                      className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 bg-white text-slate-900" 
+                      className="w-full border border-slate-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 bg-white text-slate-900" 
                     />
                   </div>
 
@@ -195,8 +195,8 @@ export default function Quote() {
                            </button>
                         )}
                         
-                        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                          <div className="space-y-1">
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                          <div className="lg:col-span-3 space-y-1">
                             <label className="text-xs font-semibold tracking-wide text-slate-500 flex items-center justify-between">
                               <span>* DESCRIPTION OF GOODS</span>
                               <TooltipProvider>
@@ -217,11 +217,11 @@ export default function Quote() {
                                 newItems[index].description = e.target.value;
                                 setLtlItems(newItems);
                               }}
-                              className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" 
+                              className="w-full border border-slate-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" 
                             />
                           </div>
 
-                          <div className="space-y-1">
+                          <div className="lg:col-span-2 space-y-1">
                             <label className="text-xs font-semibold tracking-wide text-slate-500">
                               * NUMBER OF ITEMS
                             </label>
@@ -236,7 +236,7 @@ export default function Quote() {
                                     newItems[index].quantity = e.target.value;
                                     setLtlItems(newItems);
                                   }}
-                                  className="flex-1 border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" 
+                                  className="flex-1 border border-slate-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" 
                                 />
                                 <select 
                                   value={item.unit}
@@ -245,7 +245,7 @@ export default function Quote() {
                                     newItems[index].unit = e.target.value;
                                     setLtlItems(newItems);
                                   }}
-                                  className="w-24 border border-slate-300 rounded-md px-2 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900"
+                                  className="w-24 border border-slate-300 rounded px-2 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900"
                                 >
                                     <option value="Pallets">Pallets</option>
                                     <option value="Bundles">Bundles</option>
@@ -254,39 +254,36 @@ export default function Quote() {
                             </div>
                           </div>
 
-                          <div className="space-y-1">
+                          <div className="lg:col-span-3 space-y-1">
                             <label className="text-xs font-semibold tracking-wide text-slate-500">
                               * DIMENSIONS
                             </label>
                             <div className="flex gap-2">
-                              <input type="number" placeholder="L" value={item.length} onChange={(e) => { const newItems = [...ltlItems]; newItems[index].length = e.target.value; setLtlItems(newItems); }} className="w-1/3 border border-slate-300 rounded-md px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
-                              <input type="number" placeholder="W" value={item.width} onChange={(e) => { const newItems = [...ltlItems]; newItems[index].width = e.target.value; setLtlItems(newItems); }} className="w-1/3 border border-slate-300 rounded-md px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
-                              <input type="number" placeholder="H" value={item.height} onChange={(e) => { const newItems = [...ltlItems]; newItems[index].height = e.target.value; setLtlItems(newItems); }} className="w-1/3 border border-slate-300 rounded-md px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
+                              <input type="number" placeholder="L" value={item.length} onChange={(e) => { const newItems = [...ltlItems]; newItems[index].length = e.target.value; setLtlItems(newItems); }} className="w-full border border-slate-300 rounded px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
+                              <input type="number" placeholder="W" value={item.width} onChange={(e) => { const newItems = [...ltlItems]; newItems[index].width = e.target.value; setLtlItems(newItems); }} className="w-full border border-slate-300 rounded px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
+                              <input type="number" placeholder="H" value={item.height} onChange={(e) => { const newItems = [...ltlItems]; newItems[index].height = e.target.value; setLtlItems(newItems); }} className="w-full border border-slate-300 rounded px-2 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
                               <span className="self-center text-xs font-semibold text-slate-500 ml-1">IN</span>
                             </div>
                           </div>
 
-                          <div className="space-y-1">
+                          <div className="lg:col-span-2 space-y-1">
                             <label className="text-xs font-semibold tracking-wide text-slate-500">
                               * WEIGHT PER ITEM
                             </label>
                             <div className="flex">
-                              <input type="number" placeholder="0" value={item.weight} onChange={(e) => { const newItems = [...ltlItems]; newItems[index].weight = e.target.value; setLtlItems(newItems); }} className="flex-1 border border-r-0 border-slate-300 rounded-l-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
-                              <span className="inline-flex items-center px-3 border border-l-0 border-slate-300 rounded-r-md text-xs font-semibold text-slate-500 bg-slate-50">LB</span>
+                              <input type="number" placeholder="0" value={item.weight} onChange={(e) => { const newItems = [...ltlItems]; newItems[index].weight = e.target.value; setLtlItems(newItems); }} className="flex-1 border border-r-0 border-slate-300 rounded-l rounded-r-none px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900" />
+                              <span className="inline-flex items-center px-3 border border-l-0 border-slate-300 rounded-r rounded-l-none text-xs font-semibold text-slate-500 bg-slate-50">LB</span>
                             </div>
                           </div>
-                        </div>
 
-                        {/* Class + flags */}
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                          <div className="space-y-1">
+                          <div className="lg:col-span-2 space-y-1">
                             <label className="text-xs font-semibold tracking-wide text-slate-500">
                               CLASS (USA)
                             </label>
                             <select 
                               value={item.class}
                               onChange={(e) => { const newItems = [...ltlItems]; newItems[index].class = e.target.value; setLtlItems(newItems); }}
-                              className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900"
+                              className="w-full border border-slate-300 rounded px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900"
                             >
                               <option value="None">None</option>
                               <option value="50">50</option>
@@ -296,7 +293,10 @@ export default function Quote() {
                               <option value="70">70</option>
                             </select>
                           </div>
-                          <div className="flex items-center gap-4 md:col-span-2 pt-6 md:pt-0">
+                        </div>
+
+                        {/* Flags */}
+                        <div className="flex items-center justify-end gap-6 pt-2">
                             <label className="inline-flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
                               <input 
                                 type="checkbox" 
@@ -315,7 +315,6 @@ export default function Quote() {
                               />
                               <span>Non-Stackable?</span>
                             </label>
-                          </div>
                         </div>
                     </div>
                   ))}
@@ -342,12 +341,12 @@ export default function Quote() {
                   </div>
 
                   {/* Footer */}
-                  <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pt-4 border-t border-slate-200">
-                    <div className="text-sm font-medium text-slate-700">
+                  <div className="flex flex-col md:flex-row items-center justify-end gap-4 pt-4 border-t border-slate-200">
+                    <div className="text-sm font-medium text-slate-400 uppercase tracking-wider flex items-baseline gap-2">
                       TOTAL QUOTE WEIGHT
-                      <span className="text-sky-600 font-semibold ml-1">{calculateTotalWeight()} LB</span>
+                      <span className="text-4xl font-light text-sky-500 ml-2">{calculateTotalWeight()} LB</span>
                     </div>
-                    <button className="inline-flex items-center justify-center px-6 py-3 rounded-md bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold shadow-sm transition-colors w-full md:w-auto">
+                    <button className="inline-flex items-center justify-center px-8 py-4 rounded bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold shadow-sm transition-colors w-full md:w-auto uppercase tracking-wide">
                       GET QUOTES
                     </button>
                   </div>
@@ -376,7 +375,7 @@ export default function Quote() {
                       type="date" 
                       value={pickupDate}
                       onChange={(e) => setPickupDate(e.target.value)}
-                      className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 bg-white text-slate-900" 
+                      className="w-full border border-slate-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 bg-white text-slate-900" 
                     />
                   </div>
 
@@ -433,7 +432,7 @@ export default function Quote() {
                       type="date" 
                       value={pickupDate}
                       onChange={(e) => setPickupDate(e.target.value)}
-                      className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 bg-white text-slate-900" 
+                      className="w-full border border-slate-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 bg-white text-slate-900" 
                     />
                   </div>
 
@@ -487,12 +486,12 @@ export default function Quote() {
                     <textarea rows={4} placeholder="Please enter additional information about dimensions, packaging, special services…" value={flatbedData.instructions} onChange={(e) => setFlatbedData({...flatbedData, instructions: e.target.value})} className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm resize-y focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900"></textarea>
                   </div>
 
-                  <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pt-4 border-t border-slate-200">
-                    <div className="text-sm font-medium text-slate-700">
+                  <div className="flex flex-col md:flex-row items-center justify-end gap-4 pt-4 border-t border-slate-200">
+                    <div className="text-sm font-medium text-slate-400 uppercase tracking-wider flex items-baseline gap-2">
                       TOTAL QUOTE WEIGHT
-                      <span className="text-sky-600 font-semibold ml-1">{calculateTotalWeight()} LB</span>
+                      <span className="text-4xl font-light text-sky-500 ml-2">{calculateTotalWeight()} LB</span>
                     </div>
-                    <button className="inline-flex items-center justify-center px-6 py-3 rounded-md bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold shadow-sm transition-colors w-full md:w-auto">
+                    <button className="inline-flex items-center justify-center px-8 py-4 rounded bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold shadow-sm transition-colors w-full md:w-auto uppercase tracking-wide">
                       GET QUOTES
                     </button>
                   </div>
@@ -521,7 +520,7 @@ export default function Quote() {
                       type="date" 
                       value={pickupDate}
                       onChange={(e) => setPickupDate(e.target.value)}
-                      className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 bg-white text-slate-900" 
+                      className="w-full border border-slate-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 bg-white text-slate-900" 
                     />
                   </div>
 
@@ -582,12 +581,12 @@ export default function Quote() {
                     <textarea rows={4} placeholder="Additional shipment details and special instructions…" value={containerData.instructions} onChange={(e) => setContainerData({...containerData, instructions: e.target.value})} className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm resize-y focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900"></textarea>
                   </div>
 
-                  <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pt-4 border-t border-slate-200">
-                    <div className="text-sm font-medium text-slate-700">
+                  <div className="flex flex-col md:flex-row items-center justify-end gap-4 pt-4 border-t border-slate-200">
+                    <div className="text-sm font-medium text-slate-400 uppercase tracking-wider flex items-baseline gap-2">
                       TOTAL QUOTE WEIGHT
-                      <span className="text-sky-600 font-semibold ml-1">{calculateTotalWeight()} LB</span>
+                      <span className="text-4xl font-light text-sky-500 ml-2">{calculateTotalWeight()} LB</span>
                     </div>
-                    <button className="inline-flex items-center justify-center px-6 py-3 rounded-md bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold shadow-sm transition-colors w-full md:w-auto">
+                    <button className="inline-flex items-center justify-center px-8 py-4 rounded bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold shadow-sm transition-colors w-full md:w-auto uppercase tracking-wide">
                       GET QUOTES
                     </button>
                   </div>
@@ -616,7 +615,7 @@ export default function Quote() {
                       type="date" 
                       value={pickupDate}
                       onChange={(e) => setPickupDate(e.target.value)}
-                      className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 bg-white text-slate-900" 
+                      className="w-full border border-slate-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 bg-white text-slate-900" 
                     />
                   </div>
 
@@ -666,12 +665,12 @@ export default function Quote() {
                     <textarea rows={4} placeholder="Additional shipment details and special instructions…" className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm resize-y focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900"></textarea>
                   </div>
 
-                  <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pt-4 border-t border-slate-200">
-                    <div className="text-sm font-medium text-slate-700">
+                  <div className="flex flex-col md:flex-row items-center justify-end gap-4 pt-4 border-t border-slate-200">
+                    <div className="text-sm font-medium text-slate-400 uppercase tracking-wider flex items-baseline gap-2">
                       TOTAL QUOTE WEIGHT
-                      <span className="text-sky-600 font-semibold ml-1">{calculateTotalWeight()} LB</span>
+                      <span className="text-4xl font-light text-sky-500 ml-2">{calculateTotalWeight()} LB</span>
                     </div>
-                    <button className="inline-flex items-center justify-center px-6 py-3 rounded-md bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold shadow-sm transition-colors w-full md:w-auto">
+                    <button className="inline-flex items-center justify-center px-8 py-4 rounded bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-bold shadow-sm transition-colors w-full md:w-auto uppercase tracking-wide">
                       GET QUOTES
                     </button>
                   </div>
