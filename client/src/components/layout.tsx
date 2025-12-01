@@ -103,7 +103,7 @@ export function Navbar() {
 
 export function Footer() {
   return (
-    <footer className="bg-black text-white border-t border-white/10">
+    <footer className="bg-[#283E4C] text-white border-t border-white/10">
       <div className="container mx-auto px-4 py-20">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
           

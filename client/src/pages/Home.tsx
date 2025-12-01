@@ -83,7 +83,7 @@ export default function Home() {
         <section className="py-32 bg-background relative">
           <div className="container px-4 mx-auto">
             {/* Section Header */}
-            <div className="mb-20">
+            <div className="mb-20 animate-in slide-in-from-bottom-12 fade-in duration-1000 view-animate">
                <div className="flex items-center gap-4 mb-4">
                   <div className="h-12 w-1 bg-accent"></div>
                   <p className="text-sm font-bold tracking-widest uppercase text-gray-400">You need it done, we've done it.</p>
@@ -97,7 +97,7 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                
                {/* 1. Complex Projects to Mexico - Full Width */}
-               <div className="md:col-span-2 group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all">
+               <div className="md:col-span-2 group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-200 view-animate">
                   <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[500px]">
                      <div className="relative h-full min-h-[300px]">
                         <img src={mexicoTruckImage} alt="Mexico Logistics" className="absolute inset-0 w-full h-full object-cover" />
@@ -119,7 +119,7 @@ export default function Home() {
                </div>
 
                {/* 2. Containers */}
-               <div className="group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full">
+               <div className="group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-300 view-animate">
                   <div className="relative h-[300px]">
                      <img src={containerStackImage} alt="Containers" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
@@ -140,7 +140,7 @@ export default function Home() {
                </div>
 
                {/* 3. Project Cargo */}
-               <div className="group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full">
+               <div className="group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-400 view-animate">
                   <div className="relative h-[300px]">
                      <img src={projectCargoImage} alt="Project Cargo" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
@@ -153,7 +153,7 @@ export default function Home() {
                </div>
 
                {/* 4. General Cargo */}
-               <div className="group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full">
+               <div className="group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-500 view-animate">
                   <div className="relative h-[300px]">
                      <img src={generalCargoImage} alt="General Cargo" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
@@ -166,7 +166,7 @@ export default function Home() {
                </div>
 
                {/* 5. Transportation & Warehousing */}
-               <div className="group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full">
+               <div className="group relative rounded-[2.5rem] overflow-hidden bg-[#283E4C] border border-white/5 hover:border-accent/30 transition-all flex flex-col h-full animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-600 view-animate">
                   <div className="relative h-[300px]">
                      <img src={warehousingImage} alt="Warehousing" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                   </div>
@@ -185,11 +185,11 @@ export default function Home() {
         {/* SKY, LAND, SEA Section */}
         <section className="pb-32 bg-background relative">
           <div className="container px-4 mx-auto">
-            <h2 className="text-4xl font-heading font-bold text-white text-center mb-16 uppercase">We excel in all domains</h2>
+            <h2 className="text-4xl font-heading font-bold text-white text-center mb-16 uppercase animate-in slide-in-from-bottom-8 fade-in duration-1000 view-animate">We excel in all domains</h2>
             
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 auto-rows-fr">
               {/* SKY Card */}
-              <div className="group relative rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-all duration-500 h-[600px]">
+              <div className="group relative rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-all duration-500 h-[600px] animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-200 view-animate">
                  <div className="absolute inset-0">
                     <img src={planeImage} alt="Sky Logistics" className="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-[1.5s]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
@@ -204,7 +204,7 @@ export default function Home() {
               </div>
 
               {/* LAND Card */}
-              <div className="group relative rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-all duration-500 h-[600px]">
+              <div className="group relative rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-all duration-500 h-[600px] animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-400 view-animate">
                  <div className="absolute inset-0">
                     <img src={truckImage} alt="Land Logistics" className="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-[1.5s]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
@@ -219,7 +219,7 @@ export default function Home() {
               </div>
 
               {/* SEA Card */}
-              <div className="group relative rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-all duration-500 h-[600px]">
+              <div className="group relative rounded-[2.5rem] overflow-hidden bg-card border border-white/5 hover:border-accent/30 transition-all duration-500 h-[600px] animate-in slide-in-from-bottom-12 fade-in duration-1000 delay-600 view-animate">
                  <div className="absolute inset-0">
                     <img src={shipImage} alt="Sea Logistics" className="w-full h-full object-cover opacity-60 group-hover:scale-110 transition-transform duration-[1.5s]" />
                     <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
@@ -239,7 +239,7 @@ export default function Home() {
         {/* Industries Served Section - New Grid Style with Different Font */}
         <section className="py-32 bg-background">
            <div className="container px-4 mx-auto">
-              <div className="mb-16 text-center max-w-4xl mx-auto">
+              <div className="mb-16 text-center max-w-4xl mx-auto animate-in slide-in-from-bottom-8 fade-in duration-1000 view-animate">
                  <p className="text-sm font-bold tracking-widest uppercase text-accent mb-4">World Class Experience</p>
                  <h2 className="text-5xl md:text-6xl font-heading font-black text-white mb-8 uppercase">
                     Industries Served
@@ -261,7 +261,7 @@ export default function Home() {
                     { name: "MANUFACTURING", image: manufacturingImage },
                     { name: "MINING", image: miningImage }
                  ].map((industry, i) => (
-                    <div key={i} className="relative h-[300px] group overflow-hidden border border-white/5 rounded-[2rem]">
+                    <div key={i} className="relative h-[300px] group overflow-hidden border border-white/5 rounded-[2rem] animate-in slide-in-from-bottom-12 fade-in duration-1000 view-animate" style={{ animationDelay: `${i * 100}ms` }}>
                        <img 
                          src={industry.image} 
                          alt={industry.name} 
