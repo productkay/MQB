@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, Phone } from "lucide-react";
 import { useState, useEffect } from "react";
-import logoImage from "@assets/2e319828-0c84-424c-b5a0-f58f6f2f9f3d-removebg-preview_1764616477753.png";
+import logoImage from "@assets/WhatsApp Image 2025-12-01 at 14.52.57_1764618805356.jpeg";
 
 export function Navbar() {
   const [location] = useLocation();
@@ -39,12 +39,9 @@ export function Navbar() {
           <a className="flex items-center gap-3 group">
             <img 
               src={logoImage} 
-              alt="MQB World Logistics" 
-              className="h-10 md:h-12 w-auto object-contain brightness-0 invert" 
+              alt="MQB WORLD" 
+              className="h-8 md:h-12 w-auto object-contain" 
             />
-            <span className="font-heading font-black text-xl md:text-2xl tracking-tighter uppercase flex flex-col leading-none md:block md:leading-normal">
-               <span className="text-[#27ACE2]">MQB World</span> <span className="text-white">Logistics</span>
-            </span>
           </a>
         </Link>
 
@@ -117,12 +114,9 @@ export function Footer() {
                 <div className="flex items-center gap-3">
                   <img 
                     src={logoImage} 
-                    alt="MQB World Logistics" 
-                    className="h-10 w-auto object-contain brightness-0 invert" 
+                    alt="MQB WORLD" 
+                    className="h-10 w-auto object-contain opacity-90" 
                   />
-                  <span className="font-heading font-black text-xl tracking-tighter uppercase">
-                    <span className="text-[#27ACE2]">MQB World</span> <span className="text-white">Logistics</span>
-                  </span>
                 </div>
               </a>
             </Link>

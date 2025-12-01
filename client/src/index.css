@@ -52,15 +52,15 @@
 
 /* DARK MODE DEFAULT - Agency Style */
 :root {
-  /* Dark Blue-Grey Background #283E4C */
-  --background: 203 31% 23%; 
+  /* Darker Blue-Grey Background (Darker than #283E4C) */
+  --background: 203 31% 15%; 
   --foreground: 210 40% 98%;
 
   /* Darker Card Background */
-  --card: 203 31% 20%;
+  --card: 203 31% 12%;
   --card-foreground: 210 40% 98%;
 
-  --popover: 203 31% 20%;
+  --popover: 203 31% 12%;
   --popover-foreground: 210 40% 98%;
 
   /* Deep Blue Accent/Primary */
