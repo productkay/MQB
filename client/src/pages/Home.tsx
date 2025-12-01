@@ -2,11 +2,21 @@ import { Navbar, Footer } from "@/components/layout";
 import { Button } from "@/components/ui/button";
 import { CheckCircle2 } from "lucide-react";
 import { Link } from "wouter";
-import { motion } from "framer-motion";
+import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion";
+import { useRef, useState, useEffect } from "react";
+import { 
+  Carousel, 
+  CarouselContent, 
+  CarouselItem, 
+  CarouselNext, 
+  CarouselPrevious 
+} from "@/components/ui/carousel";
+import { HeroSearch } from "@/components/HeroSearch";
 
 import shipImage from "@assets/generated_images/cargo_ship_at_sea.png";
 import truckImage from "@assets/generated_images/autonomous_truck_on_highway.png";
 import planeImage from "@assets/generated_images/air_cargo_plane_in_flight.png";
+import heroVideo from "@assets/generated_videos/aerial_container_port_timelapse.mp4";
 
 // New Images for the Obstacles Section
 import mexicoTruckImage from "@assets/image-1366x1366_1764617830171.jpg";
@@ -73,92 +83,243 @@ const SERVICES_DATA = [
 ];
 
 export default function Home() {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"]
+  });
+
+  const y = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
+  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+
+  const [activeImage, setActiveImage] = useState(mexicoTruckImage);
+
   return (
     <div className="min-h-screen flex flex-col bg-background text-foreground font-sans selection:bg-accent selection:text-white overflow-x-hidden">
       <Navbar />
       
-      <main className="flex-grow pt-10 px-0 pb-10">
-        {/* Services Sticky Section */}
-        <section className="relative w-full bg-background text-foreground pt-12 pb-32">
-          <div className="container mx-auto px-4 md:px-6">
-            <div className="flex flex-col md:flex-row gap-8 md:gap-20">
-              {/* Left Column - Sticky Image */}
-              <div className="w-full md:w-[40%] relative hidden md:block">
-                <div className="sticky top-[15vh] h-[75vh] rounded-3xl overflow-hidden border border-white/10 shadow-2xl services-sticky-image">
-                    <img 
-                      src={mexicoTruckImage} 
-                      alt="Logistics Truck and Port" 
-                      className="w-full h-full object-cover" 
-                    />
-                    <div className="absolute inset-0 bg-black/20" />
-                </div>
-              </div>
-
-              {/* Right Column - Scrollable Content */}
-              <div className="w-full md:w-[60%] flex flex-col services-right">
-                {/* Mobile Image (visible only on mobile) */}
-                <div className="md:hidden h-[50vh] rounded-2xl overflow-hidden mb-12 border border-white/10 relative">
-                    <img 
-                      src={mexicoTruckImage} 
-                      alt="Logistics Truck and Port" 
-                      className="w-full h-full object-cover" 
-                    />
-                    <div className="absolute inset-0 bg-black/20" />
-                </div>
-
-                {/* Header Content */}
-                <div className="min-h-[80vh] flex flex-col justify-center mb-24 pt-10 md:pt-0">
-                    <div className="flex flex-col gap-3 mb-8">
-                      <span className="text-xs md:text-sm font-bold tracking-widest uppercase text-accent">Transportation & Warehousing</span>
-                      <span className="text-xs md:text-sm font-bold tracking-widest uppercase text-accent">Complex Projects to Mexico</span>
-                      <span className="text-xs md:text-sm font-bold tracking-widest uppercase text-accent">Seamless Logistics between Canada & Mexico 🇨🇦🇲🇽</span>
-                    </div>
-                    
-                    <h1 className="text-4xl md:text-7xl font-heading font-black text-white mb-8 uppercase leading-[0.95] tracking-tight">
-                      You need it done, <br/> we've done it. <br/>
-                      <span className="text-gray-500">From Obstacles <br/> to Outcomes.</span>
+      <main className="flex-grow pt-24 px-4 md:px-6 pb-10">
+        {/* Hero Section */}
+        <motion.section 
+          ref={ref}
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }} // Custom ease similar to Salient
+          className="relative w-full h-[85vh] min-h-[600px] rounded-2xl md:rounded-3xl overflow-hidden shadow-2xl shadow-accent/5 border border-white/10 mx-auto max-w-[1800px] group mb-6 z-0"
+        >
+              {/* Background Video with Parallax */}
+              <motion.div 
+                initial={{ scale: 1.1 }} 
+                animate={{ scale: 1 }} 
+                transition={{ duration: 2.0, ease: "easeOut" }}
+                style={{ y, opacity }} 
+                className="absolute inset-0 z-0"
+              >
+                <video 
+                  autoPlay 
+                  muted 
+                  loop 
+                  playsInline
+                  className="w-full h-full object-cover"
+                >
+                  <source src={heroVideo} type="video/mp4" />
+                </video>
+                <div className="absolute inset-0 bg-black/30" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
+              </motion.div>
+              
+              {/* Content */}
+              <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
+                <div className="overflow-hidden pt-20 md:pt-0">
+                  <motion.div 
+                    initial={{ y: 100, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+                  >
+                    <h1 className="text-4xl md:text-[5rem] font-heading font-black leading-[1.1] tracking-tighter text-white mb-8 drop-shadow-lg uppercase max-w-6xl mx-auto">
+                      We simplify and solve complex logistical <span className="text-accent">challenges</span>
                     </h1>
-
-                    <p className="text-lg md:text-xl text-gray-300 leading-relaxed mb-10 max-w-xl">
-                      We specialize in efficient cross-border transportation solutions tailored to your business needs. Whether it's full truckload, LTL, or specialized freight, our team ensures smooth delivery, reliable timelines, and hassle-free customs handling.
+                  </motion.div>
+                </div>
+                
+                <div className="overflow-hidden max-w-4xl mx-auto mb-12">
+                   <motion.div 
+                    initial={{ y: 50, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.4 }}
+                   >
+                    <p className="text-lg md:text-2xl text-white/90 font-medium leading-relaxed drop-shadow-md">
+                      MQB World Logistics optimizes project cargo through multimodal import/export solutions engineered to meet complex logistical demands
                     </p>
-
-                    <div>
-                      <Link href="/contact">
-                        <Button className="bg-white text-black hover:bg-gray-200 rounded-full px-10 py-7 font-bold text-lg uppercase transition-transform hover:scale-105 shadow-[0_0_20px_rgba(255,255,255,0.3)]">
-                            Get a Quote
-                        </Button>
-                      </Link>
-                    </div>
+                   </motion.div>
                 </div>
 
-                {/* Service Blocks */}
-                <div className="flex flex-col gap-40">
-                    {SERVICES_DATA.map((item) => (
-                        <div key={item.id} className="min-h-[50vh] flex flex-col justify-center">
-                            <h3 className="text-3xl md:text-5xl font-black text-white uppercase mb-6">{item.title}</h3>
-                            {item.subtitle && (
-                                <p className="text-lg text-accent font-bold mb-6 uppercase tracking-widest">{item.subtitle}</p>
-                            )}
-                            <p className="text-lg text-gray-300 leading-relaxed mb-8 text-xl max-w-2xl">
-                                {item.description}
-                            </p>
-                            {item.list && (
-                                <ul className="space-y-4">
-                                {item.list.map((listItem, i) => (
-                                    <li key={i} className="flex items-center text-white/90 text-lg">
-                                    <CheckCircle2 className="w-6 h-6 mr-4 text-accent shrink-0" /> {listItem}
-                                    </li>
-                                ))}
-                                </ul>
-                            )}
-                        </div>
-                    ))}
+                <div className="w-full px-4 md:px-0 mb-16 md:mb-0">
+                  <HeroSearch />
                 </div>
               </div>
-            </div>
-          </div>
-        </section>
+            </motion.section>
+
+            {/* Obstacles to Outcomes - Sticky Scroll Layout */}
+            <section className="py-32 bg-background relative">
+              <div className="container px-4 mx-auto">
+                
+                {/* Desktop Sticky Scroll Layout */}
+                <div className="hidden md:flex gap-20 relative">
+                   {/* Left Column: Sticky Image */}
+                   <div className="w-1/2 h-screen sticky top-24 flex items-center justify-center rounded-3xl overflow-hidden shadow-2xl border border-white/10 bg-[#283E4C]">
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={activeImage}
+                          initial={{ opacity: 0, scale: 0.97, y: 20 }}
+                          animate={{ opacity: 1, scale: 1, y: 0 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: 0.7, ease: "easeInOut" }}
+                          className="absolute inset-0 w-full h-full"
+                        >
+                          <img 
+                            src={activeImage}
+                            alt="Logistics Service"
+                            className="w-full h-full object-cover"
+                          />
+                        </motion.div>
+                      </AnimatePresence>
+                      <div className="absolute inset-0 bg-black/20 z-10" />
+                   </div>
+
+                   {/* Right Column: Scrollable Text Content */}
+                   <div className="w-1/2 py-20 flex flex-col gap-32">
+                      {/* Header Section - Triggers Default Image */}
+                      <motion.div 
+                        onViewportEnter={() => setActiveImage(mexicoTruckImage)}
+                        viewport={{ amount: 0.5, margin: "0px 0px -50% 0px" }}
+                        className="min-h-[50vh] flex flex-col justify-center pl-10"
+                      >
+                         <motion.div
+                           initial="hidden"
+                           whileInView="visible"
+                           viewport={{ once: true }}
+                           variants={staggerContainer}
+                         >
+                           <motion.div variants={fadeInUp} className="flex flex-col gap-1 mb-6">
+                             <span className="text-xs md:text-sm font-bold tracking-widest uppercase text-accent">Transportation & Warehousing</span>
+                             <span className="text-xs md:text-sm font-bold tracking-widest uppercase text-accent">Complex Projects to Mexico</span>
+                             <span className="text-xs md:text-sm font-bold tracking-widest uppercase text-accent">Seamless Logistics between Canada & Mexico 🇨🇦🇲🇽</span>
+                           </motion.div>
+                           
+                           <motion.h2 variants={fadeInUp} className="text-3xl md:text-6xl font-heading font-black text-white mb-8 uppercase leading-tight">
+                             You need it done, <br/> we've done it. <br/>
+                             <span className="text-gray-400">From Obstacles <br/> to Outcomes.</span>
+                           </motion.h2>
+
+                           <motion.p variants={fadeInUp} className="text-lg text-gray-300 leading-relaxed mb-10 max-w-xl">
+                             We specialize in efficient cross-border transportation solutions tailored to your business needs. Whether it's full truckload, LTL, or specialized freight, our team ensures smooth delivery, reliable timelines, and hassle-free customs handling.
+                           </motion.p>
+
+                           <motion.div variants={fadeInUp}>
+                             <Link href="/contact">
+                               <Button className="bg-white text-black hover:bg-gray-200 rounded-full px-8 py-6 font-bold text-lg uppercase transition-transform hover:scale-105">
+                                  Get a Quote
+                               </Button>
+                             </Link>
+                           </motion.div>
+                         </motion.div>
+                      </motion.div>
+
+                      {/* Service Blocks */}
+                      {SERVICES_DATA.map((item) => (
+                        <motion.div 
+                          key={item.id}
+                          initial={{ opacity: 0, y: 50 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ amount: 0.5, margin: "-10% 0px -40% 0px" }}
+                          onViewportEnter={() => setActiveImage(item.image)}
+                          className="min-h-[60vh] flex flex-col justify-center pl-10"
+                        >
+                           <h3 className="text-4xl font-black text-white uppercase mb-6">{item.title}</h3>
+                           {item.subtitle && (
+                             <p className="text-lg text-accent font-bold mb-6 uppercase tracking-widest">{item.subtitle}</p>
+                           )}
+                           <p className="text-lg text-gray-300 leading-relaxed mb-8 text-xl">
+                              {item.description}
+                           </p>
+                           
+                           {item.list && (
+                              <ul className="space-y-4 mb-8">
+                                {item.list.map((listItem, i) => (
+                                  <li key={i} className="flex items-center text-white/90 text-lg">
+                                    <CheckCircle2 className="w-6 h-6 mr-3 text-accent" /> {listItem}
+                                  </li>
+                                ))}
+                              </ul>
+                           )}
+                        </motion.div>
+                      ))}
+                   </div>
+                </div>
+                
+                {/* Mobile Layout (Stack) */}
+                <div className="md:hidden flex flex-col gap-12">
+                  {/* Header Section */}
+                  <div className="text-center px-4">
+                     <div className="flex flex-col gap-1 mb-6 items-center">
+                       <span className="text-xs font-bold tracking-widest uppercase text-accent">Transportation & Warehousing</span>
+                       <span className="text-xs font-bold tracking-widest uppercase text-accent">Complex Projects to Mexico</span>
+                       <span className="text-xs font-bold tracking-widest uppercase text-accent">Seamless Logistics between Canada & Mexico 🇨🇦🇲🇽</span>
+                     </div>
+                     <h2 className="text-3xl font-heading font-black text-white mb-6 uppercase leading-tight">
+                       You need it done, <br/> we've done it. <br/>
+                       <span className="text-gray-400">From Obstacles <br/> to Outcomes.</span>
+                     </h2>
+                     <p className="text-base text-gray-300 leading-relaxed mb-8">
+                       We specialize in efficient cross-border transportation solutions tailored to your business needs. Whether it's full truckload, LTL, or specialized freight, our team ensures smooth delivery, reliable timelines, and hassle-free customs handling.
+                     </p>
+                     <Link href="/contact">
+                       <Button className="bg-white text-black hover:bg-gray-200 rounded-full px-8 py-6 font-bold text-lg uppercase w-full">
+                          Get a Quote
+                       </Button>
+                     </Link>
+                  </div>
+
+                  {/* Services List */}
+                  <div className="space-y-16">
+                     {/* Default / Mexico */}
+                     <div className="space-y-6">
+                        <div className="rounded-2xl overflow-hidden h-[300px] shadow-lg border border-white/10">
+                           <img src={mexicoTruckImage} alt="Mexico Logistics" className="w-full h-full object-cover" />
+                        </div>
+                     </div>
+
+                     {SERVICES_DATA.map((item) => (
+                        <div key={item.id} className="space-y-6 px-4">
+                           <div className="rounded-2xl overflow-hidden h-[300px] shadow-lg border border-white/10 sticky top-24 z-10">
+                              <img src={item.image} alt={item.title} className="w-full h-full object-cover" />
+                           </div>
+                           <div className="relative z-20 bg-background/80 backdrop-blur-sm p-4 rounded-xl border border-white/5">
+                              <h3 className="text-3xl font-black text-white uppercase mb-4">{item.title}</h3>
+                              {item.subtitle && (
+                                <p className="text-sm text-accent font-bold mb-4 uppercase tracking-widest">{item.subtitle}</p>
+                              )}
+                              <p className="text-gray-300 leading-relaxed mb-6">
+                                 {item.description}
+                              </p>
+                              {item.list && (
+                                <ul className="space-y-3">
+                                  {item.list.map((listItem, i) => (
+                                    <li key={i} className="flex items-center text-white/90 text-sm">
+                                      <CheckCircle2 className="w-5 h-5 mr-3 text-accent" /> {listItem}
+                                    </li>
+                                  ))}
+                                </ul>
+                              )}
+                           </div>
+                        </div>
+                     ))}
+                  </div>
+                </div>
+                
+              </div>
+            </section>
 
             {/* SKY, LAND, SEA Section */}
             <section className="pb-32 bg-background relative">
