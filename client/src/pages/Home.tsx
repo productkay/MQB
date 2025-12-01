@@ -11,63 +11,65 @@ export default function Home() {
     <div className="min-h-screen flex flex-col bg-background text-foreground font-sans selection:bg-accent selection:text-white">
       <Navbar />
       
-      <main className="flex-grow">
-        {/* Hero Section - Moises Style: Big, Bold, Centered, Rounded Video */}
-        <section className="relative min-h-[90vh] flex flex-col items-center justify-center pt-32 pb-20 px-4">
-          <div className="container max-w-6xl mx-auto text-center relative z-10">
-            
+      <main className="flex-grow pt-24 px-4 md:px-6 pb-10">
+        {/* Hero Section - Single Unified Card with Video Background */}
+        <section className="relative w-full h-[85vh] min-h-[600px] rounded-[3rem] overflow-hidden shadow-2xl shadow-accent/5 border border-white/10 mx-auto max-w-[1800px] group">
+          {/* Background Video */}
+          <div className="absolute inset-0 z-0">
+            <video 
+              autoPlay 
+              muted 
+              loop 
+              playsInline
+              className="w-full h-full object-cover scale-105 group-hover:scale-100 transition-transform duration-[3s] ease-out"
+            >
+              <source src={heroVideo} type="video/mp4" />
+            </video>
+            {/* Overlays */}
+            <div className="absolute inset-0 bg-black/40" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
+          </div>
+          
+          {/* Content */}
+          <div className="relative z-10 h-full flex flex-col items-center justify-center text-center px-4">
             <div className="animate-in slide-in-from-bottom-8 fade-in duration-1000 delay-100">
-              <h1 className="text-7xl md:text-[10rem] font-heading font-black leading-[0.85] tracking-tighter text-white mb-8">
+              <h1 className="text-6xl md:text-[9rem] font-heading font-black leading-[0.85] tracking-tighter text-white mb-8 drop-shadow-lg">
                 FUTURE <br/>
                 <span className="text-accent">LOGISTICS</span>
               </h1>
             </div>
             
             <div className="max-w-2xl mx-auto mb-12 animate-in slide-in-from-bottom-8 fade-in duration-1000 delay-300">
-              <p className="text-2xl text-gray-400 font-medium leading-relaxed">
+              <p className="text-xl md:text-3xl text-white/90 font-medium leading-relaxed drop-shadow-md">
                 The next generation of supply chain management. <br className="hidden md:block"/>
                 Powered by data, driven by speed.
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-20 animate-in slide-in-from-bottom-8 fade-in duration-1000 delay-500">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center animate-in slide-in-from-bottom-8 fade-in duration-1000 delay-500">
               <Link href="/contact">
-                <Button size="lg" className="bg-white text-black hover:bg-gray-200 text-xl px-10 h-16 rounded-full font-bold transition-transform hover:scale-105">
+                <Button size="lg" className="bg-white text-black hover:bg-gray-200 text-xl px-10 h-16 rounded-full font-bold transition-all hover:scale-105 hover:shadow-[0_0_30px_-5px_rgba(255,255,255,0.5)]">
                   Get Started
                 </Button>
               </Link>
               <Link href="/what-we-do">
-                <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white/10 text-xl px-10 h-16 rounded-full font-bold backdrop-blur-md">
+                <Button size="lg" variant="outline" className="border-white/30 text-white bg-black/20 hover:bg-white/20 text-xl px-10 h-16 rounded-full font-bold backdrop-blur-md transition-all hover:scale-105">
                   See How It Works
                 </Button>
               </Link>
             </div>
 
-            {/* Rounded Video Container - The "Round Box" */}
-            <div className="relative w-full aspect-video rounded-[3rem] overflow-hidden border border-white/10 shadow-2xl shadow-accent/10 animate-in zoom-in-95 duration-1000 delay-700">
-               <video 
-                autoPlay 
-                muted 
-                loop 
-                playsInline
-                className="w-full h-full object-cover scale-105 hover:scale-100 transition-transform duration-[2s]"
-              >
-                <source src={heroVideo} type="video/mp4" />
-              </video>
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
-              
-              <div className="absolute bottom-10 left-10 text-left">
-                 <div className="flex items-center gap-2 mb-2">
-                    <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-                    <span className="text-white/70 text-sm font-mono">LIVE NETWORK STATUS</span>
-                 </div>
-                 <p className="text-2xl font-bold text-white">System Operational</p>
-              </div>
+            {/* Status Indicator */}
+            <div className="absolute bottom-10 left-10 hidden md:block animate-in fade-in duration-1000 delay-700">
+               <div className="flex items-center gap-3 bg-black/40 backdrop-blur-md px-4 py-2 rounded-full border border-white/10">
+                  <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(34,197,94,0.8)]" />
+                  <span className="text-white/90 text-sm font-mono font-bold tracking-wider">LIVE NETWORK STATUS: OPERATIONAL</span>
+               </div>
             </div>
           </div>
         </section>
 
-        {/* Bento Grid Section - "Round Boxes" */}
+        {/* Bento Grid Section */}
         <section className="py-32 bg-background relative">
           <div className="container px-4 mx-auto">
             <div className="mb-20 text-center">
