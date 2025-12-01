@@ -269,8 +269,10 @@ export default function Home() {
                        />
                        <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors" />
                        <div className="absolute inset-0 flex items-center justify-center">
-                          {/* Changed font to standard bold sans-serif without stroke for cleaner look */}
-                          <h3 className="text-3xl md:text-5xl font-sans font-extrabold text-white uppercase tracking-widest text-center px-4 select-none drop-shadow-2xl">
+                          <h3 
+                            className="text-3xl md:text-5xl font-heading font-black text-transparent uppercase tracking-widest text-center px-4 select-none transition-all duration-500 group-hover:text-white/10"
+                            style={{ WebkitTextStroke: "1px white" }}
+                          >
                              {industry.name}
                           </h3>
                        </div>
