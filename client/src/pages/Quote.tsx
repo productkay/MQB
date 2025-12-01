@@ -75,7 +75,7 @@ export default function Quote() {
 
   const renderLoadTypeSelector = () => (
     <div className="mb-8">
-      <div className="bg-gray-100 p-1.5 rounded-2xl flex flex-wrap sm:flex-nowrap gap-1 shadow-inner">
+      <div className="bg-gray-100 p-1.5 rounded-md flex flex-wrap sm:flex-nowrap gap-1 shadow-inner">
         {[
           { id: "ltl", label: "LTL" },
           { id: "ftl", label: "FTL" },
@@ -86,10 +86,10 @@ export default function Quote() {
           <button
             key={type.id}
             onClick={() => setLoadType(type.id as LoadType)}
-            className={`flex-1 px-4 py-3 text-sm font-bold uppercase tracking-wider rounded-xl transition-all duration-200 ${
+            className={`flex-1 px-4 py-3 text-sm font-bold uppercase tracking-wider rounded-sm transition-all duration-200 ${
               loadType === type.id
-                ? "bg-white text-[#283E4C] shadow-md scale-[1.02]"
-                : "text-gray-400 hover:text-gray-600 hover:bg-gray-200/50"
+                ? "bg-white text-[#27ACE2] shadow-sm border border-gray-200"
+                : "text-gray-500 hover:text-gray-700 hover:bg-gray-200"
             }`}
           >
             {type.label}
@@ -98,7 +98,7 @@ export default function Quote() {
       </div>
       
       <div className="mt-8 mb-6">
-        <h2 className="text-2xl md:text-3xl font-bold text-[#283E4C] flex items-center gap-2">
+        <h2 className="text-2xl md:text-3xl font-bold text-[#27ACE2] flex items-center gap-2">
           Get {loadType === "ltl" ? "LTL (Less than Truckload)" : 
                loadType === "ftl" ? "FTL (Full Truckload)" :
                loadType === "flatbed" ? "Flatbed / Open Deck" :
@@ -124,11 +124,11 @@ export default function Quote() {
             transition={{ duration: 0.6 }}
             className="mb-8"
           >
-            <Button variant="ghost" className="mb-4 pl-0 hover:bg-transparent hover:text-accent" onClick={() => window.history.back()}>
+            <Button variant="ghost" className="mb-4 pl-0 hover:bg-transparent hover:text-[#27ACE2]" onClick={() => window.history.back()}>
               <ArrowLeft className="w-4 h-4 mr-2" /> Back to Home
             </Button>
-            <h1 className="text-4xl md:text-5xl font-heading font-black text-[#283E4C] mb-4 uppercase">
-              Request a <span className="text-accent">Quote</span>
+            <h1 className="text-4xl md:text-5xl font-heading font-black text-[#27ACE2] mb-4 uppercase">
+              Request a Quote
             </h1>
           </motion.div>
 
@@ -142,14 +142,14 @@ export default function Quote() {
               className="lg:col-span-2 space-y-8"
             >
               {/* Pickup/Delivery Section (kept for functionality, styled to fit) */}
-              <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-100">
+              <div className="bg-white rounded-md p-8 shadow-sm border border-gray-200">
                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <Label className="text-xs font-bold text-gray-500 uppercase">Pickup Location</Label>
                       <div className="relative">
                         <MapPin className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
                         <Input 
-                          className="pl-10 bg-gray-50 border-gray-200 h-12 rounded-xl" 
+                          className="pl-10 bg-gray-50 border-gray-300 h-12 rounded-md focus:ring-[#27ACE2] focus:border-[#27ACE2]" 
                           placeholder="Zip/Postal Code or City"
                           value={pickupLocation}
                           onChange={(e) => setPickupLocation(e.target.value)}
@@ -161,7 +161,7 @@ export default function Quote() {
                       <div className="relative">
                         <MapPin className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
                         <Input 
-                          className="pl-10 bg-gray-50 border-gray-200 h-12 rounded-xl" 
+                          className="pl-10 bg-gray-50 border-gray-300 h-12 rounded-md focus:ring-[#27ACE2] focus:border-[#27ACE2]" 
                           placeholder="Zip/Postal Code or City"
                           value={deliveryLocation}
                           onChange={(e) => setDeliveryLocation(e.target.value)}
@@ -172,7 +172,7 @@ export default function Quote() {
               </div>
 
               {/* Dynamic Load Form */}
-              <div className="bg-white rounded-3xl p-6 md:p-8 shadow-sm border border-gray-100 overflow-hidden">
+              <div className="bg-white rounded-md p-6 md:p-8 shadow-sm border border-gray-200 overflow-hidden">
                 {renderLoadTypeSelector()}
 
                 {/* Common Date Field */}
@@ -182,7 +182,7 @@ export default function Quote() {
                     <Calendar className="absolute left-3 top-3 w-4 h-4 text-gray-400" />
                     <Input 
                       type="date" 
-                      className="pl-10 bg-gray-50 border-gray-200 h-12 rounded-xl"
+                      className="pl-10 bg-gray-50 border-gray-300 h-12 rounded-md focus:ring-[#27ACE2] focus:border-[#27ACE2]"
                       value={pickupDate}
                       onChange={(e) => setPickupDate(e.target.value)}
                     />
@@ -193,9 +193,9 @@ export default function Quote() {
                 {loadType === "ltl" && (
                   <div className="space-y-6">
                     {ltlItems.map((item, index) => (
-                      <div key={index} className="p-4 bg-gray-50 rounded-2xl border border-gray-100 relative">
+                      <div key={index} className="p-4 bg-gray-50 rounded-md border border-gray-200 relative">
                          {index > 0 && (
-                           <Button variant="ghost" size="icon" className="absolute top-2 right-2 text-red-400 hover:text-red-600 hover:bg-red-50" onClick={() => {
+                           <Button variant="ghost" size="icon" className="absolute top-2 right-2 text-red-400 hover:text-red-600 hover:bg-red-50 rounded-md" onClick={() => {
                              const newItems = [...ltlItems];
                              newItems.splice(index, 1);
                              setLtlItems(newItems);
@@ -208,7 +208,7 @@ export default function Quote() {
                               <Label className="text-[10px] font-bold text-gray-500 uppercase flex items-center gap-1">
                                 * Description of Goods <TooltipProvider><Tooltip><TooltipTrigger><Info className="w-3 h-3" /></TooltipTrigger><TooltipContent>What are you shipping?</TooltipContent></Tooltip></TooltipProvider>
                               </Label>
-                              <Input placeholder="Description of Goods" className="bg-white h-10" value={item.description} onChange={(e) => {
+                              <Input placeholder="Description of Goods" className="bg-white h-10 rounded-md border-gray-300" value={item.description} onChange={(e) => {
                                 const newItems = [...ltlItems];
                                 newItems[index].description = e.target.value;
                                 setLtlItems(newItems);
@@ -217,7 +217,7 @@ export default function Quote() {
                             <div className="md:col-span-2 space-y-1">
                               <Label className="text-[10px] font-bold text-gray-500 uppercase">* Number of Items</Label>
                               <div className="flex">
-                                <Input placeholder="#" className="bg-white h-10 rounded-r-none border-r-0 w-12 px-2 text-center" value={item.quantity} onChange={(e) => {
+                                <Input placeholder="#" className="bg-white h-10 rounded-l-md rounded-r-none border-r-0 w-12 px-2 text-center border-gray-300" value={item.quantity} onChange={(e) => {
                                   const newItems = [...ltlItems];
                                   newItems[index].quantity = e.target.value;
                                   setLtlItems(newItems);
@@ -227,7 +227,7 @@ export default function Quote() {
                                   newItems[index].unit = v;
                                   setLtlItems(newItems);
                                 }}>
-                                  <SelectTrigger className="bg-white h-10 rounded-l-none border-l-0"><SelectValue /></SelectTrigger>
+                                  <SelectTrigger className="bg-white h-10 rounded-l-none rounded-r-md border-l-0 border-gray-300"><SelectValue /></SelectTrigger>
                                   <SelectContent>
                                     <SelectItem value="Pallets">Pallets</SelectItem>
                                     <SelectItem value="Bundles">Bundles</SelectItem>
@@ -239,33 +239,33 @@ export default function Quote() {
                             <div className="md:col-span-3 space-y-1">
                               <Label className="text-[10px] font-bold text-gray-500 uppercase">* Dimensions</Label>
                               <div className="flex">
-                                <Input placeholder="L" className="bg-white h-10 rounded-none border-r-0 text-center px-1" value={item.length} onChange={(e) => {
+                                <Input placeholder="L" className="bg-white h-10 rounded-l-md rounded-r-none border-r-0 text-center px-1 border-gray-300" value={item.length} onChange={(e) => {
                                   const newItems = [...ltlItems];
                                   newItems[index].length = e.target.value;
                                   setLtlItems(newItems);
                                 }} />
-                                <Input placeholder="W" className="bg-white h-10 rounded-none border-r-0 text-center px-1" value={item.width} onChange={(e) => {
+                                <Input placeholder="W" className="bg-white h-10 rounded-none border-r-0 text-center px-1 border-gray-300" value={item.width} onChange={(e) => {
                                   const newItems = [...ltlItems];
                                   newItems[index].width = e.target.value;
                                   setLtlItems(newItems);
                                 }} />
-                                <Input placeholder="H" className="bg-white h-10 rounded-none border-r-0 text-center px-1" value={item.height} onChange={(e) => {
+                                <Input placeholder="H" className="bg-white h-10 rounded-none border-r-0 text-center px-1 border-gray-300" value={item.height} onChange={(e) => {
                                   const newItems = [...ltlItems];
                                   newItems[index].height = e.target.value;
                                   setLtlItems(newItems);
                                 }} />
-                                <div className="bg-gray-100 h-10 flex items-center px-2 border border-l-0 border-gray-200 rounded-r-md text-xs text-gray-500 font-bold">IN</div>
+                                <div className="bg-gray-100 h-10 flex items-center px-2 border border-l-0 border-gray-300 rounded-r-md text-xs text-gray-500 font-bold">IN</div>
                               </div>
                             </div>
                             <div className="md:col-span-3 space-y-1">
                               <Label className="text-[10px] font-bold text-gray-500 uppercase">* Weight per Item</Label>
                               <div className="flex">
-                                <Input className="bg-white h-10 rounded-r-none border-r-0" value={item.weight} onChange={(e) => {
+                                <Input className="bg-white h-10 rounded-l-md rounded-r-none border-r-0 border-gray-300" value={item.weight} onChange={(e) => {
                                   const newItems = [...ltlItems];
                                   newItems[index].weight = e.target.value;
                                   setLtlItems(newItems);
                                 }} />
-                                <div className="bg-gray-100 h-10 flex items-center px-2 border border-l-0 border-gray-200 rounded-r-md text-xs text-gray-500 font-bold">LB</div>
+                                <div className="bg-gray-100 h-10 flex items-center px-2 border border-l-0 border-gray-300 rounded-r-md text-xs text-gray-500 font-bold">LB</div>
                               </div>
                             </div>
                          </div>
