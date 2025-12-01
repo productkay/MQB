@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu, Phone } from "lucide-react";
 import { useState, useEffect } from "react";
-import logoImage from "@assets/WhatsApp_Image_2025-12-01_at_14.52.57-removebg-preview_1764618887193.png";
+import logoImage from "@assets/Asset 2_1764619046659.png";
 
 export function Navbar() {
   const [location] = useLocation();
