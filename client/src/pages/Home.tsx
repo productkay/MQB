@@ -2,8 +2,8 @@ import { Navbar, Footer } from "@/components/layout";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, CheckCircle2, Globe, Package, Clock } from "lucide-react";
 import { Link } from "wouter";
-import heroImage from "@assets/generated_images/truck_on_highway_at_sunset.png";
 import mapImage from "@assets/generated_images/global_supply_chain_abstract.png";
+import heroVideo from "@assets/generated_videos/highway_traffic_at_night_time_lapse.mp4";
 
 export default function Home() {
   return (
@@ -12,32 +12,37 @@ export default function Home() {
       
       <main className="flex-grow">
         {/* Hero Section */}
-        <section className="relative h-[80vh] flex items-center justify-center overflow-hidden bg-primary">
+        <section className="relative h-[100vh] flex items-center justify-center overflow-hidden bg-black">
           <div className="absolute inset-0 z-0">
-            <img 
-              src={heroImage} 
-              alt="Truck on highway" 
-              className="w-full h-full object-cover opacity-40"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-primary/90 to-primary/60" />
+            <video 
+              autoPlay 
+              muted 
+              loop 
+              playsInline
+              className="w-full h-full object-cover opacity-60"
+            >
+              <source src={heroVideo} type="video/mp4" />
+            </video>
+            {/* Dark Grey Overlay */}
+            <div className="absolute inset-0 bg-black/50" />
           </div>
           
-          <div className="container relative z-10 px-4 text-white">
-            <div className="max-w-3xl animate-in slide-in-from-bottom-4 fade-in duration-1000">
-              <h1 className="text-5xl md:text-7xl font-heading font-extrabold leading-tight mb-6">
-                Moving Your Business <span className="text-accent">Forward.</span>
+          <div className="container relative z-10 px-4 text-white mt-20">
+            <div className="max-w-4xl animate-in slide-in-from-bottom-4 fade-in duration-1000">
+              <h1 className="text-5xl md:text-8xl font-heading font-extrabold leading-tight mb-6 tracking-tight">
+                Moving Your <br/>Business <span className="text-accent">Forward.</span>
               </h1>
-              <p className="text-xl md:text-2xl text-gray-200 mb-8 leading-relaxed max-w-2xl">
+              <p className="text-xl md:text-2xl text-gray-200 mb-10 leading-relaxed max-w-2xl font-light">
                 Premier logistics solutions connecting North America to the world. Reliable, efficient, and built for scale.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link href="/contact">
-                  <Button size="lg" className="bg-accent hover:bg-accent/90 text-white text-lg px-8 h-14">
+                  <Button size="lg" className="bg-accent hover:bg-accent/90 text-white text-lg px-10 h-14 rounded-sm font-bold uppercase tracking-wide">
                     Get a Quote
                   </Button>
                 </Link>
                 <Link href="/what-we-do">
-                  <Button size="lg" variant="outline" className="text-white border-white hover:bg-white/10 text-lg px-8 h-14">
+                  <Button size="lg" variant="outline" className="text-white border-white hover:bg-white/10 text-lg px-10 h-14 rounded-sm font-bold uppercase tracking-wide">
                     Our Services
                   </Button>
                 </Link>
