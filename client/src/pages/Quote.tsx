@@ -98,7 +98,7 @@ export default function Quote() {
                         </div>
                       </button>
                     </PopoverTrigger>
-                    <PopoverContent className="w-[var(--radix-popover-trigger-width)] min-w-[320px] p-6 rounded-xl shadow-xl" align="start" sideOffset={8}>
+                    <PopoverContent className="w-[var(--radix-popover-trigger-width)] min-w-[320px] p-6 rounded-xl shadow-xl bg-white" align="start" sideOffset={8}>
                       <h3 className="font-bold text-lg mb-4 text-slate-800">Where are you shipping from?</h3>
                       <div className="grid grid-cols-2 gap-4 mb-4">
                         <div className="space-y-1.5">
@@ -107,7 +107,7 @@ export default function Quote() {
                             <SelectTrigger className="h-10">
                                <SelectValue />
                             </SelectTrigger>
-                            <SelectContent>
+                            <SelectContent className="bg-white">
                               <SelectItem value="Factory/Warehouse">Factory/Warehouse</SelectItem>
                               <SelectItem value="Business address">Business address</SelectItem>
                               <SelectItem value="Port">Port</SelectItem>
@@ -121,7 +121,7 @@ export default function Quote() {
                             <SelectTrigger className="h-10">
                                <SelectValue />
                             </SelectTrigger>
-                            <SelectContent>
+                            <SelectContent className="bg-white">
                               <SelectItem value="China">🇨🇳 China</SelectItem>
                               <SelectItem value="United States">🇺🇸 United States</SelectItem>
                               <SelectItem value="India">🇮🇳 India</SelectItem>
@@ -171,7 +171,7 @@ export default function Quote() {
                         </div>
                       </button>
                     </PopoverTrigger>
-                    <PopoverContent className="w-[var(--radix-popover-trigger-width)] min-w-[320px] p-6 rounded-xl shadow-xl" align="start" sideOffset={8}>
+                    <PopoverContent className="w-[var(--radix-popover-trigger-width)] min-w-[320px] p-6 rounded-xl shadow-xl bg-white" align="start" sideOffset={8}>
                        <h3 className="font-bold text-lg mb-4 text-slate-800">Where are you shipping to?</h3>
                       <div className="grid grid-cols-2 gap-4 mb-4">
                         <div className="space-y-1.5">
@@ -180,7 +180,7 @@ export default function Quote() {
                             <SelectTrigger className="h-10">
                                <SelectValue />
                             </SelectTrigger>
-                            <SelectContent>
+                            <SelectContent className="bg-white">
                               <SelectItem value="Business address">Business address</SelectItem>
                               <SelectItem value="Amazon FBA">Amazon FBA</SelectItem>
                               <SelectItem value="Private Residence">Private Residence</SelectItem>
@@ -194,7 +194,7 @@ export default function Quote() {
                             <SelectTrigger className="h-10">
                                <SelectValue />
                             </SelectTrigger>
-                            <SelectContent>
+                            <SelectContent className="bg-white">
                               <SelectItem value="United States">🇺🇸 United States</SelectItem>
                               <SelectItem value="Canada">🇨🇦 Canada</SelectItem>
                               <SelectItem value="United Kingdom">🇬🇧 United Kingdom</SelectItem>
@@ -241,7 +241,7 @@ export default function Quote() {
                         </div>
                       </button>
                     </PopoverTrigger>
-                    <PopoverContent className="w-[var(--radix-popover-trigger-width)] min-w-[320px] p-6 rounded-xl shadow-xl" align="start" sideOffset={8}>
+                    <PopoverContent className="w-[var(--radix-popover-trigger-width)] min-w-[320px] p-6 rounded-xl shadow-xl bg-white" align="start" sideOffset={8}>
                       <div className="flex items-center justify-between mb-4">
                          <h3 className="font-bold text-lg text-slate-800">What are you shipping?</h3>
                       </div>
@@ -295,7 +295,7 @@ export default function Quote() {
                                   <SelectTrigger className="h-10">
                                      <SelectValue placeholder="Select pallet type" />
                                   </SelectTrigger>
-                                  <SelectContent>
+                                  <SelectContent className="bg-white">
                                     <SelectItem value="standard">48x40 inches (Standard)</SelectItem>
                                     <SelectItem value="euro">120x80 cm (Euro)</SelectItem>
                                     <SelectItem value="custom">Custom Dimensions</SelectItem>
@@ -364,7 +364,7 @@ export default function Quote() {
                         </div>
                       </button>
                     </PopoverTrigger>
-                    <PopoverContent className="w-[var(--radix-popover-trigger-width)] min-w-[320px] p-6 rounded-xl shadow-xl" align="start" sideOffset={8}>
+                    <PopoverContent className="w-[var(--radix-popover-trigger-width)] min-w-[320px] p-6 rounded-xl shadow-xl bg-white" align="start" sideOffset={8}>
                       <h3 className="font-bold text-lg mb-4 text-slate-800">Tell us about your goods</h3>
                       
                       <div className="space-y-4">
@@ -381,7 +381,7 @@ export default function Quote() {
                                   <SelectTrigger className="w-24 rounded-l-none h-10 bg-slate-50">
                                      <SelectValue />
                                   </SelectTrigger>
-                                  <SelectContent>
+                                  <SelectContent className="bg-white">
                                      <SelectItem value="USD">USD</SelectItem>
                                      <SelectItem value="EUR">EUR</SelectItem>
                                      <SelectItem value="GBP">GBP</SelectItem>
@@ -405,7 +405,7 @@ export default function Quote() {
                               <SelectTrigger className="h-10">
                                  <SelectValue placeholder="Select timeframe" />
                               </SelectTrigger>
-                              <SelectContent>
+                              <SelectContent className="bg-white">
                                 <SelectItem value="ready">Yes, ready for pickup</SelectItem>
                                 <SelectItem value="week">Within a week</SelectItem>
                                 <SelectItem value="2weeks">Within 2 weeks</SelectItem>
