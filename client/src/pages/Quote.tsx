@@ -28,10 +28,25 @@ export default function Quote() {
   // Location Autocomplete Mock Data
   const locationSuggestions = [
     "New York NY, 10001, US",
-    "Newmarket ON, L3X 0A1, CA",
-    "Newark NJ, 07101, US",
-    "New Haven CT, 06501, US",
-    "Newark DE, 19702, US"
+    "Los Angeles CA, 90001, US",
+    "Chicago IL, 60601, US",
+    "Houston TX, 77001, US",
+    "Toronto ON, M5V 2T6, CA",
+    "Montreal QC, H3B 1A7, CA",
+    "Vancouver BC, V6B 1A1, CA",
+    "London, EC1A 1BB, UK",
+    "Manchester, M1 1AG, UK",
+    "Paris, 75001, FR",
+    "Berlin, 10115, DE",
+    "Tokyo, 100-0001, JP",
+    "Shanghai, 200000, CN",
+    "Singapore, 049315, SG",
+    "Dubai, 00000, AE",
+    "Sydney, 2000, AU",
+    "Melbourne, 3000, AU",
+    "Mumbai, 400001, IN",
+    "Mexico City, 06000, MX",
+    "Sao Paulo, 01000-000, BR"
   ];
   const [showPickupSuggestions, setShowPickupSuggestions] = useState(false);
   const [showDeliverySuggestions, setShowDeliverySuggestions] = useState(false);
@@ -197,7 +212,7 @@ export default function Quote() {
                        <SelectTrigger className="bg-sky-800 border-sky-600 text-white h-10 rounded focus:ring-sky-400 focus:border-sky-400">
                          <SelectValue />
                        </SelectTrigger>
-                       <SelectContent>
+                       <SelectContent className="rounded">
                          <SelectItem value="Business with Dock or Forklift">Business with Dock or Forklift</SelectItem>
                          <SelectItem value="Business without Dock or Forklift">Business without Dock or Forklift</SelectItem>
                          <SelectItem value="Residential">Residential</SelectItem>
@@ -244,7 +259,7 @@ export default function Quote() {
                        <SelectTrigger className="bg-sky-800 border-sky-600 text-white h-10 rounded focus:ring-sky-400 focus:border-sky-400">
                          <SelectValue />
                        </SelectTrigger>
-                       <SelectContent>
+                       <SelectContent className="rounded">
                          <SelectItem value="Business with Dock or Forklift">Business with Dock or Forklift</SelectItem>
                          <SelectItem value="Business without Dock or Forklift">Business without Dock or Forklift</SelectItem>
                          <SelectItem value="Residential">Residential</SelectItem>
@@ -451,26 +466,25 @@ export default function Quote() {
                     </div>
                   ))}
 
-                  {/* Add another item */}
-                  <button 
-                    type="button" 
-                    onClick={() => setLtlItems([...ltlItems, { description: "", quantity: "", unit: "Pallets", length: "", width: "", height: "", dimUnit: "IN", weight: "", weightUnit: "LB", class: "None", hazmat: false, nonStackable: false }])}
-                    className="w-full border-2 border-dashed border-slate-300 rounded-md py-3 text-sm text-slate-600 hover:border-slate-400 hover:bg-slate-50 transition-colors"
-                  >
-                    + Click to Add Another Item
-                  </button>
+                    <button 
+                      type="button" 
+                      onClick={() => setLtlItems([...ltlItems, { description: "", quantity: "", unit: "Pallets", length: "", width: "", height: "", dimUnit: "IN", weight: "", weightUnit: "LB", class: "None", hazmat: false, nonStackable: false }])}
+                      className="w-full border-2 border-dashed border-slate-300 rounded py-3 text-sm text-slate-600 hover:border-slate-400 hover:bg-slate-50 transition-colors"
+                    >
+                      + Click to Add Another Item
+                    </button>
 
-                  {/* Special instructions */}
-                  <div className="space-y-1">
-                    <label className="text-xs font-semibold tracking-wide text-slate-500">
-                      SPECIAL INSTRUCTIONS
-                    </label>
-                    <textarea 
-                        rows={4} 
-                        placeholder="Describe any additional details (packaging, services, notes)…" 
-                        className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm resize-y focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900"
-                    ></textarea>
-                  </div>
+                    {/* Special instructions */}
+                    <div className="space-y-1">
+                      <label className="text-xs font-semibold tracking-wide text-slate-500">
+                        SPECIAL INSTRUCTIONS
+                      </label>
+                      <textarea 
+                          rows={4} 
+                          placeholder="Describe any additional details (packaging, services, notes)…" 
+                          className="w-full border border-slate-300 rounded px-3 py-2 text-sm resize-y focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900"
+                      ></textarea>
+                    </div>
 
                   {/* Footer */}
                   <div className="flex flex-col md:flex-row items-center justify-end gap-4 pt-4 border-t border-slate-200">
@@ -511,7 +525,7 @@ export default function Quote() {
                     />
                   </div>
 
-                  <div className="border border-dashed border-slate-300 rounded-md p-8 flex flex-col items-center text-center gap-3 bg-slate-50">
+                  <div className="border border-dashed border-slate-300 rounded p-8 flex flex-col items-center text-center gap-3 bg-slate-50">
                     <div className="w-12 h-12 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-500 text-xl">
                       🚚
                     </div>
@@ -527,7 +541,7 @@ export default function Quote() {
                     <label className="text-xs font-semibold tracking-wide text-slate-500">
                       SPECIAL INSTRUCTIONS
                     </label>
-                    <textarea rows={5} placeholder="Describe your full truckload requirements…" className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm resize-y focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900"></textarea>
+                    <textarea rows={5} placeholder="Describe your full truckload requirements…" className="w-full border border-slate-300 rounded px-3 py-2 text-sm resize-y focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900"></textarea>
                   </div>
 
                   <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pt-4 border-t border-slate-200">
@@ -535,7 +549,7 @@ export default function Quote() {
                       TOTAL QUOTE WEIGHT
                       <span className="text-sky-600 font-semibold ml-1">0 LB</span>
                     </div>
-                    <button className="inline-flex items-center justify-center px-6 py-3 rounded-md bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold shadow-sm transition-colors w-full md:w-auto">
+                    <button className="inline-flex items-center justify-center px-6 py-3 rounded bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-semibold shadow-sm transition-colors w-full md:w-auto">
                       GET QUOTES
                     </button>
                   </div>
@@ -615,7 +629,7 @@ export default function Quote() {
                     <label className="text-xs font-semibold tracking-wide text-slate-500">
                       SPECIAL INSTRUCTIONS
                     </label>
-                    <textarea rows={4} placeholder="Please enter additional information about dimensions, packaging, special services…" value={flatbedData.instructions} onChange={(e) => setFlatbedData({...flatbedData, instructions: e.target.value})} className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm resize-y focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900"></textarea>
+                    <textarea rows={4} placeholder="Please enter additional information about dimensions, packaging, special services…" value={flatbedData.instructions} onChange={(e) => setFlatbedData({...flatbedData, instructions: e.target.value})} className="w-full border border-slate-300 rounded px-3 py-2 text-sm resize-y focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900"></textarea>
                   </div>
 
                   <div className="flex flex-col md:flex-row items-center justify-end gap-4 pt-4 border-t border-slate-200">
@@ -710,7 +724,7 @@ export default function Quote() {
                     <label className="text-xs font-semibold tracking-wide text-slate-500">
                       SPECIAL INSTRUCTIONS
                     </label>
-                    <textarea rows={4} placeholder="Additional shipment details and special instructions…" value={containerData.instructions} onChange={(e) => setContainerData({...containerData, instructions: e.target.value})} className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm resize-y focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900"></textarea>
+                    <textarea rows={4} placeholder="Additional shipment details and special instructions…" value={containerData.instructions} onChange={(e) => setContainerData({...containerData, instructions: e.target.value})} className="w-full border border-slate-300 rounded px-3 py-2 text-sm resize-y focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900"></textarea>
                   </div>
 
                   <div className="flex flex-col md:flex-row items-center justify-end gap-4 pt-4 border-t border-slate-200">
@@ -804,7 +818,7 @@ export default function Quote() {
                     <label className="text-xs font-semibold tracking-wide text-slate-500">
                       SPECIAL INSTRUCTIONS
                     </label>
-                    <textarea rows={4} placeholder="Additional shipment details and special instructions…" className="w-full border border-slate-300 rounded-md px-3 py-2 text-sm resize-y focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900"></textarea>
+                    <textarea rows={4} placeholder="Additional shipment details and special instructions…" className="w-full border border-slate-300 rounded px-3 py-2 text-sm resize-y focus:outline-none focus:ring-2 focus:ring-sky-500 focus:border-sky-500 text-slate-900"></textarea>
                   </div>
 
                   <div className="flex flex-col md:flex-row items-center justify-end gap-4 pt-4 border-t border-slate-200">
